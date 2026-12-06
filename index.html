@@ -42,7 +42,7 @@
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0; background: var(--bg); color: var(--text);
-  font: 400 16px/1.45 var(--body); font-variant-numeric: tabular-nums;
+  font: 400 16px/1.45 var(--body);
   -webkit-tap-highlight-color: transparent;
 }
 button, input { font: inherit; color: inherit; }
@@ -202,6 +202,9 @@ summary .tag.plus { color: var(--go); } summary .tag.minus { color: var(--stop);
   .seg button { min-width: 62px; padding: 0 8px; }
   .plan .row { grid-template-columns: 70px 1fr; }
 }
+
+/* chiffres alignés seulement là où on compare des nombres, pas dans les phrases */
+.px, .note, .plan .v, .facts dd, .ladder, .rowbtn .side, .stat b, .sym .go > span:last-child, .field input { font-variant-numeric: tabular-nums; }
 
 </style>
 </head>
@@ -929,7 +932,7 @@ function viewMarche() {
   const rows = S.radar.slice().sort((x, y) => Math.max(y.long.score, y.short.score) - Math.max(x.long.score, x.short.score));
   h += `<ul class="rows">${rows.map(a => {
     const b = a.best ? a[a.best] : null;
-    const c = b ? (b.verdict === 'vert' ? 'go' : 'wait') : 'muted';
+    const c = b ? (b.verdict === 'vert' ? 'go-l' : 'wait-l') : 'muted';
     return `<li><button class="rowbtn" data-act="open" data-sym="${esc(a.symbol)}" data-dir="${a.best === 'long' ? 1 : a.best === 'short' ? -1 : 0}">
       <span class="dot" style="--c:var(--${c})"></span>
       <span><span class="nm">${esc(a.sym)}</span><span class="sub">${esc(a.coin.label.charAt(0).toUpperCase() + a.coin.label.slice(1))}</span></span>
