@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vigie</title>
+<meta name="description" content="Vigie analyse le marché crypto en direct et te donne un feu vert, orange ou rouge avant chaque trade.">
+<meta name="theme-color" content="#0f2130" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#e9f0ee" media="(prefers-color-scheme: light)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-title" content="Vigie">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=swap" rel="stylesheet">
+<style>
+/* Vigie — « quart de nuit » : encre marine, laiton pour les commandes, feux de navigation pour les verdicts.
+   Les trois couleurs de feu ne servent qu'aux verdicts. */
+:root {
+  --bg: #0f2130; --surface: #17303f; --raised: #1e3b4c; --line: #2a4a5c;
+  --text: #eaf2f0; --muted: #93aab1; --brass: #d2b06a; --on-brass: #1b1606;
+  --go: #34c196; --wait: #f2ae49; --stop: #ee5f56;
+  --go-l: #34c196; --wait-l: #f2ae49; --stop-l: #ee5f56;   /* couleur des lampes */
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --body: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --tab-h: 62px;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #e9f0ee; --surface: #f8fbfa; --raised: #ffffff; --line: #cbd9d6;
+    --text: #0f2130; --muted: #55707a; --brass: #7c5e12; --on-brass: #fffaf0;
+    --go: #0f7c58; --wait: #a66300; --stop: #c0362e;
+    --go-l: #1fa97a; --wait-l: #eba02a; --stop-l: #df4d44;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 400 16px/1.45 var(--body); font-variant-numeric: tabular-nums;
+  -webkit-tap-highlight-color: transparent;
+}
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; }
+:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; border-radius: 6px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+.app { max-width: 520px; margin: 0 auto; min-height: 100dvh; padding: env(safe-area-inset-top) 18px calc(var(--tab-h) + env(safe-area-inset-bottom) + 28px); }
+
+/* ---------- en-tête ---------- */
+.top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 16px 0 10px; }
+.brand { font: 700 22px/1 var(--display); letter-spacing: -0.02em; }
+.brand i { display: inline-block; width: 9px; height: 9px; margin-left: 5px; border-radius: 50%; background: var(--brass); font-style: normal; }
+.backdrop { font-size: 13px; color: var(--muted); text-align: right; }
+.backdrop b { color: var(--text); font-weight: 600; }
+
+/* ---------- choix crypto + sens ---------- */
+.pick { display: flex; gap: 10px; align-items: stretch; margin-top: 6px; }
+.coin { flex: 1 1 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 52px; padding: 0 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); font: 700 22px/1 var(--display); letter-spacing: -0.01em; }
+.coin svg { flex: none; color: var(--muted); }
+.seg { flex: none; display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); padding: 4px; }
+.seg button { min-width: 74px; min-height: 42px; padding: 0 12px; border-radius: 10px; font-weight: 600; color: var(--muted); }
+.seg button[aria-pressed="true"] { background: var(--brass); color: var(--on-brass); }
+
+.quote { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin: 14px 2px 0; }
+.quote .px { font: 600 30px/1 var(--display); letter-spacing: -0.02em; }
+.quote .chg { font-size: 14px; color: var(--muted); }
+.quote .live { margin-left: auto; font-size: 12px; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; }
+.quote .live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--go); }
+.quote .live.off::before { background: var(--muted); }
+
+/* ---------- le feu : le verdict ---------- */
+.verdict { --c: var(--muted); display: grid; grid-template-columns: auto 1fr auto; column-gap: 16px; align-items: center; margin-top: 18px; padding: 20px 18px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); }
+.v-vert { --c: var(--go); --l: var(--go-l); } .v-orange { --c: var(--wait); --l: var(--wait-l); } .v-rouge { --c: var(--stop); --l: var(--stop-l); }
+.feu { --k: var(--l, var(--c)); width: 58px; height: 58px; border-radius: 50%; background: radial-gradient(circle at 36% 32%, color-mix(in srgb, var(--k) 55%, #fff) 0, var(--k) 46%, color-mix(in srgb, var(--k) 78%, #000) 100%); box-shadow: 0 0 0 7px color-mix(in srgb, var(--k) 18%, transparent), 0 0 34px color-mix(in srgb, var(--k) 55%, transparent); }
+.verdict.fresh .feu { animation: allume .5s ease-out; }
+@keyframes allume { from { opacity: .25; transform: scale(.86); } to { opacity: 1; transform: none; } }
+.verdict h2 { margin: 0; font: 700 23px/1.12 var(--display); letter-spacing: -0.02em; text-wrap: balance; }
+.verdict .advice { margin: 6px 0 0; font-size: 14.5px; color: var(--muted); }
+.note { text-align: right; font: 700 32px/1 var(--display); color: var(--c); letter-spacing: -0.02em; }
+.note small { display: block; margin-top: 3px; font: 400 11.5px/1 var(--body); color: var(--muted); letter-spacing: 0; }
+.verdict.wait .feu { animation: veille 1.2s ease-in-out infinite alternate; }
+@keyframes veille { from { opacity: .35; } to { opacity: .8; } }
+
+.reasons { list-style: none; margin: 14px 0 0; padding: 0; }
+.reasons li, .lines li { position: relative; padding: 9px 0 9px 30px; border-top: 1px solid var(--line); font-size: 15px; }
+.reasons li:first-child, .lines li:first-child { border-top: 0; }
+.reasons li::before, .lines li::before { content: ""; position: absolute; left: 4px; top: 15px; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--muted); }
+li.pro::before { background: var(--go); border-color: var(--go) !important; }
+li.con::before { background: var(--stop); border-color: var(--stop) !important; }
+
+/* ---------- sections ---------- */
+.block { margin-top: 26px; }
+.block > h3, .sheet h3 { margin: 0 0 10px; font: 700 17px/1.2 var(--display); letter-spacing: -0.01em; }
+.plan { border: 1px dashed var(--line); border-radius: 16px; padding: 4px 16px; background: color-mix(in srgb, var(--surface) 55%, transparent); }
+.plan .row { display: grid; grid-template-columns: 84px 1fr; gap: 2px 12px; padding: 13px 0; border-top: 1px dashed var(--line); }
+.plan .row:first-child { border-top: 0; }
+.plan .k { color: var(--muted); font-size: 14px; padding-top: 4px; }
+.plan .v { font: 600 21px/1.15 var(--display); letter-spacing: -0.01em; }
+.plan .s { grid-column: 2; font-size: 13.5px; color: var(--muted); }
+.aside { margin: 10px 2px 0; font-size: 13.5px; color: var(--muted); }
+.lecture p { margin: 0; font-size: 15.5px; }
+
+details { border-top: 1px solid var(--line); }
+details:last-of-type { border-bottom: 1px solid var(--line); }
+summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 52px; font-weight: 600; cursor: pointer; }
+summary::-webkit-details-marker { display: none; }
+summary .tag { font-size: 13px; font-weight: 400; color: var(--muted); display: inline-flex; align-items: center; gap: 8px; }
+summary .tag::after { content: ""; width: 8px; height: 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg) translateY(-2px); transition: transform .15s; }
+details[open] summary .tag::after { transform: rotate(-135deg) translateY(-2px); }
+summary .tag.plus { color: var(--go); } summary .tag.minus { color: var(--stop); }
+.inner { padding: 0 0 16px; }
+.lines { list-style: none; margin: 0; padding: 0; }
+.empty { margin: 0; color: var(--muted); font-size: 14.5px; }
+
+.tfs { display: grid; grid-template-columns: auto repeat(4, 1fr); gap: 6px 8px; align-items: center; margin-bottom: 12px; font-size: 13px; }
+.tfs .h { color: var(--muted); text-align: center; }
+.tfs .n { font-weight: 600; padding-right: 4px; }
+.tf { display: grid; place-items: center; height: 36px; border-radius: 9px; background: var(--raised); border: 1px solid var(--line); }
+.tf svg { transform: rotate(var(--r, 0deg)); }
+.tf.up { color: var(--go); } .tf.dn { color: var(--stop); } .tf.fl, .tf.na { color: var(--muted); }
+
+.facts { display: grid; grid-template-columns: 1fr auto; gap: 8px 14px; margin: 0 0 12px; font-size: 14.5px; }
+.facts dt { color: var(--muted); } .facts dd { margin: 0; text-align: right; font-weight: 600; }
+.gauge { height: 8px; border-radius: 4px; background: var(--raised); border: 1px solid var(--line); overflow: hidden; margin: 6px 0 14px; }
+.gauge i { display: block; height: 100%; width: var(--w); background: var(--c, var(--muted)); }
+
+.ladder { list-style: none; margin: 0 0 12px; padding: 0; font-size: 14.5px; }
+.ladder li { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; padding: 7px 10px; border-radius: 8px; }
+.ladder .src { color: var(--muted); font-size: 13px; align-self: center; }
+.ladder .d { color: var(--muted); min-width: 58px; text-align: right; }
+.ladder .p { font-weight: 600; min-width: 74px; text-align: right; }
+.ladder .here { background: var(--raised); border: 1px solid var(--line); font-weight: 600; }
+
+.foot { margin-top: 22px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--muted); }
+.btn { min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); font-weight: 600; }
+.btn.main { background: var(--brass); color: var(--on-brass); border-color: transparent; }
+.btn.quiet { border-color: transparent; background: none; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; padding: 0 4px; }
+.legal { margin: 14px 0 0; font-size: 12.5px; color: var(--muted); }
+.msg { margin-top: 18px; padding: 18px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); }
+.msg p { margin: 0 0 12px; }
+
+/* ---------- marché ---------- */
+.rows { list-style: none; margin: 0; padding: 0; }
+.rows li { border-top: 1px solid var(--line); }
+.rows li:last-child { border-bottom: 1px solid var(--line); }
+.rowbtn { width: 100%; display: grid; grid-template-columns: 18px 1fr auto; gap: 12px; align-items: center; padding: 13px 2px; text-align: left; }
+.dot { --c: var(--muted); width: 14px; height: 14px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 18%, transparent); }
+.rowbtn .nm { font: 700 18px/1.1 var(--display); }
+.rowbtn .sub { display: block; font: 400 13px/1.3 var(--body); color: var(--muted); margin-top: 3px; }
+.rowbtn .side { text-align: right; font-weight: 600; }
+.rowbtn .side small { display: block; font-weight: 400; font-size: 13px; color: var(--muted); margin-top: 3px; }
+.lead { margin: 4px 0 16px; color: var(--muted); font-size: 14.5px; }
+
+/* ---------- profil ---------- */
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.stat { padding: 14px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); }
+.stat b { display: block; font: 700 22px/1.1 var(--display); letter-spacing: -0.01em; }
+.stat span { font-size: 13px; color: var(--muted); }
+.field { display: grid; grid-template-columns: 1fr 128px; gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
+.field:first-of-type { border-top: 0; }
+.field label small { display: block; color: var(--muted); font-size: 13px; }
+.field input { width: 100%; min-height: 46px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); text-align: right; font-weight: 600; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 8px 0 14px; border-radius: 20px; border: 1px solid var(--line); background: var(--surface); font-weight: 600; }
+.chip button { width: 28px; height: 28px; border-radius: 50%; color: var(--muted); font-size: 18px; line-height: 1; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.prose p { margin: 0 0 10px; font-size: 14.5px; color: var(--muted); }
+
+/* ---------- onglets ---------- */
+.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
+.tabs div { max-width: 520px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); }
+.tabs button { height: var(--tab-h); display: grid; place-items: center; align-content: center; gap: 4px; font-size: 12.5px; color: var(--muted); }
+.tabs button[aria-current="page"] { color: var(--brass); font-weight: 600; }
+
+/* ---------- liste des cryptos ---------- */
+.sheet { position: fixed; inset: 0; z-index: 10; background: var(--bg); display: flex; flex-direction: column; padding: calc(env(safe-area-inset-top) + 14px) 18px 0; max-width: 520px; margin: 0 auto; }
+.sheet header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.sheet input[type="search"] { width: 100%; min-height: 50px; padding: 0 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); font-size: 17px; }
+.sheet .list { flex: 1 1 auto; overflow-y: auto; margin-top: 10px; padding-bottom: calc(env(safe-area-inset-bottom) + 20px); }
+.sym { display: grid; grid-template-columns: 1fr 44px; align-items: center; border-top: 1px solid var(--line); }
+.sym .go { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; padding: 12px 2px; text-align: left; }
+.sym .go b { font: 700 17px/1.1 var(--display); }
+.sym .go small { color: var(--muted); font-size: 13px; }
+.sym .go > span:last-child { text-align: right; font-size: 14px; }
+.sym .fav { width: 44px; height: 44px; display: grid; place-items: center; color: var(--line); }
+.sym .fav[aria-pressed="true"] { color: var(--brass); }
+.sep { margin: 16px 0 6px; font-size: 13px; color: var(--muted); }
+.up-t { color: var(--go); } .dn-t { color: var(--stop); }
+[hidden] { display: none !important; }
+
+@media (max-width: 360px) {
+  .app { padding-left: 14px; padding-right: 14px; }
+  .verdict { column-gap: 12px; padding: 16px 14px; }
+  .feu { width: 44px; height: 44px; }
+  .verdict h2 { font-size: 20px; } .note { font-size: 26px; }
+  .seg button { min-width: 62px; padding: 0 8px; }
+  .plan .row { grid-template-columns: 70px 1fr; }
+}
+
+</style>
+</head>
+<body>
+<div class="app" id="root"></div>
+<nav class="tabs" id="tabs" aria-label="Navigation principale"></nav>
+<div id="sheet"></div>
+<noscript><p style="padding:24px">Vigie a besoin de JavaScript pour lire le marché.</p></noscript>
+<script>
+/* Vigie — moteur d'analyse.
+   Fonctions pures : aucune connexion réseau, aucun affichage.
+   Tout ce que l'écran montre est calculé ici, à partir des données Binance. */
+(function (root) {
+'use strict';
+
+// ---------- petits outils ----------
+const last = a => a[a.length - 1];
+const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
+const NBSP = decodeURIComponent('%C2%A0');   // espace insécable
+
+function fr(n, dec) {                       // 12345.678 -> "12 345,68"
+  if (!isFinite(n)) return '–';
+  const neg = n < 0; const s = Math.abs(n).toFixed(dec);
+  const [i, d] = s.split('.');
+  const g = i.replace(/\B(?=(\d{3})+(?!\d))/g, NBSP);
+  return (neg ? '−' : '') + g + (d ? ',' + d : '');
+}
+function fmtPrice(p) {
+  if (!isFinite(p)) return '–';
+  const a = Math.abs(p);
+  const dec = a >= 10000 ? 0 : a >= 1000 ? 1 : a >= 100 ? 2 : a >= 1 ? 3 : a >= 0.1 ? 4 : a >= 0.01 ? 5 : a >= 0.001 ? 6 : 8;
+  return fr(p, dec);
+}
+const fmtPct = (x, dec) => (x > 0 ? '+' : '') + fr(x * 100, dec == null ? 1 : dec) + NBSP + '%';
+const fmtAbsPct = (x, dec) => fr(Math.abs(x) * 100, dec == null ? 1 : dec) + NBSP + '%';
+function fmtUsd(x) {
+  const a = Math.abs(x);
+  const r = a >= 2000 ? Math.round(x / 100) * 100 : a >= 200 ? Math.round(x / 10) * 10 : Math.round(x);
+  return fr(r, 0) + NBSP + '$';
+}
+function fmtVol(x) {
+  if (x >= 1e9) return fr(x / 1e9, 1) + NBSP + 'Md$';
+  if (x >= 1e6) return fr(x / 1e6, x >= 1e7 ? 0 : 1) + NBSP + 'M$';
+  return fr(x / 1e3, 0) + NBSP + 'k$';
+}
+const coinName = s => String(s || '').replace(/USDT$/, '');
+const liste = a => (a.length <= 1 ? a.join('') : a.slice(0, -1).join(', ') + ' et ' + a[a.length - 1]);
+
+// ---------- indicateurs ----------
+function ema(v, n) {
+  const out = new Array(v.length).fill(NaN);
+  if (v.length < n) return out;
+  let e = 0; for (let i = 0; i < n; i++) e += v[i];
+  e /= n; out[n - 1] = e;
+  const k = 2 / (n + 1);
+  for (let i = n; i < v.length; i++) { e = v[i] * k + e * (1 - k); out[i] = e; }
+  return out;
+}
+function rsi(c, n) {
+  n = n || 14;
+  const out = new Array(c.length).fill(NaN);
+  if (c.length <= n) return out;
+  let g = 0, l = 0;
+  for (let i = 1; i <= n; i++) { const d = c[i] - c[i - 1]; if (d > 0) g += d; else l -= d; }
+  g /= n; l /= n;
+  out[n] = l === 0 ? 100 : 100 - 100 / (1 + g / l);
+  for (let i = n + 1; i < c.length; i++) {
+    const d = c[i] - c[i - 1];
+    g = (g * (n - 1) + (d > 0 ? d : 0)) / n;
+    l = (l * (n - 1) + (d < 0 ? -d : 0)) / n;
+    out[i] = l === 0 ? 100 : 100 - 100 / (1 + g / l);
+  }
+  return out;
+}
+function trueRange(h, l, c) {
+  const tr = new Array(h.length);
+  tr[0] = h[0] - l[0];
+  for (let i = 1; i < h.length; i++) tr[i] = Math.max(h[i] - l[i], Math.abs(h[i] - c[i - 1]), Math.abs(l[i] - c[i - 1]));
+  return tr;
+}
+function atr(h, l, c, n) {
+  n = n || 14;
+  const out = new Array(h.length).fill(NaN);
+  if (h.length < n) return out;
+  const tr = trueRange(h, l, c);
+  let a = 0; for (let i = 0; i < n; i++) a += tr[i];
+  a /= n; out[n - 1] = a;
+  for (let i = n; i < h.length; i++) { a = (a * (n - 1) + tr[i]) / n; out[i] = a; }
+  return out;
+}
+function adx(h, l, c, n) {
+  n = n || 14;
+  const N = h.length, out = new Array(N).fill(NaN);
+  if (N < 2 * n + 1) return out;
+  const tr = trueRange(h, l, c), pdm = new Array(N).fill(0), mdm = new Array(N).fill(0);
+  for (let i = 1; i < N; i++) {
+    const up = h[i] - h[i - 1], dn = l[i - 1] - l[i];
+    pdm[i] = up > dn && up > 0 ? up : 0;
+    mdm[i] = dn > up && dn > 0 ? dn : 0;
+  }
+  let sTR = 0, sP = 0, sM = 0;
+  for (let i = 1; i <= n; i++) { sTR += tr[i]; sP += pdm[i]; sM += mdm[i]; }
+  const dx = new Array(N).fill(NaN);
+  const calc = i => {
+    const pdi = sTR ? 100 * sP / sTR : 0, mdi = sTR ? 100 * sM / sTR : 0;
+    dx[i] = pdi + mdi ? 100 * Math.abs(pdi - mdi) / (pdi + mdi) : 0;
+  };
+  calc(n);
+  for (let i = n + 1; i < N; i++) {
+    sTR = sTR - sTR / n + tr[i]; sP = sP - sP / n + pdm[i]; sM = sM - sM / n + mdm[i];
+    calc(i);
+  }
+  let a = 0; for (let i = n; i < 2 * n; i++) a += dx[i];
+  a /= n; out[2 * n - 1] = a;
+  for (let i = 2 * n; i < N; i++) { a = (a * (n - 1) + dx[i]) / n; out[i] = a; }
+  return out;
+}
+// Sommets et creux marquants : un sommet est plus haut que les k bougies de chaque côté.
+function pivots(h, l, k) {
+  const highs = [], lows = [];
+  for (let i = k; i < h.length - k; i++) {
+    let isH = true, isL = true;
+    for (let j = 1; j <= k; j++) {
+      if (!(h[i] > h[i - j]) || !(h[i] >= h[i + j])) isH = false;
+      if (!(l[i] < l[i - j]) || !(l[i] <= l[i + j])) isL = false;
+      if (!isH && !isL) break;
+    }
+    if (isH) highs.push({ i, p: h[i] });
+    if (isL) lows.push({ i, p: l[i] });
+  }
+  return { highs, lows };
+}
+
+// ---------- bougies ----------
+function parseKlines(raw) {
+  const K = { t: [], o: [], h: [], l: [], c: [], v: [], qv: [], ct: [] };
+  for (const r of raw || []) {
+    K.t.push(+r[0]); K.o.push(+r[1]); K.h.push(+r[2]); K.l.push(+r[3]); K.c.push(+r[4]);
+    K.v.push(+r[5]); K.ct.push(+r[6]); K.qv.push(+r[7]);
+  }
+  return K;
+}
+// On ne garde que les bougies terminées : une bougie en cours donne de faux signaux.
+function closedOnly(K, now) {
+  if (!K || !K.t.length) return K;
+  let n = K.t.length;
+  while (n > 0 && K.ct[n - 1] > now) n--;
+  if (n === K.t.length) return K;
+  const out = {}; for (const key of Object.keys(K)) out[key] = K[key].slice(0, n);
+  return out;
+}
+
+// ---------- tendance ----------
+const TF_NAME = { '15m': '15 min', '1h': '1 h', '4h': '4 h', '1d': 'jour' };
+const TF_PROSE = { '15m': '15 min', '1h': '1 h', '4h': '4 h', '1d': 'journalière' };
+const echelles = tfs => (tfs.length === 1 ? 'à l\'échelle ' : 'aux échelles ') + liste(tfs.map(tf => TF_PROSE[tf]));
+function trendTF(K) {
+  if (!K || K.c.length < 55) return null;
+  const c = K.c, n = c.length;
+  const e20 = ema(c, 20), e50 = ema(c, 50), a = atr(K.h, K.l, c, 14), r = rsi(c, 14), dx = adx(K.h, K.l, c, 14);
+  const A = a[n - 1] || 1e-12;
+  const slopeRaw = (e50[n - 1] - e50[n - 6]) / A;
+  const slope = slopeRaw > 0.15 ? 1 : slopeRaw < -0.15 ? -1 : 0;
+  const from = Math.max(0, n - 120);
+  const pv = pivots(K.h.slice(from), K.l.slice(from), 3);
+  let struct = 0;
+  if (pv.highs.length >= 2 && pv.lows.length >= 2) {
+    const hh = pv.highs[pv.highs.length - 1].p > pv.highs[pv.highs.length - 2].p;
+    const hl = pv.lows[pv.lows.length - 1].p > pv.lows[pv.lows.length - 2].p;
+    struct = hh && hl ? 1 : !hh && !hl ? -1 : 0;
+  }
+  const raw = (c[n - 1] > e20[n - 1] ? 1 : -1) + (e20[n - 1] > e50[n - 1] ? 1 : -1) + slope + struct;
+  return { score: raw / 4, e20: e20[n - 1], e50: e50[n - 1], atr: A, rsi: r[n - 1], adx: dx[n - 1], close: c[n - 1], struct, slope };
+}
+function trendLabel(s) {
+  if (s >= 0.6) return 'hausse nette';
+  if (s >= 0.25) return 'plutôt en hausse';
+  if (s > -0.25) return 'sans direction';
+  if (s > -0.6) return 'plutôt en baisse';
+  return 'baisse nette';
+}
+function trendSet(ks, weights) {
+  const tfs = {}; let sum = 0, w = 0;
+  for (const tf of Object.keys(weights)) {
+    const t = trendTF(ks && ks[tf]);
+    tfs[tf] = t;
+    if (t) { sum += t.score * weights[tf]; w += weights[tf]; }
+  }
+  const score = w ? sum / w : 0;
+  return { score, label: trendLabel(score), tfs, coverage: w };
+}
+// Rejeu de l'historique : ce sont les tendances 1 h et 4 h de la crypto qui séparent le mieux gagnants et perdants.
+const W_COIN = { '4h': 0.40, '1h': 0.40, '15m': 0.10, '1d': 0.10 };
+const W_BTC = { '4h': 0.60, '1d': 0.40 };
+const TF_ORDER = ['15m', '1h', '4h', '1d'];
+
+// ---------- niveaux ----------
+function buildLevels(ks, price, A, t24) {
+  const L = [];
+  const add = (p, src, w) => { if (isFinite(p) && p > 0) L.push({ p, src, w }); };
+  const k1 = ks['1h'], k4 = ks['4h'], kd = ks['1d'];
+  if (k1 && k1.c.length > 20) {
+    const from = Math.max(0, k1.c.length - 200);
+    const pv = pivots(k1.h.slice(from), k1.l.slice(from), 3);
+    pv.highs.forEach(x => add(x.p, 'sommet récent (1 h)', 1));
+    pv.lows.forEach(x => add(x.p, 'creux récent (1 h)', 1));
+  }
+  if (k4 && k4.c.length > 20) {
+    const from = Math.max(0, k4.c.length - 150);
+    const pv = pivots(k4.h.slice(from), k4.l.slice(from), 2);
+    pv.highs.forEach(x => add(x.p, 'sommet marquant (4 h)', 2));
+    pv.lows.forEach(x => add(x.p, 'creux marquant (4 h)', 2));
+  }
+  if (kd && kd.c.length >= 2) {
+    const n = kd.c.length;
+    add(kd.h[n - 1], 'plus haut de la veille', 2); add(kd.l[n - 1], 'plus bas de la veille', 2);
+    const mm = d => ({ hi: Math.max.apply(null, kd.h.slice(-d)), lo: Math.min.apply(null, kd.l.slice(-d)) });
+    if (n >= 7) { const m = mm(7); add(m.hi, 'plus haut de 7 jours', 3); add(m.lo, 'plus bas de 7 jours', 3); }
+    if (n >= 30) { const m = mm(30); add(m.hi, 'plus haut de 30 jours', 3); add(m.lo, 'plus bas de 30 jours', 3); }
+  }
+  if (t24) { add(t24.high, 'plus haut de 24 h', 2); add(t24.low, 'plus bas de 24 h', 2); }
+  L.sort((a, b) => a.p - b.p);
+  const tol = 0.4 * A, groups = [];
+  for (const x of L) {
+    const g = last(groups);
+    if (g && x.p - g.hi <= tol) { g.items.push(x); g.hi = x.p; } else groups.push({ items: [x], hi: x.p });
+  }
+  const levels = groups.map(g => {
+    let w = 0, pw = 0, best = g.items[0];
+    for (const x of g.items) { w += x.w; pw += x.p * x.w; if (x.w > best.w) best = x; }
+    return { p: pw / w, src: best.src, w, n: g.items.length };
+  });
+  const dist = x => Object.assign(x, { dist: Math.abs(x.p - price), distPct: Math.abs(x.p - price) / price });
+  return {
+    res: levels.filter(x => x.p > price * 1.0002).map(dist),
+    sup: levels.filter(x => x.p < price * 0.9998).map(dist).reverse()
+  };
+}
+
+// ---------- foule : ce que font les autres traders ----------
+function crowdFacts(inp, k1h) {
+  const f = {};
+  if (inp.funding && isFinite(inp.funding.last)) {
+    const H = inp.funding.intervalH || 8;
+    f.fund8h = inp.funding.last * 8 / H; f.fundH = H;
+  }
+  if (inp.oi && inp.oi.length >= 25) {
+    const a = inp.oi[inp.oi.length - 25].q, b = last(inp.oi).q;
+    if (a > 0) f.oiChg24 = b / a - 1;
+  }
+  if (k1h && k1h.c.length >= 25) f.pxChg24 = last(k1h.c) / k1h.c[k1h.c.length - 25] - 1;
+  if (inp.ls && inp.ls.length) {
+    const cur = last(inp.ls).long; f.lsLong = cur;
+    if (inp.ls.length >= 48) {
+      let below = 0; for (const x of inp.ls) if (x.long < cur) below++;
+      f.lsRank = below / (inp.ls.length - 1);
+    }
+  }
+  if (inp.top && inp.top.length) f.topLong = last(inp.top).long;
+  if (inp.taker && inp.taker.length) {
+    const s = inp.taker.slice(-3); let buy = 0, sell = 0;
+    for (const x of s) { buy += x.buy; sell += x.sell; }
+    if (sell > 0 && buy > 0) f.taker3h = buy / sell;
+  }
+  return f;
+}
+
+// ---------- liquidité ----------
+function slippage(book, side, usd) {      // side : +1 achat (on consomme les vendeurs), −1 vente
+  if (!book || !book.bids || !book.asks || !book.bids.length || !book.asks.length) return null;
+  const mid = (book.bids[0][0] + book.asks[0][0]) / 2;
+  const lv = side > 0 ? book.asks : book.bids;
+  let left = usd, cost = 0, qty = 0;
+  for (const [p, q] of lv) {
+    const take = Math.min(left, p * q);
+    cost += take; qty += take / p; left -= take;
+    if (left <= 1e-9) break;
+  }
+  if (qty === 0) return null;
+  const avg = cost / qty;
+  return { pct: Math.abs(avg - mid) / mid, partial: left > 1e-9 };
+}
+
+// ---------- analyse d'un sens (achat ou vente) ----------
+function analyzeSide(d, ctx, opts) {
+  const { price, sym, coin, btc, A, t1h, t15, t4h, levels, cf, inp } = ctx;
+  const S = d > 0 ? 'achat' : 'vente';
+  const acheter = d > 0;
+  const B = { trend: [], timing: [], crowd: [], room: [], liq: [], profile: [] };
+  const push = (blk, pts, text) => B[blk].push({ pts, text, block: blk });
+
+  // 1. Tendance
+  const combined = btc ? 0.8 * coin.score + 0.2 * btc.score : coin.score;
+  const a = d * combined;
+  const agree = TF_ORDER.filter(tf => coin.tfs[tf] && d * coin.tfs[tf].score >= 0.5);
+  const against = TF_ORDER.filter(tf => coin.tfs[tf] && d * coin.tfs[tf].score <= -0.5);
+  const dirWord = acheter ? 'hausse' : 'baisse', oppWord = acheter ? 'baisse' : 'hausse';
+  const tPts = Math.round(d * coin.score * (btc ? 20 : 25));
+  if (d * coin.score >= 0.5) push('trend', tPts, `${sym} est en ${dirWord} ${echelles(agree)} : tu ${acheter ? 'achètes' : 'vends'} dans le sens du marché.`);
+  else if (d * coin.score >= 0.2) push('trend', tPts, `${sym} penche à la ${dirWord}, sans tendance franche.`);
+  else if (d * coin.score > -0.2) push('trend', tPts, `${sym} n'a pas de tendance claire : les faux départs sont fréquents.`);
+  else if (d * coin.score > -0.5) push('trend', tPts, `${sym} penche à la ${oppWord} : ton ${S} va plutôt contre le marché.`);
+  else push('trend', tPts, `Tu ${acheter ? 'achètes' : 'vends'} contre une ${oppWord} nette de ${sym} (${echelles(against)}).`);
+  if (btc) {
+    const bPts = Math.round(d * btc.score * 5), b = d * btc.score;
+    if (b >= 0.4) push('trend', bPts, `Le Bitcoin est aussi en ${dirWord} : tout le marché pousse dans ton sens.`);
+    else if (b <= -0.4) push('trend', bPts, `Le Bitcoin est en ${oppWord} : il tire le marché contre ton ${S}.`);
+    else push('trend', bPts, `Le Bitcoin n'aide ni ne gêne (${btc.label}).`);
+  }
+
+  // 2. Moment d'entrée
+  let x = null, r = null;
+  if (t1h) {
+    x = d * (price - t1h.e20) / A;                    // > 0 : le prix a déjà couru dans mon sens
+    r = acheter ? t1h.rsi : 100 - t1h.rsi;            // élevé : marché déjà tendu dans mon sens
+    const rsiTxt = Math.round(t1h.rsi);
+    if (x >= 2.5) push('timing', -3, `Le prix est déjà à ${fr(x, 1)} fois son mouvement horaire moyen ${acheter ? 'au-dessus' : 'en dessous'} de sa moyenne : tu arrives tard.`);
+    else if (x >= 1.5) push('timing', -1, `Le prix s'est déjà éloigné de sa moyenne horaire : l'entrée est tardive.`);
+    else if (x >= -1 && x <= 0.6 && a >= 0.2) push('timing', 3, `Le prix est revenu près de sa moyenne horaire : c'est là qu'on entre dans une tendance, pas ${acheter ? 'au sommet' : 'au fond du trou'}.`);
+    else if (x < -1.5) push('timing', -2, `Un mouvement de ${oppWord} puissant est en cours sur 1 h : attends qu'il s'essouffle.`);
+    if (r >= 75) push('timing', -2, `Marché déjà très ${acheter ? 'suracheté' : 'survendu'} sur 1 h (indice de force à ${rsiTxt}) : les ${acheter ? 'replis' : 'rebonds'} partent souvent d'ici.`);
+    else if (r >= 68) push('timing', -1, `Marché ${acheter ? 'suracheté' : 'survendu'} sur 1 h (indice de force à ${rsiTxt}).`);
+    else if (r <= 35 && a >= 0.2) push('timing', 2, `Le ${acheter ? 'repli' : 'rebond'} s'essouffle (indice de force à ${rsiTxt}) dans une tendance à la ${dirWord} : bon moment pour un ${acheter ? 'acheteur' : 'vendeur'}.`);
+  }
+  if (t4h) {
+    const r4 = acheter ? t4h.rsi : 100 - t4h.rsi;
+    if (r4 >= 78) push('timing', -2, `Même sur 4 h, le marché est à l'extrême (indice de force à ${Math.round(t4h.rsi)}).`);
+  }
+  if (t15) {
+    const s15 = d * t15.score;
+    if (s15 >= 0.5) push('timing', 2, `Le très court terme (15 min) repart dans ton sens.`);
+    else if (s15 <= -0.5) push('timing', -2, `Le très court terme (15 min) va encore contre toi : attends qu'il se retourne.`);
+  }
+
+  // 3. Foule
+  let myPay = null, crowdRisk = 0;
+  if (cf.fund8h != null) {
+    myPay = acheter ? cf.fund8h : -cf.fund8h;
+    const camp = acheter ? 'acheteurs' : 'vendeurs';
+    if (myPay >= 0.0008) push('crowd', -8, `Les ${camp} paient cher pour rester en position (${fmtAbsPct(cf.fund8h, 3)} par 8 h) : ton camp est surchargé, terrain des retournements violents.`);
+    else if (myPay >= 0.0003) push('crowd', -4, `Les ${camp} paient pour rester en position (${fmtAbsPct(cf.fund8h, 3)} par 8 h) : ton camp commence à être chargé.`);
+    else if (myPay <= -0.0003) push('crowd', 3, `Tu es payé pour tenir la position : c'est le camp d'en face qui est surchargé.`);
+    crowdRisk += clamp(myPay / 0.001, 0, 1) * 40;
+  }
+  if (cf.lsLong != null && cf.lsRank != null) {
+    const myShare = acheter ? cf.lsLong : 1 - cf.lsLong;
+    const myRank = acheter ? cf.lsRank : 1 - cf.lsRank;     // proche de 1 : mon camp plus fourni que d'habitude
+    const camp = acheter ? 'acheteurs' : 'vendeurs';
+    if (myRank >= 0.85 && myShare >= (acheter ? 0.65 : 0.45)) {
+      push('crowd', -5, `${Math.round(myShare * 100)}${NBSP}% des comptes sont ${camp}, plus que d'habitude : quand tout le monde est du même côté, le marché part souvent à l'opposé.`);
+      crowdRisk += 25;
+    } else if (myRank <= 0.15) {
+      push('crowd', 3, `Peu de comptes sont ${camp} en ce moment (${Math.round(myShare * 100)}${NBSP}%) : si ceux d'en face doivent couper, ça pousse dans ton sens.`);
+    } else crowdRisk += clamp((myRank - 0.5) * 2, 0, 1) * 12;
+  }
+  if (cf.oiChg24 != null && cf.pxChg24 != null) {
+    const mv = d * cf.pxChg24, oi = cf.oiChg24;
+    if (oi >= 0.07 && mv >= 0.02) push('crowd', 3, `De nouvelles positions s'ouvrent dans ton sens (${fmtPct(oi, 0)} de positions ouvertes en 24 h).`);
+    else if (oi >= 0.07 && mv <= -0.02) push('crowd', -4, `De nouvelles positions alimentent le mouvement contre toi (${fmtPct(oi, 0)} de positions ouvertes en 24 h).`);
+    else if (oi <= -0.07 && mv >= 0.02) push('crowd', -2, `Le mouvement dans ton sens vient surtout de positions qui se ferment : il peut s'épuiser.`);
+    else if (oi <= -0.07 && mv <= -0.02) push('crowd', 2, `Le mouvement contre toi vient de positions qui se ferment, pas de nouveaux entrants : il peut s'épuiser.`);
+  }
+  if (cf.taker3h != null) {
+    const tk = acheter ? cf.taker3h : 1 / cf.taker3h;
+    if (tk >= 1.15) push('crowd', 2, `Depuis 3 h, les ordres pressés vont dans ton sens.`);
+    else if (tk <= 0.87) push('crowd', -3, `Depuis 3 h, les ordres pressés vont contre toi.`);
+  }
+  if (r != null) crowdRisk += clamp((r - 50) / 30, 0, 1) * 20;
+  if (x != null) crowdRisk += clamp(x / 3, 0, 1) * 15;
+  crowdRisk = Math.round(clamp(crowdRisk, 0, 100));
+
+  // 4. Plan : stop, objectif, taille
+  const behind = acheter ? levels.sup : levels.res;      // où cacher le stop
+  const ahead = acheter ? levels.res : levels.sup;       // obstacles sur le chemin
+  // Stop : derrière le premier niveau situé entre 0,7 et 1,6 fois le mouvement horaire moyen.
+  // (Dans l'historique rejoué, un trade parti de plus de 2 % dans le mauvais sens n'est jamais revenu sans passer par 4 % ou plus.)
+  const minD = 0.7 * A, maxD = 1.6 * A, buf = 0.15 * A;
+  let stop, stopWhy;
+  const lv = behind.find(l => l.dist >= minD);
+  if (lv && lv.dist <= maxD) { stop = lv.p - d * buf; stopWhy = `juste ${acheter ? 'sous' : 'au-dessus'} du ${lv.src} à ${fmtPrice(lv.p)}`; }
+  else { stop = price - d * 1.2 * A; stopWhy = `à 1,2 fois le mouvement horaire moyen (aucun niveau net à proximité)`; }
+  const risk = Math.abs(stop - price), stopPct = risk / price;
+  const fee = 2 * (opts.feeRate != null ? opts.feeRate : 0.0005);
+  const strong = ahead.filter(l => l.w >= 2);            // un simple creux horaire n'est pas un obstacle
+  const first = strong[0] || null;
+  const roomR = first ? first.dist / risk : Infinity;
+  const tLv = strong.find(l => l.dist >= 1.2 * risk);
+  const t1 = tLv ? tLv.p : price + d * 2 * risk;
+  const t1Why = tLv ? tLv.src : 'objectif théorique à 2 fois le risque (aucun niveau connu devant)';
+  const rr = Math.abs(t1 - price) / risk;
+  const maxLoss = opts.maxLoss || 150, usual = opts.usualSize || 10000;
+  const ideal = maxLoss / (stopPct + fee);
+  const capped = ideal > usual;                         // jamais plus gros que sa taille habituelle
+  const size = capped ? usual : ideal;
+  const plan = {
+    entry: price, stop, stopPct, stopWhy, t1, t1Why, rr, roomR, size, capped, lossAtStop: size * (stopPct + fee), maxLoss,
+    usualSize: usual, usualLoss: usual * (stopPct + fee), fees: size * fee,
+    gainAtT1: size * (Math.abs(t1 - price) / price - fee)
+  };
+  const obst = acheter ? 'résistance' : 'support';
+  if (!first) push('room', 0, `Aucun niveau marquant devant : le prix est en terrain dégagé.`);
+  else push('room', 0, `Premier ${obst} marquant : ${fmtPrice(first.p)} (${first.src}), à ${fr(roomR, 1)} fois la distance de ton stop.`);
+
+  // 5. Liquidité
+  const vol = inp.t24 ? inp.t24.quoteVol : null;
+  if (vol != null) {
+    if (vol < 15e6) push('liq', -9, `Crypto peu échangée (${fmtVol(vol)} par jour) : mèches, écarts de prix, sorties difficiles.`);
+    else if (vol < 50e6) push('liq', -4, `Crypto moyennement échangée (${fmtVol(vol)} par jour) : les mouvements y sont plus brutaux.`);
+  }
+  const slip = slippage(inp.book, d, usual);
+  if (slip && (slip.pct >= 0.0015 || slip.partial)) push('liq', -3, `Un ordre au marché de ${fmtUsd(usual)} décale le prix d'environ ${fmtAbsPct(slip.pct, 2)}${slip.partial ? ' ou plus' : ''}.`);
+  if (A / price >= 0.025) push('liq', -2, `Très nerveux en ce moment : environ ${fmtAbsPct(A / price)} de mouvement par heure.`);
+
+  // 6. Son historique
+  const P = opts.profile;
+  if (P && P.bySide) {
+    const sideKey = acheter ? 'LONG' : 'SHORT';
+    const ss = P.bySymbolSide && P.bySymbolSide[inp.symbol + '|' + sideKey];
+    const sy = P.bySymbol && P.bySymbol[inp.symbol];
+    const st = ss && ss.n >= 8 ? ss : P.bySide[sideKey];
+    const sur = ss && ss.n >= 8 ? ` sur ${sym}` : '';
+    const mot = acheter ? 'achats' : 'ventes';
+    if (st && st.n >= 8) {
+      if (st.net < 0 && st.win < 0.4) push('profile', -4, `Dans ton historique, tes ${mot}${sur} perdent : ${Math.round(st.win * 100)}${NBSP}% de gagnants sur ${st.n} trades.`);
+      else if (st.net > 0 && st.win >= 0.5) push('profile', 3, `Dans ton historique, tes ${mot}${sur} gagnent : ${Math.round(st.win * 100)}${NBSP}% de gagnants sur ${st.n} trades.`);
+    }
+    if ((!sy || sy.n < 3) && P.rare && P.rare.net < 0) push('profile', -3, `Tu connais peu ${sym} : les cryptos que tu as tradées une ou deux fois t'ont coûté ${fmtUsd(Math.abs(P.rare.net))} au total.`);
+  }
+
+  // Note finale
+  const lim = { trend: [-25, 25], timing: [-5, 5], crowd: [-15, 10], room: [0, 0], liq: [-13, 0], profile: [-7, 3] };
+  const pts = {}; let score = 50;
+  for (const k of Object.keys(B)) { pts[k] = clamp(B[k].reduce((s, l) => s + l.pts, 0), lim[k][0], lim[k][1]); score += pts[k]; }
+  if (a <= -0.5) score = Math.min(score, 40);
+  if (vol != null && vol < 5e6) score = Math.min(score, 40);
+  if (crowdRisk >= 75) score = Math.min(score, 55);
+  score = Math.round(clamp(score, 0, 100));
+  const verdict = score >= 65 ? 'vert' : score >= 45 ? 'orange' : 'rouge';
+  let title, advice;
+  if (verdict === 'vert') { title = 'Conditions favorables'; advice = `Les conditions sont réunies pour un${acheter ? ' achat' : 'e vente'}. Tiens-toi au plan.`; }
+  else if (verdict === 'orange') {
+    title = pts.trend < 8 ? 'Pas de tendance nette' : pts.crowd <= -5 ? 'Camp surchargé' : pts.liq <= -4 ? 'Marché trop mince' : pts.timing <= -3 ? 'Bon sens, moment discutable' : 'Conditions moyennes';
+    advice = 'Attends un meilleur moment, ou divise ta taille par deux.';
+  } else { title = a <= -0.2 ? 'Contre la tendance' : 'Conditions défavorables'; advice = 'Rien ne presse : passe ton tour sur ce trade.'; }
+  const all = [].concat(B.trend, B.timing, B.crowd, B.room, B.liq, B.profile);
+  const reasons = all.filter(l => l.pts !== 0).sort((p, q) => Math.abs(q.pts) - Math.abs(p.pts)).slice(0, 3);
+  return { dir: d, score, verdict, title, advice, reasons, blocks: B, pts, plan, crowdRisk, align: a };
+}
+
+// ---------- analyse complète ----------
+function analyze(inp, opts) {
+  opts = opts || {};
+  const now = inp.now || Date.now();
+  const ks = {}; for (const tf of Object.keys(inp.k || {})) ks[tf] = closedOnly(inp.k[tf], now);
+  const bk = inp.btc ? {} : null;
+  if (bk) for (const tf of Object.keys(inp.btc)) bk[tf] = closedOnly(inp.btc[tf], now);
+  const coin = trendSet(ks, W_COIN);
+  const btc = bk ? trendSet(bk, W_BTC) : null;
+  const t1h = coin.tfs['1h'], t15 = coin.tfs['15m'], t4h = coin.tfs['4h'];
+  if (!t1h) return { ok: false, error: 'Pas assez d\'historique pour analyser cette crypto.' };
+  const price = inp.price || t1h.close;
+  const A = t1h.atr;
+  const levels = buildLevels(ks, price, A, inp.t24);
+  const cf = crowdFacts(inp, ks['1h']);
+  const sym = coinName(inp.symbol);
+  const ctx = { price, sym, coin, btc, A, t1h, t15, t4h, levels, cf, inp };
+  const long = analyzeSide(1, ctx, opts), short = analyzeSide(-1, ctx, opts);
+  const best = Math.max(long.score, short.score) < 45 ? null : long.score >= short.score ? 'long' : 'short';
+
+  // Lecture du marché : le résumé d'analyste, indépendant du sens choisi
+  const lecture = [];
+  const names = TF_ORDER.filter(tf => coin.tfs[tf]);
+  const up = names.filter(tf => coin.tfs[tf].score >= 0.5);
+  const dn = names.filter(tf => coin.tfs[tf].score <= -0.5);
+  if (dn.length && up.length) lecture.push(`${sym} est en baisse ${echelles(dn)} mais en hausse ${echelles(up)} : les échelles de temps se contredisent.`);
+  else if (dn.length) lecture.push(`${sym} est en baisse ${echelles(dn)}.`);
+  else if (up.length) lecture.push(`${sym} est en hausse ${echelles(up)}.`);
+  else lecture.push(`${sym} n'a pas de direction nette en ce moment.`);
+  if (btc) lecture.push(`Le Bitcoin, qui entraîne tout le marché, est ${btc.label === 'sans direction' ? 'sans direction' : 'en ' + btc.label.replace('plutôt en ', 'légère ')}.`);
+  if (cf.fund8h != null) {
+    if (cf.fund8h <= -0.0003) lecture.push(`Les vendeurs paient pour garder leurs positions : ils sont nombreux, un rebond brutal est possible.`);
+    else if (cf.fund8h >= 0.0003) lecture.push(`Les acheteurs paient pour garder leurs positions : ils sont nombreux, une chute brutale est possible.`);
+  }
+  if (cf.oiChg24 != null && Math.abs(cf.oiChg24) >= 0.07) lecture.push(`Les positions ouvertes ont ${cf.oiChg24 > 0 ? 'augmenté' : 'diminué'} de ${fmtAbsPct(cf.oiChg24, 0)} en 24 h.`);
+  if (levels.res[0] || levels.sup[0]) lecture.push(`${levels.res[0] ? 'Résistance la plus proche : ' + fmtPrice(levels.res[0].p) + '. ' : ''}${levels.sup[0] ? 'Support le plus proche : ' + fmtPrice(levels.sup[0].p) + '.' : ''}`.trim());
+
+  return {
+    ok: true, symbol: inp.symbol, sym, price, now, coin, btc, atr1h: A, atrPct: A / price,
+    levels, crowd: cf, vol24: inp.t24 ? inp.t24.quoteVol : null, chg24: inp.t24 ? inp.t24.chgPct : null,
+    long, short, best, lecture
+  };
+}
+
+const api = { ema, rsi, atr, adx, pivots, parseKlines, closedOnly, trendTF, trendSet, trendLabel, buildLevels, slippage, analyze,
+  fmt: { fr, price: fmtPrice, pct: fmtPct, absPct: fmtAbsPct, usd: fmtUsd, vol: fmtVol, coin: coinName }, TF_NAME };
+if (typeof module !== 'undefined' && module.exports) module.exports = api;
+root.Vigie = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+</script>
+<script>
+/* Vigie — connexion à Binance (marché des contrats perpétuels).
+   Données publiques uniquement : aucune clé, aucun compte, rien n'est envoyé ailleurs. */
+(function (root) {
+'use strict';
+const API = 'https://fapi.binance.com';
+const V = root.Vigie;
+
+function fail(code, msg) { const e = new Error(msg); e.code = code; return e; }
+async function get(path, timeout) {
+  const ctl = new AbortController();
+  const to = setTimeout(() => ctl.abort(), timeout || 10000);
+  try {
+    const r = await fetch(API + path, { signal: ctl.signal, cache: 'no-store' });
+    if (r.status === 429 || r.status === 418) throw fail('rate', 'Binance demande de ralentir. Réessaie dans une minute.');
+    if (r.status === 451 || r.status === 403) throw fail('geo', 'Binance refuse la connexion depuis cet endroit ou ce réseau.');
+    let j = null; try { j = await r.json(); } catch (e) { /* réponse illisible */ }
+    if (!r.ok || j == null) throw fail('api', (j && j.msg) || ('Réponse inattendue de Binance (' + r.status + ').'));
+    return j;
+  } catch (e) {
+    if (e.code) throw e;
+    if (e.name === 'AbortError') throw fail('timeout', 'Binance ne répond pas. Vérifie ta connexion.');
+    throw fail('net', 'Pas de connexion à Binance. Vérifie ton réseau.');
+  } finally { clearTimeout(to); }
+}
+const soft = p => p.then(v => v, () => null);          // donnée facultative : son absence n'empêche pas l'analyse
+const kl = (s, tf, limit) => get('/fapi/v1/klines?symbol=' + s + '&interval=' + tf + '&limit=' + limit).then(V.parseKlines);
+
+let btcCache = { t: 0, p: null };
+function btcKlines() {
+  if (btcCache.p && Date.now() - btcCache.t < 60000) return btcCache.p;
+  const p = Promise.all([kl('BTCUSDT', '4h', 300), kl('BTCUSDT', '1d', 200)]).then(a => ({ '4h': a[0], '1d': a[1] }));
+  btcCache = { t: Date.now(), p };
+  p.catch(() => { btcCache = { t: 0, p: null }; });
+  return p;
+}
+
+// Rassemble tout ce dont le moteur a besoin pour une crypto.
+async function load(symbol, opt) {
+  opt = opt || {};
+  const isBtc = symbol === 'BTCUSDT';
+  const q = '?symbol=' + symbol;
+  const req = {
+    k15: kl(symbol, '15m', 200), k1: kl(symbol, '1h', 300), k4: kl(symbol, '4h', 300), kd: kl(symbol, '1d', 200),
+    btc: isBtc ? Promise.resolve(null) : btcKlines(),
+    prem: soft(get('/fapi/v1/premiumIndex' + q)),
+    fund: soft(get('/fapi/v1/fundingRate' + q + '&limit=4')),
+    oi: soft(get('/futures/data/openInterestHist' + q + '&period=1h&limit=30')),
+    ls: soft(get('/futures/data/globalLongShortAccountRatio' + q + '&period=1h&limit=120')),
+    top: soft(get('/futures/data/topLongShortPositionRatio' + q + '&period=1h&limit=2')),
+    taker: soft(get('/futures/data/takerlongshortRatio' + q + '&period=1h&limit=4')),
+    t24: soft(get('/fapi/v1/ticker/24hr' + q)),
+    book: opt.light ? Promise.resolve(null) : soft(get('/fapi/v1/depth' + q + '&limit=100'))
+  };
+  const keys = Object.keys(req), vals = await Promise.all(keys.map(k => req[k])), r = {};
+  keys.forEach((k, i) => { r[k] = vals[i]; });
+
+  const num = a => (Array.isArray(a) ? a : []);
+  let funding = null;
+  const fh = num(r.fund);
+  let intervalH = 8;
+  if (fh.length >= 2) { const h = Math.round((fh[fh.length - 1].fundingTime - fh[fh.length - 2].fundingTime) / 3600000); if (h >= 1 && h <= 8) intervalH = h; }
+  if (r.prem && isFinite(+r.prem.lastFundingRate)) funding = { last: +r.prem.lastFundingRate, intervalH };
+  else if (fh.length) funding = { last: +fh[fh.length - 1].fundingRate, intervalH };
+  const t24 = r.t24 && isFinite(+r.t24.quoteVolume) ? { chgPct: +r.t24.priceChangePercent, quoteVol: +r.t24.quoteVolume, high: +r.t24.highPrice, low: +r.t24.lowPrice, last: +r.t24.lastPrice } : null;
+  const price = r.prem && +r.prem.markPrice > 0 ? +r.prem.markPrice : t24 && t24.last > 0 ? t24.last : null;
+  return {
+    symbol, now: r.prem && r.prem.time ? +r.prem.time : Date.now(), price,
+    k: { '15m': r.k15, '1h': r.k1, '4h': r.k4, '1d': r.kd }, btc: r.btc,
+    funding,
+    oi: num(r.oi).map(x => ({ t: +x.timestamp, q: +x.sumOpenInterest })),
+    ls: num(r.ls).map(x => ({ t: +x.timestamp, long: +x.longAccount })),
+    top: num(r.top).map(x => ({ t: +x.timestamp, long: +x.longAccount })),
+    taker: num(r.taker).map(x => ({ t: +x.timestamp, buy: +x.buyVol, sell: +x.sellVol })),
+    t24,
+    book: r.book && r.book.bids ? { bids: r.book.bids.map(x => [+x[0], +x[1]]), asks: r.book.asks.map(x => [+x[0], +x[1]]) } : null
+  };
+}
+
+// Liste des cryptos négociables, de la plus échangée à la moins échangée.
+let symCache = { t: 0, v: null };
+async function symbols() {
+  if (symCache.v && Date.now() - symCache.t < 300000) return symCache.v;
+  const all = await get('/fapi/v1/ticker/24hr', 15000);
+  const v = all.filter(x => /^[A-Z0-9]+USDT$/.test(x.symbol) && +x.quoteVolume > 0 && Date.now() - +x.closeTime < 3 * 86400000)
+    .map(x => ({ symbol: x.symbol, last: +x.lastPrice, chgPct: +x.priceChangePercent, quoteVol: +x.quoteVolume }))
+    .sort((a, b) => b.quoteVol - a.quoteVol);
+  symCache = { t: Date.now(), v };
+  return v;
+}
+async function quote(symbol) {
+  const p = await get('/fapi/v1/premiumIndex?symbol=' + symbol, 6000);
+  return { price: +p.markPrice, time: +p.time };
+}
+
+root.VigieData = { load, symbols, quote, API };
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+</script>
+<script>
+/* Vigie — l'écran. Trois vues : Analyser, Marché, Profil. */
+(function () {
+'use strict';
+const V = window.Vigie, D = window.VigieData, F = V.fmt;
+const $ = (s, r) => (r || document).querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('vigie.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('vigie.' + k, JSON.stringify(v)); } catch (e) { /* stockage indisponible : on continue sans */ } },
+  del(k) { try { localStorage.removeItem('vigie.' + k); } catch (e) { /* idem */ } }
+};
+const FAVS = ['INJUSDT', 'NEARUSDT', 'SOLUSDT', 'HYPEUSDT', 'ARBUSDT', 'BTCUSDT', 'ETHUSDT'];
+const S = {
+  tab: 'analyser', symbol: store.get('symbol', 'INJUSDT'), dir: store.get('dir', -1),
+  favs: store.get('favs', FAVS), profile: store.get('profile', null),
+  maxLoss: store.get('maxLoss', 150), usualSize: store.get('usualSize', null),
+  a: null, loading: false, error: null, at: 0, tryAt: 0, live: null, liveOk: true, lastVerdict: null, fresh: false,
+  open: {}, radar: [], radarAt: 0, radarLoading: false, radarErr: null,
+  sheet: false, list: null, listErr: null, q: '', note: null
+};
+const usual = () => S.usualSize || (S.profile && S.profile.tailleHabituelle) || 10000;
+const opts = () => ({ maxLoss: S.maxLoss, usualSize: usual(), profile: S.profile });
+const side = a => (S.dir > 0 ? a.long : a.short);
+
+const I = {
+  chev: '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg>',
+  arrow: '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg>',
+  scope: '<svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M11 1.5v4M11 16.5v4M1.5 11h4M16.5 11h4"/><circle cx="11" cy="11" r="1.4" fill="currentColor" stroke="none"/></svg>',
+  waves: '<svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 7c2.2-2 4.3-2 6.5 0s4.3 2 6.5 0 3.3-1.6 5-.6M2 12.5c2.2-2 4.3-2 6.5 0s4.3 2 6.5 0 3.3-1.6 5-.6M2 18c2.2-2 4.3-2 6.5 0s4.3 2 6.5 0 3.3-1.6 5-.6"/></svg>',
+  user: '<svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="7.5" r="3.8"/><path d="M3.5 19.5c1-4 4-5.5 7.5-5.5s6.5 1.5 7.5 5.5"/></svg>',
+  star: '<svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.7L10 14.8l-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg>'
+};
+
+// ---------- petites briques d'affichage ----------
+const tag = p => (p > 0 ? `<span class="tag plus">+${p}</span>` : p < 0 ? `<span class="tag minus">−${Math.abs(p)}</span>` : '<span class="tag">info</span>');
+const lines = arr => (arr && arr.length ? `<ul class="lines">${arr.map(l => `<li class="${l.pts > 0 ? 'pro' : l.pts < 0 ? 'con' : ''}">${esc(l.text)}</li>`).join('')}</ul>` : '<p class="empty">Rien à signaler.</p>');
+function tfCell(t) {
+  if (!t) return '<span class="tf na" role="img" aria-label="pas assez d\'historique">–</span>';
+  const s = t.score, cls = s >= 0.25 ? 'up' : s <= -0.25 ? 'dn' : 'fl';
+  const r = s >= 0.6 ? -60 : s >= 0.25 ? -30 : s > -0.25 ? 0 : s > -0.6 ? 30 : 60;
+  return `<span class="tf ${cls}" style="--r:${r}deg" role="img" aria-label="${esc(V.trendLabel(s))}">${I.arrow}</span>`;
+}
+function det(key, title, pts, body) {
+  return `<details data-key="${key}" ${S.open[key] ? 'open' : ''}><summary>${esc(title)}${tag(pts)}</summary><div class="inner">${body}</div></details>`;
+}
+const ago = t => { const s = Math.max(0, Math.round((Date.now() - t) / 1000)); return s < 5 ? 'à l\'instant' : s < 90 ? `il y a ${s} s` : `il y a ${Math.round(s / 60)} min`; };
+
+// ---------- vue Analyser ----------
+function viewAnalyser() {
+  const a = S.a, name = F.coin(S.symbol);
+  let h = `<div class="pick">
+    <button class="coin" data-act="sheet" aria-label="Changer de crypto, actuellement ${esc(name)}"><span>${esc(name)}</span>${I.chev}</button>
+    <div class="seg" role="group" aria-label="Sens du trade">
+      <button data-act="dir" data-dir="-1" aria-pressed="${S.dir < 0}">Vente</button>
+      <button data-act="dir" data-dir="1" aria-pressed="${S.dir > 0}">Achat</button>
+    </div></div>`;
+  if (!a) {
+    if (S.error) return h + `<div class="msg" role="alert"><p>${esc(S.error)}</p><button class="btn main" data-act="refresh">Réessayer</button></div>`;
+    return h + `<div class="verdict wait" aria-live="polite"><div class="feu"></div><div><h2>Analyse en cours</h2><p class="advice">Lecture du marché sur Binance…</p></div><div></div></div>`;
+  }
+  const s = side(a), p = s.plan, buy = S.dir > 0;
+  const px = S.live || a.price;
+  h += `<div class="quote"><span class="px" id="px">${F.price(px)}&nbsp;$</span>
+    ${a.chg24 != null ? `<span class="chg">${F.pct(a.chg24 / 100)} sur 24 h</span>` : ''}
+    <span class="live ${S.liveOk ? '' : 'off'}" id="live">${S.liveOk ? 'en direct' : 'hors ligne'}</span></div>`;
+  h += `<section class="verdict v-${s.verdict} ${S.fresh ? 'fresh' : ''}" aria-live="polite">
+    <div class="feu" role="img" aria-label="Feu ${s.verdict}"></div>
+    <div><h2>${esc(s.title)}</h2><p class="advice">${esc(s.advice)}</p></div>
+    <div class="note" aria-label="Note ${s.score} sur 100">${s.score}<small>sur 100</small></div></section>`;
+  h += `<ul class="reasons">${s.reasons.map(r => `<li class="${r.pts > 0 ? 'pro' : 'con'}">${esc(r.text)}</li>`).join('')}</ul>`;
+  if (S.error) h += `<p class="aside" role="status">Dernière actualisation impossible : ${esc(S.error)}</p>`;
+
+  h += `<section class="block"><h3>${s.verdict === 'rouge' ? 'Le plan, si tu y vas quand même' : 'Ton plan'}</h3><div class="plan">
+    <div class="row"><span class="k">Stop</span><span class="v">${F.price(p.stop)}&nbsp;$</span><span class="s">${F.absPct(p.stopPct)} ${buy ? 'sous le prix' : 'au-dessus du prix'}, ${esc(p.stopWhy)}.</span></div>
+    <div class="row"><span class="k">Taille</span><span class="v">${F.usd(p.size)}</span><span class="s">${p.capped ? `Ta taille habituelle, inutile de prendre plus. Si le stop saute, tu perds environ ${F.usd(p.lossAtStop)}, frais compris.` : `Si le stop saute, tu perds ${F.usd(p.maxLoss)}, frais compris. Pas plus.`}</span></div>
+    <div class="row"><span class="k">Objectif</span><span class="v">${F.price(p.t1)}&nbsp;$</span><span class="s">${esc(p.t1Why.charAt(0).toUpperCase() + p.t1Why.slice(1))} : ${F.fr(p.rr, 1)} fois ton risque, environ +${F.usd(Math.max(0, p.gainAtT1))}.</span></div>
+  </div>${p.capped ? '' : `<p class="aside">Avec ta taille habituelle (${F.usd(p.usualSize)}), ce stop te coûterait ${F.usd(p.usualLoss)}.</p>`}</section>`;
+
+  h += `<section class="block lecture"><h3>Lecture du marché</h3><p>${a.lecture.map(esc).join(' ')}</p></section>`;
+
+  // détails
+  const B = s.blocks, P = s.pts, cf = a.crowd;
+  const order = ['15m', '1h', '4h', '1d'];
+  let tend = `<div class="tfs"><span></span>${order.map(tf => `<span class="h">${V.TF_NAME[tf]}</span>`).join('')}
+    <span class="n">${esc(a.sym)}</span>${order.map(tf => tfCell(a.coin.tfs[tf])).join('')}`;
+  if (a.btc) tend += `<span class="n">Bitcoin</span>${order.map(tf => (tf in a.btc.tfs ? tfCell(a.btc.tfs[tf]) : '<span></span>')).join('')}`;
+  tend += `</div>${lines(B.trend)}`;
+
+  const facts = [];
+  if (cf.fund8h != null) facts.push(['Qui paie pour rester en position', Math.abs(cf.fund8h) < 0.00005 ? 'personne' : `les ${cf.fund8h > 0 ? 'acheteurs' : 'vendeurs'}, ${F.absPct(cf.fund8h, 3)} par 8 h`]);
+  if (cf.lsLong != null) facts.push(['Comptes côté achat', Math.round(cf.lsLong * 100) + '&nbsp;%']);
+  if (cf.topLong != null) facts.push(['Gros comptes côté achat', Math.round(cf.topLong * 100) + '&nbsp;%']);
+  if (cf.oiChg24 != null) facts.push(['Positions ouvertes sur 24 h', F.pct(cf.oiChg24, 0)]);
+  if (cf.taker3h != null) facts.push(['Ordres pressés depuis 3 h', cf.taker3h > 1.08 ? 'plutôt acheteurs' : cf.taker3h < 0.93 ? 'plutôt vendeurs' : 'équilibrés']);
+  const rk = s.crowdRisk, rkLab = rk >= 60 ? 'élevé' : rk >= 35 ? 'moyen' : 'faible';
+  const foule = (facts.length ? `<dl class="facts">${facts.map(f => `<dt>${f[0]}</dt><dd>${f[1]}</dd>`).join('')}</dl>` : '<p class="empty">Binance ne fournit pas ces chiffres pour cette crypto.</p>')
+    + `<dl class="facts"><dt>Risque de retournement violent contre ${buy ? 'un achat' : 'une vente'}</dt><dd>${rkLab}</dd></dl>
+       <div class="gauge" style="--w:${rk}%;--c:var(--${rk >= 60 ? 'stop' : rk >= 35 ? 'wait' : 'go'})"><i></i></div>` + (B.crowd.length ? lines(B.crowd) : '');
+
+  const lv = a.levels, rs = lv.res.slice(0, 3).reverse(), sp = lv.sup.slice(0, 3);
+  const lrow = l => `<li><span class="src">${esc(l.src)}</span><span class="d">${F.pct((l.p - px) / px)}</span><span class="p">${F.price(l.p)}</span></li>`;
+  const niveaux = `<ul class="ladder">${rs.map(lrow).join('')}<li class="here"><span>Prix actuel</span><span class="d"></span><span class="p">${F.price(px)}</span></li>${sp.map(lrow).join('')}</ul>${lines(B.room)}`;
+
+  const liq = `<dl class="facts">${a.vol24 != null ? `<dt>Échangé en 24 h</dt><dd>${F.vol(a.vol24)}</dd>` : ''}<dt>Mouvement moyen par heure</dt><dd>${F.absPct(a.atrPct)}</dd></dl>${B.liq.length ? lines(B.liq) : '<p class="empty">Assez de volume pour entrer et sortir sans peine.</p>'}`;
+  const hist = S.profile ? (B.profile.length ? lines(B.profile) : '<p class="empty">Rien de marquant dans ton historique pour ce cas.</p>')
+    : '<p class="empty">Importe ton profil dans l\'onglet Profil pour comparer ce trade à tes résultats passés.</p>';
+
+  h += `<section class="block"><h3>L'analyse en détail</h3>
+    ${det('trend', 'Tendance', P.trend, tend)}
+    ${det('timing', 'Moment d\'entrée', P.timing, lines(B.timing))}
+    ${det('crowd', 'Les autres traders', P.crowd, foule)}
+    ${det('room', 'Niveaux de prix', 0, niveaux)}
+    ${det('liq', 'Volume et nervosité', P.liq, liq)}
+    ${det('profile', 'Ton historique', P.profile, hist)}</section>`;
+  h += `<div class="foot"><span id="age">Mis à jour ${ago(S.at)}</span><button class="btn" data-act="refresh">${S.loading ? 'Actualisation…' : 'Actualiser'}</button></div>
+    <p class="legal">Vigie décrit des conditions de marché avec des règles fixes. Elle ne prédit pas les prix et ne remplace pas ton jugement. Ce n'est pas un conseil en placement.</p>`;
+  return h;
+}
+
+// ---------- vue Marché ----------
+function viewMarche() {
+  let h = `<section class="block" style="margin-top:8px"><h3>Tes cryptos, de la plus nette à la moins nette</h3>
+    <p class="lead">Pour chacune, le sens le mieux noté en ce moment. Touche une ligne pour voir l'analyse.</p>`;
+  if (S.radarErr && !S.radar.length) return h + `<div class="msg" role="alert"><p>${esc(S.radarErr)}</p><button class="btn main" data-act="radar">Réessayer</button></div></section>`;
+  const rows = S.radar.slice().sort((x, y) => Math.max(y.long.score, y.short.score) - Math.max(x.long.score, x.short.score));
+  h += `<ul class="rows">${rows.map(a => {
+    const b = a.best ? a[a.best] : null;
+    const c = b ? (b.verdict === 'vert' ? 'go' : 'wait') : 'muted';
+    return `<li><button class="rowbtn" data-act="open" data-sym="${esc(a.symbol)}" data-dir="${a.best === 'long' ? 1 : a.best === 'short' ? -1 : 0}">
+      <span class="dot" style="--c:var(--${c})"></span>
+      <span><span class="nm">${esc(a.sym)}</span><span class="sub">${esc(a.coin.label.charAt(0).toUpperCase() + a.coin.label.slice(1))}</span></span>
+      <span class="side">${b ? (a.best === 'long' ? 'Achat' : 'Vente') + ' ' + b.score : 'Rien de net'}<small>${F.price(a.price)}&nbsp;$${a.chg24 != null ? ', ' + F.pct(a.chg24 / 100) : ''}</small></span></button></li>`;
+  }).join('')}</ul>`;
+  const left = S.favs.length - S.radar.length;
+  h += `<div class="foot"><span>${S.radarLoading ? `Analyse en cours, encore ${left} crypto${left > 1 ? 's' : ''}…` : S.radarAt ? 'Mis à jour ' + ago(S.radarAt) : ''}</span>
+    <button class="btn" data-act="radar" ${S.radarLoading ? 'disabled' : ''}>Actualiser</button></div></section>`;
+  return h;
+}
+
+// ---------- vue Profil ----------
+function viewProfil() {
+  const P = S.profile; let h = '';
+  if (P) {
+    h += `<section class="block" style="margin-top:8px"><h3>Tes chiffres, du ${esc(P.periode || '')}</h3><div class="stats">
+      <div class="stat"><b>${P.net > 0 ? '+' : ''}${F.fr(P.net, 0)}&nbsp;$</b><span>résultat net sur ${P.n} trades</span></div>
+      <div class="stat"><b>${Math.round(P.win * 100)}&nbsp;%</b><span>de trades gagnants</span></div>
+      <div class="stat"><b>+${F.fr(P.gainMoyen, 0)}&nbsp;$</b><span>gain moyen</span></div>
+      <div class="stat"><b>${F.fr(P.perteMoyenne, 0)}&nbsp;$</b><span>perte moyenne</span></div></div></section>`;
+    if (P.notes && P.notes.length) h += `<section class="block"><h3>Ce que disent tes chiffres</h3><ul class="lines">${P.notes.map(n => `<li class="${n.t === '+' ? 'pro' : n.t === '-' ? 'con' : ''}">${esc(n.x)}</li>`).join('')}</ul></section>`;
+  } else {
+    h += `<section class="block" style="margin-top:8px"><h3>Ton profil de trader</h3><div class="msg" style="margin-top:0"><p>Importe le fichier de profil que tu as reçu : Vigie comparera chaque trade à tes résultats passés.</p>
+      <button class="btn main" data-act="import">Importer mon profil</button></div></section>`;
+  }
+  h += `<section class="block"><h3>Tes règles</h3>
+    <div class="field"><label for="f-loss">Perte maximale par trade<small>Vigie calcule la taille pour ne jamais la dépasser.</small></label><input id="f-loss" type="number" inputmode="numeric" min="5" step="5" value="${S.maxLoss}" data-set="maxLoss"></div>
+    <div class="field"><label for="f-size">Ta taille habituelle<small>En dollars par position, pour comparer.</small></label><input id="f-size" type="number" inputmode="numeric" min="50" step="100" value="${usual()}" data-set="usualSize"></div></section>`;
+  h += `<section class="block"><h3>Tes cryptos suivies</h3><div class="chips">${S.favs.map(f => `<span class="chip">${esc(F.coin(f))}<button data-act="unfav" data-sym="${esc(f)}" aria-label="Retirer ${esc(F.coin(f))}">×</button></span>`).join('')}</div>
+    <div class="actions"><button class="btn" data-act="sheet">Ajouter une crypto</button></div></section>`;
+  h += `<section class="block prose"><h3>À savoir</h3>
+    <p>Vigie lit les prix publics de Binance (contrats perpétuels) directement depuis ton téléphone. Elle ne se connecte pas à ton compte et ne passe aucun ordre.</p>
+    <p>Ton profil et tes réglages restent dans ce téléphone. Rien n'est envoyé ailleurs.</p>
+    <p>La note repose surtout sur la tendance à 1 h et 4 h, le camp surchargé et le volume : ce sont les critères qui séparaient le mieux tes gagnants de tes perdants. Elle reste une aide, pas une prédiction.</p>
+    <div class="actions">${P ? '<button class="btn" data-act="import">Remplacer mon profil</button><button class="btn quiet" data-act="forget">Effacer mon profil</button>' : ''}</div>
+    ${S.note ? `<p role="status" style="margin-top:12px;color:var(--text)">${esc(S.note)}</p>` : ''}</section>
+    <input type="file" id="file" accept=".json,application/json" hidden>`;
+  return h;
+}
+
+// ---------- liste des cryptos ----------
+function viewSheet() {
+  const q = S.q.trim().toUpperCase();
+  let body;
+  if (S.listErr) body = `<div class="msg" role="alert"><p>${esc(S.listErr)}</p><button class="btn main" data-act="list">Réessayer</button></div>`;
+  else if (!S.list) body = '<p class="empty" style="margin-top:16px">Chargement de la liste…</p>';
+  else {
+    const row = x => `<div class="sym"><button class="go" data-act="pick" data-sym="${esc(x.symbol)}"><span><b>${esc(F.coin(x.symbol))}</b><br><small>${F.vol(x.quoteVol)} échangés en 24 h</small></span>
+      <span>${F.price(x.last)}&nbsp;$<br><small class="${x.chgPct >= 0 ? 'up-t' : 'dn-t'}">${F.pct(x.chgPct / 100)}</small></span></button>
+      <button class="fav" data-act="fav" data-sym="${esc(x.symbol)}" aria-pressed="${S.favs.includes(x.symbol)}" aria-label="Suivre ${esc(F.coin(x.symbol))}">${I.star}</button></div>`;
+    const all = q ? S.list.filter(x => x.symbol.includes(q)) : S.list;
+    const favs = all.filter(x => S.favs.includes(x.symbol)), rest = all.filter(x => !S.favs.includes(x.symbol)).slice(0, q ? 60 : 40);
+    body = (favs.length ? `<p class="sep">Tes cryptos suivies</p>${favs.map(row).join('')}` : '') + (rest.length ? `<p class="sep">${q ? 'Résultats' : 'Les plus échangées'}</p>${rest.map(row).join('')}` : '') + (!favs.length && !rest.length ? '<p class="empty" style="margin-top:16px">Aucune crypto ne correspond.</p>' : '');
+  }
+  return `<div class="sheet" role="dialog" aria-modal="true" aria-label="Choisir une crypto"><header><h3 style="margin:0">Choisir une crypto</h3><button class="btn" data-act="close">Fermer</button></header>
+    <input type="search" id="q" placeholder="Chercher : INJ, NEAR, SOL…" value="${esc(S.q)}" autocomplete="off" autocapitalize="characters" aria-label="Chercher une crypto">
+    <p class="sep" style="margin:10px 2px 0">Touche un nom pour l'analyser, l'étoile pour l'ajouter à tes cryptos suivies.</p>
+    <div class="list" id="list">${body}</div></div>`;
+}
+
+// ---------- rendu ----------
+function render() {
+  const a = S.a;
+  const bd = a && a.btc ? a.btc : S.radar.length && S.radar[0].btc ? S.radar[0].btc : a && a.symbol === 'BTCUSDT' ? a.coin : null;
+  $('#root').innerHTML = `<header class="top"><span class="brand">Vigie<i></i></span><span class="backdrop">${bd ? 'Bitcoin : <b>' + esc(bd.label) + '</b>' : ''}</span></header>
+    <main>${S.tab === 'analyser' ? viewAnalyser() : S.tab === 'marche' ? viewMarche() : viewProfil()}</main>`;
+  $('#tabs').innerHTML = `<div>${[['analyser', 'Analyser', I.scope], ['marche', 'Marché', I.waves], ['profil', 'Profil', I.user]].map(t =>
+    `<button data-act="tab" data-tab="${t[0]}" ${S.tab === t[0] ? 'aria-current="page"' : ''}>${t[2]}<span>${t[1]}</span></button>`).join('')}</div>`;
+  const sh = $('#sheet');
+  if (S.sheet) { if (!sh.firstChild) sh.innerHTML = viewSheet(); else $('#list').innerHTML = (new DOMParser().parseFromString(viewSheet(), 'text/html')).querySelector('#list').innerHTML; }
+  else sh.innerHTML = '';
+  S.fresh = false;
+}
+
+// ---------- actions ----------
+let seq = 0;
+async function analyse(quiet) {
+  const my = ++seq, sym = S.symbol;
+  S.loading = true; S.tryAt = Date.now(); if (!quiet) { S.a = null; S.error = null; S.live = null; }
+  render();
+  try {
+    const inp = await D.load(sym);
+    if (my !== seq) return;
+    const a = V.analyze(inp, opts());
+    if (!a.ok) throw new Error(a.error);
+    S.a = a; S.at = Date.now(); S.error = null; S.live = a.price; S.liveOk = true;
+    const v = sym + S.dir + side(a).verdict; S.fresh = v !== S.lastVerdict; S.lastVerdict = v;
+  } catch (e) { if (my !== seq) return; S.error = e.message || 'Analyse impossible.'; }
+  S.loading = false; render();
+}
+let radarSeq = 0;
+async function radar() {
+  const my = ++radarSeq;
+  S.radarLoading = true; S.radarErr = null; S.radar = []; render();
+  const queue = S.favs.slice();
+  const work = async () => {
+    for (;;) {
+      const sym = queue.shift(); if (!sym || my !== radarSeq) return;
+      try { const a = V.analyze(await D.load(sym, { light: true }), opts()); if (my === radarSeq && a.ok) { S.radar.push(a); if (S.tab === 'marche') render(); } }
+      catch (e) { if (my === radarSeq) S.radarErr = e.message; }
+    }
+  };
+  await Promise.all([work(), work()]);
+  if (my !== radarSeq) return;
+  S.radarLoading = false; S.radarAt = Date.now(); render();
+}
+async function loadList() {
+  S.listErr = null; render();
+  try { S.list = await D.symbols(); } catch (e) { S.listErr = e.message; }
+  render();
+}
+function setTab(t) { S.tab = t; S.note = null; render(); window.scrollTo(0, 0); if (t === 'marche' && !S.radarLoading && Date.now() - S.radarAt > 120000) radar(); if (t === 'analyser' && !S.a && !S.loading) analyse(); }
+function pick(sym, dir) {
+  S.symbol = sym; store.set('symbol', sym); if (dir) { S.dir = dir; store.set('dir', dir); }
+  S.sheet = false; S.q = ''; S.tab = 'analyser'; window.scrollTo(0, 0); analyse();
+}
+function toggleFav(sym) {
+  S.favs = S.favs.includes(sym) ? S.favs.filter(x => x !== sym) : S.favs.concat(sym);
+  store.set('favs', S.favs); S.radarAt = 0; render();
+}
+function importProfile(file) {
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const p = JSON.parse(String(r.result));
+      if (!p || !p.bySide || !p.bySide.LONG || !p.bySide.SHORT || typeof p.n !== 'number') throw new Error('format');
+      S.profile = p; store.set('profile', p); S.note = 'Profil importé : ' + p.n + ' trades.'; S.a = null;
+    } catch (e) { S.note = 'Ce fichier n\'est pas un profil Vigie.'; }
+    render();
+  };
+  r.onerror = () => { S.note = 'Lecture du fichier impossible.'; render(); };
+  r.readAsText(file);
+}
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const act = b.dataset.act;
+  if (act === 'tab') setTab(b.dataset.tab);
+  else if (act === 'dir') { S.dir = +b.dataset.dir; store.set('dir', S.dir); if (S.a) { const v = S.symbol + S.dir + side(S.a).verdict; S.fresh = true; S.lastVerdict = v; } render(); }
+  else if (act === 'refresh') analyse(!!S.a);
+  else if (act === 'sheet') { S.sheet = true; render(); if (!S.list) loadList(); }
+  else if (act === 'close') { S.sheet = false; S.q = ''; render(); }
+  else if (act === 'list') loadList();
+  else if (act === 'pick') pick(b.dataset.sym);
+  else if (act === 'open') pick(b.dataset.sym, +b.dataset.dir || 0);
+  else if (act === 'fav') toggleFav(b.dataset.sym);
+  else if (act === 'unfav') toggleFav(b.dataset.sym);
+  else if (act === 'radar') radar();
+  else if (act === 'import') $('#file').click();
+  else if (act === 'forget') { S.profile = null; store.del('profile'); S.note = 'Profil effacé de ce téléphone.'; S.a = null; render(); }
+});
+document.addEventListener('input', e => {
+  if (e.target.id === 'q') { S.q = e.target.value; render(); }
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.id === 'file' && t.files && t.files[0]) importProfile(t.files[0]);
+  if (t.dataset && t.dataset.set) {
+    const v = Math.round(+t.value);
+    if (isFinite(v) && v > 0) { S[t.dataset.set] = v; store.set(t.dataset.set, v); S.a = null; S.radarAt = 0; S.note = 'Réglage enregistré.'; }
+    render();
+  }
+});
+document.addEventListener('toggle', e => { const k = e.target.dataset && e.target.dataset.key; if (k) S.open[k] = e.target.open; }, true);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && S.sheet) { S.sheet = false; S.q = ''; render(); } });
+
+// ---------- vie de l'écran : prix en direct toutes les 3 s, analyse complète chaque minute ----------
+let lastQuote = 0;
+setInterval(() => {
+  if (document.hidden) return;
+  const age = $('#age'); if (age && S.at) age.textContent = 'Mis à jour ' + ago(S.at);
+  if (S.tab !== 'analyser' || S.sheet || !S.a) return;
+  const now = Date.now();
+  if (now - lastQuote >= 3000) {
+    lastQuote = now; const sym = S.symbol;
+    D.quote(sym).then(q => { if (sym !== S.symbol || !S.a) return; S.live = q.price; S.liveOk = true; patch(); }, () => { S.liveOk = false; patch(); });
+  }
+  if (now - Math.max(S.at, S.tryAt) > 60000 && !S.loading) analyse(true);
+}, 1000);
+function patch() {
+  const px = $('#px'), lv = $('#live');
+  if (px && S.live) px.innerHTML = F.price(S.live) + '&nbsp;$';
+  if (lv) { lv.textContent = S.liveOk ? 'en direct' : 'hors ligne'; lv.classList.toggle('off', !S.liveOk); }
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden && S.tab === 'analyser' && S.a && !S.loading && Date.now() - Math.max(S.at, S.tryAt) > 60000) analyse(true); });
+
+window.VigieApp = { S, analyse, radar, render };
+analyse();
+})();
+
+</script>
+</body>
+</html>
