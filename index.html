@@ -93,6 +93,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 .reasons li::before, .lines li::before { content: ""; position: absolute; left: 4px; top: 15px; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--muted); }
 li.pro::before { background: var(--go); border-color: var(--go) !important; }
 li.con::before { background: var(--stop); border-color: var(--stop) !important; }
+li.warn::before { background: var(--wait-l); border-color: var(--wait-l) !important; }
 
 /* ---------- sections ---------- */
 .block { margin-top: 26px; }
@@ -174,7 +175,7 @@ summary .tag.plus { color: var(--go); } summary .tag.minus { color: var(--stop);
 
 /* ---------- onglets ---------- */
 .tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
-.tabs div { max-width: 520px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); }
+.tabs div { max-width: 520px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); }
 .tabs button { height: var(--tab-h); display: grid; place-items: center; align-content: center; gap: 4px; font-size: 12.5px; color: var(--muted); }
 .tabs button[aria-current="page"] { color: var(--brass); font-weight: 600; }
 
@@ -205,6 +206,43 @@ summary .tag.plus { color: var(--go); } summary .tag.minus { color: var(--stop);
 
 /* chiffres alignés seulement là où on compare des nombres, pas dans les phrases */
 .px, .note, .plan .v, .facts dd, .ladder, .rowbtn .side, .stat b, .sym .go > span:last-child, .field input { font-variant-numeric: tabular-nums; }
+
+/* ---------- version 2 : aide au démarrage, alertes, graphique, humeur, actualités, Garde ---------- */
+.block.first, .verdict.first, .flag.first { margin-top: 8px; }
+.hint { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 4px 0 14px; padding: 12px 14px 12px 6px; border-radius: 14px; border: 1px solid var(--brass); }
+.hint ol { margin: 0; padding-left: 26px; font-size: 14.5px; }
+.steps { margin: 0 0 14px; padding-left: 22px; } .steps li { margin: 0 0 8px; }
+.flag { --c: var(--muted); margin: 12px 0 0; padding: 11px 14px; border-radius: 12px; border-left: 4px solid var(--c); background: color-mix(in srgb, var(--c) 12%, transparent); font-size: 14.5px; }
+.f-stop { --c: var(--stop); } .f-wait { --c: var(--wait); } .f-go { --c: var(--go); }
+.flag .btn.quiet { min-height: 0; display: inline; }
+.chart { display: block; width: 100%; height: auto; margin: 12px 0 2px; overflow: visible; }
+.chart .c-line { fill: none; stroke: var(--text); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+.chart .c-dot { fill: var(--brass); stroke: var(--bg); stroke-width: 2; }
+.chart line { stroke-width: 1.2; stroke-dasharray: 5 4; }
+.chart line.c-stop { stroke: var(--stop); } .chart line.c-go { stroke: var(--go); }
+.chart text { font: 600 10px/1 var(--body); } .chart text.num { font-weight: 400; font-variant-numeric: tabular-nums; }
+.chart text.c-stop { fill: var(--stop); } .chart text.c-go { fill: var(--go); }
+.plan .chart + .row { border-top: 0; }
+.mood { display: flex; align-items: baseline; gap: 10px; }
+.mood b { font: 700 34px/1 var(--display); letter-spacing: -0.02em; }
+.mood span { color: var(--muted); font-size: 14.5px; }
+.scale { position: relative; height: 8px; margin: 12px 0 4px; border-radius: 4px; background: linear-gradient(90deg, var(--stop-l), var(--wait-l) 50%, var(--go-l)); }
+.scale i { position: absolute; top: -5px; width: 4px; height: 18px; margin-left: -2px; border-radius: 2px; background: var(--text); box-shadow: 0 0 0 2px var(--bg); }
+.ends { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--muted); }
+button.chip.go { padding: 0 14px; color: var(--text); }
+.news { list-style: none; margin: 0; padding: 0; }
+.news li { padding: 11px 0; border-top: 1px solid var(--line); } .news li:first-child { border-top: 0; padding-top: 2px; }
+.news a { color: var(--text); text-decoration: none; font-size: 15px; display: block; } .news a:active { opacity: .7; }
+.news span { display: block; margin-top: 3px; font-size: 12.5px; color: var(--muted); }
+.pos { padding: 14px 0 6px; border-top: 1px solid var(--line); } .pos:first-of-type { border-top: 0; padding-top: 2px; }
+.ph { display: grid; grid-template-columns: 18px auto 1fr auto; gap: 10px; align-items: center; margin-bottom: 10px; }
+.ph b { font: 700 18px/1.1 var(--display); } .ph .pm { color: var(--muted); font-size: 13.5px; }
+.ph .pp { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; } .ph .pp small { display: block; font-weight: 400; font-size: 12.5px; }
+.pos .facts { margin-bottom: 4px; } .pos .btn.quiet { min-height: 36px; padding: 0; }
+.stack { display: grid; gap: 6px; margin-top: 14px; } .stack label { font-size: 14px; color: var(--muted); margin-top: 6px; }
+.stack input { width: 100%; min-height: 48px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); font-size: 15px; }
+.pip { display: inline-block; width: 7px; height: 7px; margin-left: 4px; border-radius: 50%; background: var(--stop-l); vertical-align: 2px; }
+.tabs button span { white-space: nowrap; }
 
 </style>
 </head>
@@ -490,7 +528,7 @@ function slippage(book, side, usd) {      // side : +1 achat (on consomme les ve
 
 // ---------- analyse d'un sens (achat ou vente) ----------
 function analyzeSide(d, ctx, opts) {
-  const { price, sym, coin, btc, A, t1h, t15, t4h, levels, cf, inp } = ctx;
+  const { price, sym, coin, btc, A, t1h, t15, t4h, levels, cf, inp, leaving } = ctx;
   const S = d > 0 ? 'achat' : 'vente';
   const acheter = d > 0;
   const B = { trend: [], timing: [], crowd: [], room: [], liq: [], profile: [] };
@@ -641,6 +679,7 @@ function analyzeSide(d, ctx, opts) {
   if (a <= -0.5) score = Math.min(score, 40);
   if (vol != null && vol < 5e6) score = Math.min(score, 40);
   if (crowdRisk >= 75) score = Math.min(score, 55);
+  if (leaving) score = Math.min(score, 40);                 // on n'ouvre pas de position sur un contrat qui ferme
   score = Math.round(clamp(score, 0, 100));
   const verdict = score >= 65 ? 'vert' : score >= 45 ? 'orange' : 'rouge';
   let title, advice;
@@ -670,7 +709,9 @@ function analyze(inp, opts) {
   const levels = buildLevels(ks, price, A, inp.t24);
   const cf = crowdFacts(inp, ks['1h']);
   const sym = coinName(inp.symbol);
-  const ctx = { price, sym, coin, btc, A, t1h, t15, t4h, levels, cf, inp };
+  const events = contractEvents(inp, now);
+  const leaving = events.some(e => e.code === 'delist' || e.code === 'closed');
+  const ctx = { price, sym, coin, btc, A, t1h, t15, t4h, levels, cf, inp, leaving };
   const long = analyzeSide(1, ctx, opts), short = analyzeSide(-1, ctx, opts);
   const best = Math.max(long.score, short.score) < 45 ? null : long.score >= short.score ? 'long' : 'short';
 
@@ -694,11 +735,84 @@ function analyze(inp, opts) {
   return {
     ok: true, symbol: inp.symbol, sym, price, now, coin, btc, atr1h: A, atrPct: A / price,
     levels, crowd: cf, vol24: inp.t24 ? inp.t24.quoteVol : null, chg24: inp.t24 ? inp.t24.chgPct : null,
-    long, short, best, lecture
+    long, short, best: leaving ? null : best, lecture, events,
+    chart: { t: ks['1h'].t.slice(-72), c: ks['1h'].c.slice(-72) }
   };
 }
 
-const api = { ema, rsi, atr, adx, pivots, parseKlines, closedOnly, trendTF, trendSet, trendLabel, buildLevels, slippage, analyze,
+
+// ---------- événements sur le contrat ----------
+function dateFr(ms) { const d = new Date(ms); return String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0'); }
+function contractEvents(inp, now) {
+  const ev = [], c = inp.contract;
+  if (c) {
+    if (c.status && c.status !== 'TRADING') ev.push({ level: 'rouge', code: 'closed', text: `Ce contrat n'est plus négociable sur Binance.` });
+    else if (c.deliveryDate && c.deliveryDate > now && c.deliveryDate - now < 30 * 86400000) ev.push({ level: 'rouge', code: 'delist', text: `Binance retire ce contrat le ${dateFr(c.deliveryDate)} : les positions encore ouvertes seront fermées d'office.` });
+    if (c.onboardDate && now - c.onboardDate < 14 * 86400000) ev.push({ level: 'orange', code: 'new', text: `Contrat ouvert il y a ${Math.max(1, Math.round((now - c.onboardDate) / 86400000))} jours : peu d'historique, l'analyse est moins fiable.` });
+  }
+  for (const a of inp.ann || []) ev.push({ level: 'info', code: 'ann', text: `Annonce Binance du ${dateFr(a.date)} : « ${a.title} »`, link: a.link });
+  return ev;
+}
+
+// ---------- surveillance des positions ouvertes (règles du Garde du corps) ----------
+// pos   : { symbol, amt (positif = achat, négatif = vente), entry, mark, pnl, liq, notional }
+// ordres: [{ symbol, side 'BUY'|'SELL', type, trigger, close, reduce }]
+const RANK = { rouge: 0, orange: 1, info: 2 };
+function findStop(pos, orders) {
+  const want = pos.amt > 0 ? 'SELL' : 'BUY';
+  const c = (orders || []).filter(o => o.symbol === pos.symbol && o.side === want && /STOP/.test(o.type || '') && !/TAKE_PROFIT/.test(o.type || '') &&
+    isFinite(o.trigger) && o.trigger > 0 && (pos.amt > 0 ? o.trigger < pos.mark : o.trigger > pos.mark));
+  if (!c.length) return null;
+  c.sort((a, b) => Math.abs(a.trigger - pos.mark) - Math.abs(b.trigger - pos.mark));     // le stop le plus proche du prix
+  return { price: c[0].trigger, loss: (c[0].trigger - pos.entry) * pos.amt, type: c[0].type };
+}
+function assessPosition(pos, orders, a, opts) {
+  opts = opts || {};
+  const maxLoss = opts.maxLoss || 150, usual = opts.usualSize || 10000;
+  const buy = pos.amt > 0, sym = coinName(pos.symbol), mot = buy ? 'achat' : 'vente', de = buy ? 'ton achat' : 'ta vente';
+  const notional = Math.abs(pos.notional || pos.amt * pos.mark);
+  const pnlPct = pos.entry > 0 ? (pos.mark - pos.entry) / pos.entry * (buy ? 1 : -1) : 0;
+  const stop = findStop(pos, orders);
+  const liqDist = pos.liq > 0 ? Math.abs(pos.liq - pos.mark) / pos.mark : null;
+  const al = [], add = (level, code, text) => al.push({ level, code, text, symbol: pos.symbol });
+  if (!stop) add('rouge', 'nostop', `Pas de stop sur ${de} ${sym} (${fmtUsd(notional)} engagés).`);
+  else if (stop.loss < -2 * maxLoss) add('orange', 'farstop', `Ton stop sur ${sym} te coûterait ${fmtUsd(Math.abs(stop.loss))}, plus du double de ta limite de ${fmtUsd(maxLoss)}.`);
+  if (pos.pnl <= -2 * maxLoss) add('rouge', 'loss2', `${sym} : perte en cours de ${fmtUsd(Math.abs(pos.pnl))}, le double de ta limite de ${fmtUsd(maxLoss)}.`);
+  else if (pos.pnl <= -maxLoss) add('orange', 'loss1', `${sym} : perte en cours de ${fmtUsd(Math.abs(pos.pnl))}. Ta limite par trade (${fmtUsd(maxLoss)}) est dépassée.`);
+  if (pnlPct <= -0.02) add(pnlPct <= -0.04 ? 'rouge' : 'orange', 'adverse', opts.profile && opts.profile.tenus
+    ? `${sym} est à ${fmtAbsPct(pnlPct)} contre toi. Dans ton historique, aucun trade parti à plus de 2 % dans le mauvais sens n'est revenu sans passer par 4 % ou plus.`
+    : `${sym} est à ${fmtAbsPct(pnlPct)} contre toi.`);
+  const atrPct = a && a.ok ? a.atrPct : null;
+  if (liqDist != null && liqDist < Math.max(0.05, 3 * (atrPct || 0))) add('rouge', 'liq', `${sym} : liquidation à ${fmtAbsPct(liqDist)} du prix actuel.`);
+  if (notional > 1.5 * usual) add('orange', 'size', `${sym} : position de ${fmtUsd(notional)}, bien au-dessus de ta taille habituelle (${fmtUsd(usual)}).`);
+  let verdict = null;
+  if (a && a.ok) {
+    const s = buy ? a.long : a.short; verdict = { score: s.score, verdict: s.verdict, title: s.title };
+    if (a.events && a.events.some(e => e.code === 'delist')) add('rouge', 'delist', `${sym} : ${a.events.find(e => e.code === 'delist').text}`);
+    if (s.verdict === 'rouge' && s.align <= -0.2) add('orange', 'turn', `Le marché va maintenant contre ${de} ${sym} (${s.title.toLowerCase()}).`);
+    if (s.crowdRisk >= 60) add('orange', 'squeeze', `${sym} : risque élevé de retournement violent contre ${de}.`);
+  }
+  al.sort((x, y) => RANK[x.level] - RANK[y.level]);
+  return { symbol: pos.symbol, sym, dir: buy ? 1 : -1, mot, notional, entry: pos.entry, mark: pos.mark, pnl: pos.pnl, pnlPct, stop, liqDist, verdict, alerts: al,
+    level: al.length ? al[0].level : 'ok' };
+}
+function assessAccount(snap, analyses, opts) {
+  opts = opts || {};
+  const usual = opts.usualSize || 10000;
+  const ps = (snap.positions || []).map(p => assessPosition(p, snap.orders, analyses && analyses[p.symbol], opts));
+  ps.sort((x, y) => (RANK[x.level] == null ? 3 : RANK[x.level]) - (RANK[y.level] == null ? 3 : RANK[y.level]) || y.notional - x.notional);
+  const exposure = ps.reduce((s, p) => s + p.notional, 0), pnl = ps.reduce((s, p) => s + p.pnl, 0);
+  const alerts = [];
+  if (exposure > 3 * usual) alerts.push({ level: 'orange', code: 'exposure', text: `${fmtUsd(exposure)} engagés au total sur ${ps.length} positions : c'est plus de 3 fois ta taille habituelle.` });
+  const sells = ps.filter(p => p.dir < 0).length, buys = ps.length - sells;
+  if (ps.length >= 2 && (sells === ps.length || buys === ps.length)) alerts.push({ level: 'info', code: 'samebet', text: `Tes ${ps.length} ${sells ? 'ventes' : 'achats'} sont un seul et même pari : si le marché ${sells ? 'rebondit' : 'chute'}, ${sells ? 'elles' : 'ils'} perdent ensemble.` });
+  for (const p of ps) for (const x of p.alerts) alerts.push(x);
+  alerts.sort((x, y) => RANK[x.level] - RANK[y.level]);
+  return { positions: ps, alerts, totals: { n: ps.length, exposure, pnl, nostop: ps.filter(p => !p.stop).length },
+    level: alerts.length ? alerts[0].level : 'ok' };
+}
+
+const api = { ema, rsi, atr, adx, pivots, parseKlines, closedOnly, trendTF, trendSet, trendLabel, buildLevels, slippage, analyze, findStop, assessPosition, assessAccount, contractEvents,
   fmt: { fr, price: fmtPrice, pct: fmtPct, absPct: fmtAbsPct, usd: fmtUsd, vol: fmtVol, coin: coinName }, TF_NAME };
 if (typeof module !== 'undefined' && module.exports) module.exports = api;
 root.Vigie = api;
@@ -710,7 +824,7 @@ root.Vigie = api;
    Données publiques uniquement : aucune clé, aucun compte, rien n'est envoyé ailleurs. */
 (function (root) {
 'use strict';
-const API = 'https://fapi.binance.com';
+const base = () => root.VIGIE_BASE || 'https://fapi.binance.com';
 const V = root.Vigie;
 
 function fail(code, msg) { const e = new Error(msg); e.code = code; return e; }
@@ -718,7 +832,7 @@ async function get(path, timeout) {
   const ctl = new AbortController();
   const to = setTimeout(() => ctl.abort(), timeout || 10000);
   try {
-    const r = await fetch(API + path, { signal: ctl.signal, cache: 'no-store' });
+    const r = await fetch(base() + path, { signal: ctl.signal, cache: 'no-store' });
     if (r.status === 429 || r.status === 418) throw fail('rate', 'Binance demande de ralentir. Réessaie dans une minute.');
     if (r.status === 451 || r.status === 403) throw fail('geo', 'Binance refuse la connexion depuis cet endroit ou ce réseau.');
     let j = null; try { j = await r.json(); } catch (e) { /* réponse illisible */ }
@@ -757,7 +871,9 @@ async function load(symbol, opt) {
     top: soft(get('/futures/data/topLongShortPositionRatio' + q + '&period=1h&limit=2')),
     taker: soft(get('/futures/data/takerlongshortRatio' + q + '&period=1h&limit=4')),
     t24: soft(get('/fapi/v1/ticker/24hr' + q)),
-    book: opt.light ? Promise.resolve(null) : soft(get('/fapi/v1/depth' + q + '&limit=100'))
+    book: opt.light ? Promise.resolve(null) : soft(get('/fapi/v1/depth' + q + '&limit=100')),
+    contract: soft(within(contract(symbol), 2500)),          // au pire 2,5 s d'attente la première fois ; la réponse est gardée ensuite
+    ann: opt.light ? Promise.resolve(null) : soft(within(annFor(symbol), 2000))
   };
   const keys = Object.keys(req), vals = await Promise.all(keys.map(k => req[k])), r = {};
   keys.forEach((k, i) => { r[k] = vals[i]; });
@@ -780,8 +896,86 @@ async function load(symbol, opt) {
     top: num(r.top).map(x => ({ t: +x.timestamp, long: +x.longAccount })),
     taker: num(r.taker).map(x => ({ t: +x.timestamp, buy: +x.buyVol, sell: +x.sellVol })),
     t24,
-    book: r.book && r.book.bids ? { bids: r.book.bids.map(x => [+x[0], +x[1]]), asks: r.book.asks.map(x => [+x[0], +x[1]]) } : null
+    book: r.book && r.book.bids ? { bids: r.book.bids.map(x => [+x[0], +x[1]]), asks: r.book.asks.map(x => [+x[0], +x[1]]) } : null,
+    contract: r.contract || null, ann: r.ann || []
   };
+}
+
+// ---------- sources annexes, toutes gratuites et sans clé. Chacune est facultative : si elle ne répond pas, l'appli s'en passe. ----------
+const within = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('trop long')), ms))]);
+const memo = {};
+function cached(key, ttl, fn) {
+  const c = memo[key];
+  if (c && Date.now() - c.t < ttl) return c.p;
+  const p = fn(); memo[key] = { t: Date.now(), p };
+  p.catch(() => { delete memo[key]; });
+  return p;
+}
+async function ext(url, timeout) {
+  const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), timeout || 8000);
+  try { const r = await fetch(url, { signal: ctl.signal }); if (!r.ok) throw new Error('HTTP ' + r.status); return await r.json(); }
+  finally { clearTimeout(to); }
+}
+// État des contrats chez Binance (un contrat qui va être retiré a une date de fin proche).
+function contracts() {
+  return cached('contracts', 12 * 3600000, async () => {
+    const j = await get('/fapi/v1/exchangeInfo', 12000), m = {};
+    for (const s of j.symbols || []) if (s.contractType === 'PERPETUAL') m[s.symbol] = { status: s.status, deliveryDate: +s.deliveryDate, onboardDate: +s.onboardDate };
+    return m;
+  });
+}
+async function contract(symbol) { const m = await contracts(); return m[symbol] || null; }
+// Annonces officielles de Binance (nouveaux contrats, retraits, maintenance).
+function announcements() {
+  return cached('ann', 20 * 60000, async () => {
+    const j = await ext('https://www.binance.com/bapi/composite/v1/public/cms/article/list/query?type=1&pageNo=1&pageSize=20', 6000), out = [];
+    for (const c of (j.data && j.data.catalogs) || []) {
+      if (![48, 161, 49, 157].includes(+c.catalogId)) continue;
+      for (const a of c.articles || []) out.push({ title: String(a.title || '').trim(), date: +a.releaseDate, cat: +c.catalogId, link: 'https://www.binance.com/fr/support/announcement/' + a.code });
+    }
+    return out.sort((a, b) => b.date - a.date);
+  });
+}
+async function annFor(symbol) {
+  const t = V.fmt.coin(symbol).replace(/^1000/, '');
+  if (t.length < 2) return [];
+  const re = new RegExp('(^|[^A-Za-z0-9])(1000)?' + t.replace(/[^A-Za-z0-9]/g, '') + '(USDT)?([^A-Za-z0-9]|$)');
+  const all = await announcements(), since = Date.now() - 21 * 86400000;
+  return all.filter(a => a.date > since && re.test(a.title)).slice(0, 2);
+}
+// Humeur du marché : indice de peur et d'avidité, poids du Bitcoin, variation du marché entier, cryptos à la mode.
+function fngLabel(v) { return v < 25 ? 'peur extrême' : v < 45 ? 'peur' : v <= 55 ? 'neutre' : v <= 75 ? 'avidité' : 'avidité extrême'; }
+function mood() {
+  return cached('mood', 10 * 60000, async () => {
+    const [f, g, t] = await Promise.all([soft(ext('https://api.alternative.me/fng/?limit=2')), soft(ext('https://api.coingecko.com/api/v3/global')), soft(ext('https://api.coingecko.com/api/v3/search/trending'))]);
+    const out = {};
+    if (f && f.data && f.data[0]) { const v = +f.data[0].value; if (isFinite(v)) out.fng = { value: v, label: fngLabel(v), prev: f.data[1] ? +f.data[1].value : null }; }
+    if (g && g.data) { const d = g.data; if (d.market_cap_percentage && isFinite(+d.market_cap_percentage.btc)) out.dom = +d.market_cap_percentage.btc; if (isFinite(+d.market_cap_change_percentage_24h_usd)) out.capChg = +d.market_cap_change_percentage_24h_usd; }
+    if (t && Array.isArray(t.coins)) out.trending = t.coins.map(c => c.item && String(c.item.symbol || '').toUpperCase()).filter(Boolean).slice(0, 8);
+    if (!out.fng && out.dom == null && !out.trending) throw new Error('aucune source');
+    return out;
+  });
+}
+// Actualités crypto en français (Cryptoast, Journal du Coin), lues à travers le service gratuit rss2json.
+const FEEDS = [['Cryptoast', 'https://cryptoast.fr/feed/'], ['Journal du Coin', 'https://journalducoin.com/feed/']];
+function plain(s) { if (typeof DOMParser === 'undefined') return String(s || ''); const d = new DOMParser().parseFromString(String(s || ''), 'text/html'); return (d.body.textContent || '').trim(); }
+function news() {
+  return cached('news', 20 * 60000, async () => {
+    const res = await Promise.all(FEEDS.map(f => soft(ext('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(f[1]), 8000)))), out = [];
+    res.forEach((j, i) => { for (const it of (j && j.status === 'ok' && j.items) || []) {
+      const d = Date.parse(String(it.pubDate || '').replace(' ', 'T') + 'Z'), link = String(it.link || '');
+      if (/^https:\/\//.test(link) && it.title) out.push({ title: plain(it.title), link, date: isFinite(d) ? d : 0, source: FEEDS[i][0] });
+    } });
+    if (!out.length) throw new Error('aucune actualité');
+    return out.sort((a, b) => b.date - a.date);
+  });
+}
+const NAMES = { BTC: ['bitcoin'], ETH: ['ethereum', 'ether'], SOL: ['solana'], INJ: ['injective'], NEAR: ['near protocol', 'near'], HYPE: ['hyperliquid'], ARB: ['arbitrum'], XRP: ['xrp', 'ripple'], BNB: ['bnb'], DOGE: ['dogecoin'], ADA: ['cardano'], LINK: ['chainlink'], AVAX: ['avalanche'], SUI: ['sui'], TON: ['toncoin'], DOT: ['polkadot'], LTC: ['litecoin'], TRX: ['tron'], UNI: ['uniswap'], AAVE: ['aave'], PEPE: ['pepe'], ZEC: ['zcash'], STRK: ['starknet'], SHIB: ['shiba'], XLM: ['stellar'], BCH: ['bitcoin cash'], APT: ['aptos'], OP: ['optimism'], ATOM: ['cosmos'], FIL: ['filecoin'], TAO: ['bittensor'], ENA: ['ethena'], WLD: ['worldcoin'], ONDO: ['ondo'], TIA: ['celestia'], SEI: ['sei'], PENGU: ['pudgy'], WIF: ['dogwifhat'], XMR: ['monero'], KAS: ['kaspa'] };
+async function newsFor(symbol) {
+  const t = V.fmt.coin(symbol).replace(/^1000/, ''), words = (NAMES[t] || []).concat(t.length >= 3 ? [t.toLowerCase()] : []);
+  if (!words.length) return [];
+  const re = new RegExp('(^|[^a-zà-ÿ0-9])(' + words.map(w => w.replace(/[^a-z0-9 ]/g, '')).join('|') + ')([^a-zà-ÿ0-9]|$)', 'i');
+  return (await news()).filter(n => re.test(n.title)).slice(0, 4);
 }
 
 // Liste des cryptos négociables, de la plus échangée à la moins échangée.
@@ -800,15 +994,87 @@ async function quote(symbol) {
   return { price: +p.markPrice, time: +p.time };
 }
 
-root.VigieData = { load, symbols, quote, API };
+root.VigieData = { load, symbols, quote, mood, news, newsFor, announcements, contract };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 
 </script>
 <script>
-/* Vigie — l'écran. Trois vues : Analyser, Marché, Profil. */
+/* Vigie — lecture du compte Binance avec une clé en LECTURE SEULE.
+   Sert à l'onglet Garde de l'appli (la clé reste dans le téléphone) et au Garde du corps serveur.
+   Ce fichier ne contient aucun appel capable de passer un ordre ou de déplacer de l'argent. */
+(function (root) {
+'use strict';
+const base = () => root.VIGIE_BASE || 'https://fapi.binance.com';
+function fail(code, msg) { const e = new Error(msg); e.code = code; return e; }
+let offset = null;
+async function serverOffset() {
+  if (offset != null) return offset;
+  try { const r = await fetch(base() + '/fapi/v1/time'); const j = await r.json(); offset = +j.serverTime - Date.now(); } catch (e) { return 0; }
+  return offset;
+}
+async function signed(path, creds) {
+  const qs = 'recvWindow=10000&timestamp=' + (Date.now() + await serverOffset());
+  const sig = await creds.sign(qs);
+  let r;
+  try { r = await fetch(base() + path + '?' + qs + '&signature=' + sig, { headers: { 'X-MBX-APIKEY': creds.key }, cache: 'no-store' }); }
+  catch (e) { throw fail('net', 'Pas de connexion à Binance.'); }
+  let j = null; try { j = await r.json(); } catch (e) { /* réponse illisible */ }
+  if (r.ok && j != null) return j;
+  const c = j && j.code;
+  if (c === -1021) { offset = null; throw fail('time', 'Horloge décalée par rapport à Binance. Réessaie.'); }
+  if (c === -1022) throw fail('key', 'La clé secrète ne correspond pas à la clé API.');
+  if (r.status === 401 || c === -2014 || c === -2015) throw fail('key', 'Binance refuse cette clé. Vérifie qu\'elle est bien copiée, que « Lecture » est activée et qu\'aucune restriction d\'adresse IP ne la bloque.');
+  if (r.status === 429 || r.status === 418) throw fail('rate', 'Binance demande de ralentir. Réessaie dans une minute.');
+  if (r.status === 451 || r.status === 403) throw fail('geo', 'Binance refuse la connexion depuis cet endroit ou ce réseau.');
+  throw fail('api', (j && j.msg) || 'Réponse inattendue de Binance (' + r.status + ').');
+}
+const list = x => (Array.isArray(x) ? x : x && Array.isArray(x.orders) ? x.orders : []);
+const soft = p => p.then(v => v, () => null);
+const num = v => { const n = +v; return isFinite(n) ? n : 0; };
+
+// Photo du compte : positions ouvertes, ordres stop en attente, solde.
+async function snapshot(creds) {
+  const [pr, algo, open, acc] = await Promise.all([
+    signed('/fapi/v3/positionRisk', creds),
+    soft(signed('/fapi/v1/openAlgoOrders', creds)),      // ordres conditionnels (stop, take-profit, stop suiveur)
+    soft(signed('/fapi/v1/openOrders', creds)),
+    soft(signed('/fapi/v3/account', creds))
+  ]);
+  const positions = list(pr).filter(p => Math.abs(num(p.positionAmt)) > 0).map(p => {
+    const amt = num(p.positionAmt), mark = num(p.markPrice);
+    return { symbol: p.symbol, amt, entry: num(p.entryPrice), mark, pnl: num(p.unRealizedProfit != null ? p.unRealizedProfit : p.unrealizedProfit),
+      liq: num(p.liquidationPrice), notional: num(p.notional) || amt * mark, updated: num(p.updateTime) };
+  });
+  const orders = [];
+  for (const o of list(algo)) {
+    if (o.algoStatus && !/^(NEW|WORKING|ACTIVE)$/i.test(o.algoStatus)) continue;
+    orders.push({ symbol: o.symbol, side: o.side, type: o.orderType || o.type || '', trigger: num(o.triggerPrice != null ? o.triggerPrice : o.stopPrice), close: !!o.closePosition, reduce: !!o.reduceOnly });
+  }
+  for (const o of list(open)) orders.push({ symbol: o.symbol, side: o.side, type: o.origType || o.type || '', trigger: num(o.stopPrice), close: !!o.closePosition, reduce: !!o.reduceOnly });
+  const balance = acc ? { wallet: num(acc.totalWalletBalance), unrealized: num(acc.totalUnrealizedProfit), margin: num(acc.totalMarginBalance), available: num(acc.availableBalance) } : null;
+  return { positions, orders, balance, stopsKnown: algo != null || open != null, time: Date.now() };
+}
+
+// Signature dans le navigateur (la clé secrète ne quitte jamais l'appareil).
+function browserSigner(secret) {
+  let k = null; const enc = new TextEncoder();
+  return async qs => {
+    k = k || crypto.subtle.importKey('raw', enc.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+    const sig = await crypto.subtle.sign('HMAC', await k, enc.encode(qs));
+    return Array.from(new Uint8Array(sig)).map(b => b.toString(16).padStart(2, '0')).join('');
+  };
+}
+const api = { snapshot, browserSigner, resetClock: () => { offset = null; } };
+if (typeof module !== 'undefined' && module.exports) module.exports = api;
+root.VigieAccount = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+</script>
+<script>
+/* Vigie — l'écran. Quatre vues : Analyser, Marché, Garde, Profil. */
 (function () {
 'use strict';
-const V = window.Vigie, D = window.VigieData, F = V.fmt;
+const V = window.Vigie, D = window.VigieData, A = window.VigieAccount, F = V.fmt;
 const $ = (s, r) => (r || document).querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const store = {
@@ -820,21 +1086,24 @@ const FAVS = ['INJUSDT', 'NEARUSDT', 'SOLUSDT', 'HYPEUSDT', 'ARBUSDT', 'BTCUSDT'
 const S = {
   tab: 'analyser', symbol: store.get('symbol', 'INJUSDT'), dir: store.get('dir', -1),
   favs: store.get('favs', FAVS), profile: store.get('profile', null),
-  maxLoss: store.get('maxLoss', 150), usualSize: store.get('usualSize', null),
-  a: null, loading: false, error: null, at: 0, tryAt: 0, live: null, liveOk: true, lastVerdict: null, fresh: false,
-  open: {}, radar: [], radarAt: 0, radarLoading: false, radarErr: null,
-  sheet: false, list: null, listErr: null, q: '', note: null
+  maxLoss: store.get('maxLoss', 150), usualSize: store.get('usualSize', null), hint: !store.get('hintSeen', false),
+  a: null, loading: false, error: null, at: 0, tryAt: 0, live: null, liveOk: true, lastVerdict: null, fresh: false, coinNews: [],
+  open: {}, radar: [], radarAt: 0, radarLoading: false, radarErr: null, mood: null, news: null,
+  sheet: false, list: null, listErr: null, q: '', note: null,
+  g: { mode: store.get('key', null) ? 'live' : 'none', form: false, res: null, bal: null, err: null, loading: false, at: 0, tryAt: 0, stopsKnown: true }
 };
 const usual = () => S.usualSize || (S.profile && S.profile.tailleHabituelle) || 10000;
 const opts = () => ({ maxLoss: S.maxLoss, usualSize: usual(), profile: S.profile });
 const side = a => (S.dir > 0 ? a.long : a.short);
 
+const svg = (w, body, extra) => `<svg width="${w}" height="${w}" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${extra || ''}>${body}</svg>`;
 const I = {
   chev: '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg>',
   arrow: '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5"/></svg>',
-  scope: '<svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M11 1.5v4M11 16.5v4M1.5 11h4M16.5 11h4"/><circle cx="11" cy="11" r="1.4" fill="currentColor" stroke="none"/></svg>',
-  waves: '<svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 7c2.2-2 4.3-2 6.5 0s4.3 2 6.5 0 3.3-1.6 5-.6M2 12.5c2.2-2 4.3-2 6.5 0s4.3 2 6.5 0 3.3-1.6 5-.6M2 18c2.2-2 4.3-2 6.5 0s4.3 2 6.5 0 3.3-1.6 5-.6"/></svg>',
-  user: '<svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="7.5" r="3.8"/><path d="M3.5 19.5c1-4 4-5.5 7.5-5.5s6.5 1.5 7.5 5.5"/></svg>',
+  scope: svg(22, '<circle cx="11" cy="11" r="6.5"/><path d="M11 1.5v4M11 16.5v4M1.5 11h4M16.5 11h4"/><circle cx="11" cy="11" r="1.4" fill="currentColor" stroke="none"/>'),
+  waves: svg(22, '<path d="M2 7c2.2-2 4.3-2 6.5 0s4.3 2 6.5 0 3.3-1.6 5-.6M2 12.5c2.2-2 4.3-2 6.5 0s4.3 2 6.5 0 3.3-1.6 5-.6M2 18c2.2-2 4.3-2 6.5 0s4.3 2 6.5 0 3.3-1.6 5-.6"/>'),
+  shield: svg(22, '<path d="M11 2l7.5 2.8v5.4c0 4.4-3 8-7.5 9.8-4.5-1.8-7.5-5.4-7.5-9.8V4.8z"/><path d="M7.5 11l2.5 2.5 4.5-5"/>'),
+  user: svg(22, '<circle cx="11" cy="7.5" r="3.8"/><path d="M3.5 19.5c1-4 4-5.5 7.5-5.5s6.5 1.5 7.5 5.5"/>'),
   star: '<svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.7L10 14.8l-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg>'
 };
 
@@ -847,15 +1116,32 @@ function tfCell(t) {
   const r = s >= 0.6 ? -60 : s >= 0.25 ? -30 : s > -0.25 ? 0 : s > -0.6 ? 30 : 60;
   return `<span class="tf ${cls}" style="--r:${r}deg" role="img" aria-label="${esc(V.trendLabel(s))}">${I.arrow}</span>`;
 }
-function det(key, title, pts, body) {
-  return `<details data-key="${key}" ${S.open[key] ? 'open' : ''}><summary>${esc(title)}${tag(pts)}</summary><div class="inner">${body}</div></details>`;
+function det(key, title, pts, body, label) {
+  return `<details data-key="${key}" ${S.open[key] ? 'open' : ''}><summary>${esc(title)}${label ? `<span class="tag">${esc(label)}</span>` : tag(pts)}</summary><div class="inner">${body}</div></details>`;
 }
-const ago = t => { const s = Math.max(0, Math.round((Date.now() - t) / 1000)); return s < 5 ? 'à l\'instant' : s < 90 ? `il y a ${s} s` : `il y a ${Math.round(s / 60)} min`; };
+const ago = t => { const s = Math.max(0, Math.round((Date.now() - t) / 1000)); return s < 5 ? 'à l\'instant' : s < 90 ? `il y a ${s} s` : s < 5400 ? `il y a ${Math.round(s / 60)} min` : s < 129600 ? `il y a ${Math.round(s / 3600)} h` : `il y a ${Math.round(s / 86400)} j`; };
+const lvl = l => (l === 'rouge' ? 'stop' : l === 'orange' ? 'wait' : l === 'ok' || l === 'vert' ? 'go' : 'muted');
+const newsList = arr => `<ul class="news">${arr.map(n => `<li><a href="${esc(n.link)}" target="_blank" rel="noopener noreferrer">${esc(n.title)}</a><span>${esc(n.source)}, ${ago(n.date)}</span></li>`).join('')}</ul>`;
+
+// Petit graphique : 3 jours de prix, avec le stop et l'objectif du plan (libellés dans la marge de droite).
+function chart(a, p, px) {
+  const c = (a.chart && a.chart.c || []).concat(px); if (c.length < 10) return '';
+  const W = 340, H = 132, T = 10, B = 10, PW = 250;
+  const lo = Math.min.apply(null, c.concat(p.stop, p.t1)), hi = Math.max.apply(null, c.concat(p.stop, p.t1)), span = hi - lo || 1;
+  const x = i => (i / (c.length - 1)) * (PW - 8) + 3, y = v => T + (1 - (v - lo) / span) * (H - T - B);
+  const pts = c.map((v, i) => x(i).toFixed(1) + ',' + y(v).toFixed(1)).join(' ');
+  const mark = (v, cls, label) => { const yy = y(v).toFixed(1); return `<line class="${cls}" x1="0" x2="${PW + 2}" y1="${yy}" y2="${yy}"/><text class="${cls}" x="${PW + 8}" y="${yy}" dy="-2">${label}</text><text class="${cls} num" x="${PW + 8}" y="${yy}" dy="10">${F.price(v)}</text>`; };
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Prix des 3 derniers jours, avec le stop à ${F.price(p.stop)} et l'objectif à ${F.price(p.t1)}">
+    ${mark(p.stop, 'c-stop', 'Stop')}${mark(p.t1, 'c-go', 'Objectif')}
+    <polyline class="c-line" points="${pts}"/><circle class="c-dot" cx="${x(c.length - 1).toFixed(1)}" cy="${y(px).toFixed(1)}" r="3.5"/></svg>`;
+}
 
 // ---------- vue Analyser ----------
 function viewAnalyser() {
   const a = S.a, name = F.coin(S.symbol);
-  let h = `<div class="pick">
+  let h = '';
+  if (S.hint) h += `<div class="hint"><ol><li>Choisis ta crypto.</li><li>Choisis vente ou achat.</li><li>Lis le feu, puis le plan.</li></ol><button class="btn" data-act="hint">Compris</button></div>`;
+  h += `<div class="pick">
     <button class="coin" data-act="sheet" aria-label="Changer de crypto, actuellement ${esc(name)}"><span>${esc(name)}</span>${I.chev}</button>
     <div class="seg" role="group" aria-label="Sens du trade">
       <button data-act="dir" data-dir="-1" aria-pressed="${S.dir < 0}">Vente</button>
@@ -865,8 +1151,7 @@ function viewAnalyser() {
     if (S.error) return h + `<div class="msg" role="alert"><p>${esc(S.error)}</p><button class="btn main" data-act="refresh">Réessayer</button></div>`;
     return h + `<div class="verdict wait" aria-live="polite"><div class="feu"></div><div><h2>Analyse en cours</h2><p class="advice">Lecture du marché sur Binance…</p></div><div></div></div>`;
   }
-  const s = side(a), p = s.plan, buy = S.dir > 0;
-  const px = S.live || a.price;
+  const s = side(a), p = s.plan, buy = S.dir > 0, px = S.live || a.price;
   h += `<div class="quote"><span class="px" id="px">${F.price(px)}&nbsp;$</span>
     ${a.chg24 != null ? `<span class="chg">${F.pct(a.chg24 / 100)} sur 24 h</span>` : ''}
     <span class="live ${S.liveOk ? '' : 'off'}" id="live">${S.liveOk ? 'en direct' : 'hors ligne'}</span></div>`;
@@ -874,10 +1159,12 @@ function viewAnalyser() {
     <div class="feu" role="img" aria-label="Feu ${s.verdict}"></div>
     <div><h2>${esc(s.title)}</h2><p class="advice">${esc(s.advice)}</p></div>
     <div class="note" aria-label="Note ${s.score} sur 100">${s.score}<small>sur 100</small></div></section>`;
+  const warn = (a.events || []).filter(e => e.level !== 'info');
+  if (warn.length) h += warn.map(e => `<p class="flag f-${lvl(e.level)}" role="alert">${esc(e.text)}</p>`).join('');
   h += `<ul class="reasons">${s.reasons.map(r => `<li class="${r.pts > 0 ? 'pro' : 'con'}">${esc(r.text)}</li>`).join('')}</ul>`;
   if (S.error) h += `<p class="aside" role="status">Dernière actualisation impossible : ${esc(S.error)}</p>`;
 
-  h += `<section class="block"><h3>${s.verdict === 'rouge' ? 'Le plan, si tu y vas quand même' : 'Ton plan'}</h3><div class="plan">
+  h += `<section class="block"><h3>${s.verdict === 'rouge' ? 'Le plan, si tu y vas quand même' : 'Ton plan'}</h3><div class="plan">${chart(a, p, px)}
     <div class="row"><span class="k">Stop</span><span class="v">${F.price(p.stop)}&nbsp;$</span><span class="s">${F.absPct(p.stopPct)} ${buy ? 'sous le prix' : 'au-dessus du prix'}, ${esc(p.stopWhy)}.</span></div>
     <div class="row"><span class="k">Taille</span><span class="v">${F.usd(p.size)}</span><span class="s">${p.capped ? `Ta taille habituelle, inutile de prendre plus. Si le stop saute, tu perds environ ${F.usd(p.lossAtStop)}, frais compris.` : `Si le stop saute, tu perds ${F.usd(p.maxLoss)}, frais compris. Pas plus.`}</span></div>
     <div class="row"><span class="k">Objectif</span><span class="v">${F.price(p.t1)}&nbsp;$</span><span class="s">${esc(p.t1Why.charAt(0).toUpperCase() + p.t1Why.slice(1))} : ${F.fr(p.rr, 1)} fois ton risque, environ +${F.usd(Math.max(0, p.gainAtT1))}.</span></div>
@@ -885,9 +1172,7 @@ function viewAnalyser() {
 
   h += `<section class="block lecture"><h3>Lecture du marché</h3><p>${a.lecture.map(esc).join(' ')}</p></section>`;
 
-  // détails
-  const B = s.blocks, P = s.pts, cf = a.crowd;
-  const order = ['15m', '1h', '4h', '1d'];
+  const B = s.blocks, P = s.pts, cf = a.crowd, order = ['15m', '1h', '4h', '1d'];
   let tend = `<div class="tfs"><span></span>${order.map(tf => `<span class="h">${V.TF_NAME[tf]}</span>`).join('')}
     <span class="n">${esc(a.sym)}</span>${order.map(tf => tfCell(a.coin.tfs[tf])).join('')}`;
   if (a.btc) tend += `<span class="n">Bitcoin</span>${order.map(tf => (tf in a.btc.tfs ? tfCell(a.btc.tfs[tf]) : '<span></span>')).join('')}`;
@@ -907,10 +1192,11 @@ function viewAnalyser() {
   const lv = a.levels, rs = lv.res.slice(0, 3).reverse(), sp = lv.sup.slice(0, 3);
   const lrow = l => `<li><span class="src">${esc(l.src)}</span><span class="d">${F.pct((l.p - px) / px)}</span><span class="p">${F.price(l.p)}</span></li>`;
   const niveaux = `<ul class="ladder">${rs.map(lrow).join('')}<li class="here"><span>Prix actuel</span><span class="d"></span><span class="p">${F.price(px)}</span></li>${sp.map(lrow).join('')}</ul>${lines(B.room)}`;
-
   const liq = `<dl class="facts">${a.vol24 != null ? `<dt>Échangé en 24 h</dt><dd>${F.vol(a.vol24)}</dd>` : ''}<dt>Mouvement moyen par heure</dt><dd>${F.absPct(a.atrPct)}</dd></dl>${B.liq.length ? lines(B.liq) : '<p class="empty">Assez de volume pour entrer et sortir sans peine.</p>'}`;
   const hist = S.profile ? (B.profile.length ? lines(B.profile) : '<p class="empty">Rien de marquant dans ton historique pour ce cas.</p>')
     : '<p class="empty">Importe ton profil dans l\'onglet Profil pour comparer ce trade à tes résultats passés.</p>';
+  const ann = (a.events || []).filter(e => e.level === 'info' && e.link);
+  const actus = (ann.length ? `<ul class="news">${ann.map(e => `<li><a href="${esc(e.link)}" target="_blank" rel="noopener noreferrer">${esc(e.text)}</a><span>Binance</span></li>`).join('')}</ul>` : '') + (S.coinNews.length ? newsList(S.coinNews) : '');
 
   h += `<section class="block"><h3>L'analyse en détail</h3>
     ${det('trend', 'Tendance', P.trend, tend)}
@@ -918,7 +1204,8 @@ function viewAnalyser() {
     ${det('crowd', 'Les autres traders', P.crowd, foule)}
     ${det('room', 'Niveaux de prix', 0, niveaux)}
     ${det('liq', 'Volume et nervosité', P.liq, liq)}
-    ${det('profile', 'Ton historique', P.profile, hist)}</section>`;
+    ${det('profile', 'Ton historique', P.profile, hist)}
+    ${actus ? det('news', 'Actualités de ' + a.sym, 0, actus, String(ann.length + S.coinNews.length)) : ''}</section>`;
   h += `<div class="foot"><span id="age">Mis à jour ${ago(S.at)}</span><button class="btn" data-act="refresh">${S.loading ? 'Actualisation…' : 'Actualiser'}</button></div>
     <p class="legal">Vigie décrit des conditions de marché avec des règles fixes. Elle ne prédit pas les prix et ne remplace pas ton jugement. Ce n'est pas un conseil en placement.</p>`;
   return h;
@@ -926,21 +1213,81 @@ function viewAnalyser() {
 
 // ---------- vue Marché ----------
 function viewMarche() {
-  let h = `<section class="block" style="margin-top:8px"><h3>Tes cryptos, de la plus nette à la moins nette</h3>
+  let h = '';
+  const m = S.mood;
+  if (m && (m.fng || m.dom != null)) {
+    h += `<section class="block first"><h3>Humeur du marché</h3>`;
+    if (m.fng) h += `<div class="mood"><b>${m.fng.value}</b><span>sur 100 : ${esc(m.fng.label)}${m.fng.prev != null && m.fng.prev !== m.fng.value ? ` (hier ${m.fng.prev})` : ''}</span></div>
+      <div class="scale" role="img" aria-label="Indice de peur et d'avidité : ${m.fng.value} sur 100"><i style="left:${m.fng.value}%"></i></div><div class="ends"><span>peur</span><span>avidité</span></div>`;
+    const f = [];
+    if (m.capChg != null) f.push(['Marché entier sur 24 h', F.pct(m.capChg / 100)]);
+    if (m.dom != null) f.push(['Poids du Bitcoin dans le marché', F.fr(m.dom, 1) + '&nbsp;%']);
+    if (f.length) h += `<dl class="facts" style="margin-top:14px">${f.map(x => `<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('')}</dl>`;
+    const tr = (m.trending || []).map(t => t + 'USDT').filter(t => !S.list || S.list.some(x => x.symbol === t)).slice(0, 6);
+    if (tr.length && S.list) h += `<p class="sep" style="margin:4px 0 8px">Les plus recherchées aujourd'hui</p><div class="chips">${tr.map(t => `<button class="chip go" data-act="pick" data-sym="${esc(t)}">${esc(F.coin(t))}</button>`).join('')}</div>`;
+    h += `</section>`;
+  }
+  h += `<section class="block ${m && (m.fng || m.dom != null) ? '' : 'first'}"><h3>Tes cryptos, de la plus nette à la moins nette</h3>
     <p class="lead">Pour chacune, le sens le mieux noté en ce moment. Touche une ligne pour voir l'analyse.</p>`;
-  if (S.radarErr && !S.radar.length) return h + `<div class="msg" role="alert"><p>${esc(S.radarErr)}</p><button class="btn main" data-act="radar">Réessayer</button></div></section>`;
-  const rows = S.radar.slice().sort((x, y) => Math.max(y.long.score, y.short.score) - Math.max(x.long.score, x.short.score));
-  h += `<ul class="rows">${rows.map(a => {
-    const b = a.best ? a[a.best] : null;
-    const c = b ? (b.verdict === 'vert' ? 'go-l' : 'wait-l') : 'muted';
-    return `<li><button class="rowbtn" data-act="open" data-sym="${esc(a.symbol)}" data-dir="${a.best === 'long' ? 1 : a.best === 'short' ? -1 : 0}">
-      <span class="dot" style="--c:var(--${c})"></span>
-      <span><span class="nm">${esc(a.sym)}</span><span class="sub">${esc(a.coin.label.charAt(0).toUpperCase() + a.coin.label.slice(1))}</span></span>
-      <span class="side">${b ? (a.best === 'long' ? 'Achat' : 'Vente') + ' ' + b.score : 'Rien de net'}<small>${F.price(a.price)}&nbsp;$${a.chg24 != null ? ', ' + F.pct(a.chg24 / 100) : ''}</small></span></button></li>`;
-  }).join('')}</ul>`;
-  const left = S.favs.length - S.radar.length;
-  h += `<div class="foot"><span>${S.radarLoading ? `Analyse en cours, encore ${left} crypto${left > 1 ? 's' : ''}…` : S.radarAt ? 'Mis à jour ' + ago(S.radarAt) : ''}</span>
-    <button class="btn" data-act="radar" ${S.radarLoading ? 'disabled' : ''}>Actualiser</button></div></section>`;
+  if (S.radarErr && !S.radar.length) h += `<div class="msg" role="alert"><p>${esc(S.radarErr)}</p><button class="btn main" data-act="radar">Réessayer</button></div></section>`;
+  else {
+    const rows = S.radar.slice().sort((x, y) => Math.max(y.long.score, y.short.score) - Math.max(x.long.score, x.short.score));
+    h += `<ul class="rows">${rows.map(a => {
+      const b = a.best ? a[a.best] : null, c = b ? (b.verdict === 'vert' ? 'go-l' : 'wait-l') : 'muted';
+      return `<li><button class="rowbtn" data-act="open" data-sym="${esc(a.symbol)}" data-dir="${a.best === 'long' ? 1 : a.best === 'short' ? -1 : 0}">
+        <span class="dot" style="--c:var(--${c})"></span>
+        <span><span class="nm">${esc(a.sym)}</span><span class="sub">${esc(a.coin.label.charAt(0).toUpperCase() + a.coin.label.slice(1))}</span></span>
+        <span class="side">${b ? (a.best === 'long' ? 'Achat' : 'Vente') + ' ' + b.score : 'Rien de net'}<small>${F.price(a.price)}&nbsp;$${a.chg24 != null ? ', ' + F.pct(a.chg24 / 100) : ''}</small></span></button></li>`;
+    }).join('')}</ul>`;
+    const left = S.favs.length - S.radar.length;
+    h += `<div class="foot"><span>${S.radarLoading ? `Analyse en cours, encore ${left} crypto${left > 1 ? 's' : ''}…` : S.radarAt ? 'Mis à jour ' + ago(S.radarAt) : ''}</span>
+      <button class="btn" data-act="radar" ${S.radarLoading ? 'disabled' : ''}>Actualiser</button></div></section>`;
+  }
+  if (S.news && S.news.length) h += `<section class="block"><h3>À la une</h3>${newsList(S.news.slice(0, 6))}</section>`;
+  return h;
+}
+
+// ---------- vue Garde ----------
+function viewGarde() {
+  const g = S.g;
+  if (g.mode === 'none') {
+    if (g.form) return `<section class="block first"><h3>Connecter ton compte Binance</h3>
+      <ol class="steps"><li>Dans Binance, ouvre ton profil, puis « Gestion des API ».</li><li>Crée une clé nommée Vigie. Laisse cochée la seule case « Activer la lecture ».</li><li>Copie la clé API et la clé secrète dans les deux cases ci-dessous.</li></ol>
+      <p class="flag f-wait">N'active jamais « Trading » ni « Retraits » pour cette clé. Avec la lecture seule, personne ne peut passer d'ordre ni sortir d'argent, même en cas de vol de la clé.</p>
+      <div class="stack"><label for="k-key">Clé API</label><input id="k-key" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+      <label for="k-sec">Clé secrète</label><input id="k-sec" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
+      ${g.err ? `<p class="flag f-stop" role="alert">${esc(g.err)}</p>` : ''}
+      <div class="actions"><button class="btn main" data-act="g-save">${g.loading ? 'Vérification…' : 'Connecter'}</button><button class="btn" data-act="g-cancel">Annuler</button></div>
+      <p class="legal">Les deux clés restent dans ce téléphone. Elles ne sont envoyées qu'à Binance, pour lire tes positions.</p></section>`;
+    return `<section class="block first"><h3>Le Garde veille sur tes positions</h3>
+      <p class="lead">Il lit ton compte Binance et te signale ce qu'un trader pro ne laisse jamais passer : une position sans stop, une perte qui dépasse ta limite, trop d'argent engagé, une liquidation proche, un marché qui se retourne.</p>
+      <div class="actions"><button class="btn main" data-act="g-form">Connecter mon compte</button><button class="btn" data-act="g-demo">Voir une démonstration</button></div>
+      <p class="legal">Connexion en lecture seule : Vigie ne peut ni passer d'ordre ni déplacer d'argent.</p></section>`;
+  }
+  let h = '';
+  if (g.mode === 'demo') h += `<p class="flag f-wait first">Démonstration : positions fictives, prix réels. <button class="btn quiet" data-act="g-quit">Quitter</button></p>`;
+  const r = g.res;
+  if (!r) return h + (g.err ? `<div class="msg" role="alert"><p>${esc(g.err)}</p><div class="actions"><button class="btn main" data-act="g-refresh">Réessayer</button>${g.mode === 'live' ? '<button class="btn" data-act="g-off">Déconnecter mon compte</button>' : ''}</div></div>`
+    : `<div class="verdict wait ${g.mode === 'demo' ? '' : 'first'}"><div class="feu"></div><div><h2>Lecture du compte</h2><p class="advice">Positions et ordres en attente…</p></div><div></div></div>`);
+  const t = r.totals, reds = r.alerts.filter(x => x.level === 'rouge').length, oranges = r.alerts.filter(x => x.level === 'orange').length, v = r.level === 'rouge' ? 'rouge' : r.level === 'orange' ? 'orange' : 'vert';
+  const title = !t.n ? 'Aucune position ouverte' : reds ? `${reds} point${reds > 1 ? 's' : ''} à régler tout de suite` : oranges ? `${oranges} point${oranges > 1 ? 's' : ''} à surveiller` : 'Tout est sous contrôle';
+  h += `<section class="verdict v-${v} ${g.mode === 'demo' ? '' : 'first'}" aria-live="polite"><div class="feu" role="img" aria-label="Feu ${v}"></div>
+    <div><h2>${title}</h2><p class="advice">${t.n ? `${t.n} position${t.n > 1 ? 's' : ''}, ${F.usd(t.exposure)} engagés.` : 'Rien à surveiller pour le moment.'}</p></div>
+    <div class="note" style="font-size:22px">${t.n ? (t.pnl > 0 ? '+' : '') + F.usd(t.pnl) : ''}<small>${t.n ? 'en cours' : ''}</small></div></section>`;
+  if (!g.stopsKnown && t.n) h += `<p class="flag f-wait">Binance n'a pas renvoyé la liste des ordres stop : l'absence de stop ne peut pas être vérifiée pour l'instant.</p>`;
+  if (r.alerts.length) h += `<ul class="reasons">${r.alerts.map(x => `<li class="${x.level === 'rouge' ? 'con' : x.level === 'orange' ? 'warn' : ''}">${esc(x.text)}</li>`).join('')}</ul>`;
+  if (t.n) h += `<section class="block"><h3>Tes positions</h3>${r.positions.map(p => `<div class="pos">
+      <div class="ph"><span class="dot" style="--c:var(--${lvl(p.level)}${p.level === 'ok' ? '-l' : ''})"></span><b>${esc(p.sym)}</b><span class="pm">${p.dir > 0 ? 'Achat' : 'Vente'}, ${F.usd(p.notional)}</span>
+        <span class="pp ${p.pnl >= 0 ? 'up-t' : 'dn-t'}">${p.pnl > 0 ? '+' : ''}${F.usd(p.pnl)}<small>${F.pct(p.pnlPct)}</small></span></div>
+      <dl class="facts"><dt>Prix d'entrée</dt><dd>${F.price(p.entry)}</dd><dt>Prix actuel</dt><dd>${F.price(p.mark)}</dd>
+        <dt>Stop</dt><dd class="${p.stop ? '' : 'dn-t'}">${p.stop ? `${F.price(p.stop.price)} (${p.stop.loss >= 0 ? 'gain garanti +' : 'perte '}${F.usd(Math.abs(p.stop.loss))})` : 'aucun'}</dd>
+        ${p.liqDist != null ? `<dt>Liquidation</dt><dd>à ${F.absPct(p.liqDist)} du prix</dd>` : ''}
+        ${p.verdict ? `<dt>Feu actuel pour ${p.dir > 0 ? 'un achat' : 'une vente'}</dt><dd>${p.verdict.verdict}, ${p.verdict.score} sur 100</dd>` : ''}</dl>
+      <button class="btn quiet" data-act="open" data-sym="${esc(p.symbol)}" data-dir="${p.dir}">Voir l'analyse de ${esc(p.sym)}</button></div>`).join('')}</section>`;
+  if (g.bal && g.mode === 'live') h += `<section class="block"><h3>Ton compte</h3><dl class="facts"><dt>Solde</dt><dd>${F.usd(g.bal.wallet)}</dd><dt>Disponible</dt><dd>${F.usd(g.bal.available)}</dd></dl></section>`;
+  h += `<div class="foot"><span id="g-age">${g.err ? esc(g.err) : 'Mis à jour ' + ago(g.at)}</span><button class="btn" data-act="g-refresh">${g.loading ? 'Actualisation…' : 'Actualiser'}</button></div>`;
+  if (g.mode === 'live') h += `<div class="actions"><button class="btn quiet" data-act="g-off">Déconnecter mon compte</button></div>`;
+  h += `<p class="legal">Le Garde de l'appli veille tant que Vigie est ouverte. Pour être prévenu jour et nuit sur Telegram, il faut aussi le Garde serveur.</p>`;
   return h;
 }
 
@@ -948,14 +1295,14 @@ function viewMarche() {
 function viewProfil() {
   const P = S.profile; let h = '';
   if (P) {
-    h += `<section class="block" style="margin-top:8px"><h3>Tes chiffres, du ${esc(P.periode || '')}</h3><div class="stats">
+    h += `<section class="block first"><h3>Tes chiffres, du ${esc(P.periode || '')}</h3><div class="stats">
       <div class="stat"><b>${P.net > 0 ? '+' : ''}${F.fr(P.net, 0)}&nbsp;$</b><span>résultat net sur ${P.n} trades</span></div>
       <div class="stat"><b>${Math.round(P.win * 100)}&nbsp;%</b><span>de trades gagnants</span></div>
       <div class="stat"><b>+${F.fr(P.gainMoyen, 0)}&nbsp;$</b><span>gain moyen</span></div>
       <div class="stat"><b>${F.fr(P.perteMoyenne, 0)}&nbsp;$</b><span>perte moyenne</span></div></div></section>`;
     if (P.notes && P.notes.length) h += `<section class="block"><h3>Ce que disent tes chiffres</h3><ul class="lines">${P.notes.map(n => `<li class="${n.t === '+' ? 'pro' : n.t === '-' ? 'con' : ''}">${esc(n.x)}</li>`).join('')}</ul></section>`;
   } else {
-    h += `<section class="block" style="margin-top:8px"><h3>Ton profil de trader</h3><div class="msg" style="margin-top:0"><p>Importe le fichier de profil que tu as reçu : Vigie comparera chaque trade à tes résultats passés.</p>
+    h += `<section class="block first"><h3>Ton profil de trader</h3><div class="msg" style="margin-top:0"><p>Importe le fichier de profil que tu as reçu : Vigie comparera chaque trade à tes résultats passés.</p>
       <button class="btn main" data-act="import">Importer mon profil</button></div></section>`;
   }
   h += `<section class="block"><h3>Tes règles</h3>
@@ -964,8 +1311,8 @@ function viewProfil() {
   h += `<section class="block"><h3>Tes cryptos suivies</h3><div class="chips">${S.favs.map(f => `<span class="chip">${esc(F.coin(f))}<button data-act="unfav" data-sym="${esc(f)}" aria-label="Retirer ${esc(F.coin(f))}">×</button></span>`).join('')}</div>
     <div class="actions"><button class="btn" data-act="sheet">Ajouter une crypto</button></div></section>`;
   h += `<section class="block prose"><h3>À savoir</h3>
-    <p>Vigie lit les prix publics de Binance (contrats perpétuels) directement depuis ton téléphone. Elle ne se connecte pas à ton compte et ne passe aucun ordre.</p>
-    <p>Ton profil et tes réglages restent dans ce téléphone. Rien n'est envoyé ailleurs.</p>
+    <p>Vigie lit le marché directement depuis ton téléphone : les prix et les contrats chez Binance, l'indice de peur et d'avidité chez alternative.me, le poids du Bitcoin chez CoinGecko, les actualités de Cryptoast et du Journal du Coin (via rss2json).</p>
+    <p>Elle ne passe aucun ordre. Ton profil, tes réglages et ta clé en lecture seule restent dans ce téléphone.</p>
     <p>La note repose surtout sur la tendance à 1 h et 4 h, le camp surchargé et le volume : ce sont les critères qui séparaient le mieux tes gagnants de tes perdants. Elle reste une aide, pas une prédiction.</p>
     <div class="actions">${P ? '<button class="btn" data-act="import">Remplacer mon profil</button><button class="btn quiet" data-act="forget">Effacer mon profil</button>' : ''}</div>
     ${S.note ? `<p role="status" style="margin-top:12px;color:var(--text)">${esc(S.note)}</p>` : ''}</section>
@@ -997,10 +1344,13 @@ function viewSheet() {
 function render() {
   const a = S.a;
   const bd = a && a.btc ? a.btc : S.radar.length && S.radar[0].btc ? S.radar[0].btc : a && a.symbol === 'BTCUSDT' ? a.coin : null;
+  const keep = S.g.form ? { k: ($('#k-key') || {}).value, s: ($('#k-sec') || {}).value } : null;
   $('#root').innerHTML = `<header class="top"><span class="brand">Vigie<i></i></span><span class="backdrop">${bd ? 'Bitcoin : <b>' + esc(bd.label) + '</b>' : ''}</span></header>
-    <main>${S.tab === 'analyser' ? viewAnalyser() : S.tab === 'marche' ? viewMarche() : viewProfil()}</main>`;
-  $('#tabs').innerHTML = `<div>${[['analyser', 'Analyser', I.scope], ['marche', 'Marché', I.waves], ['profil', 'Profil', I.user]].map(t =>
-    `<button data-act="tab" data-tab="${t[0]}" ${S.tab === t[0] ? 'aria-current="page"' : ''}>${t[2]}<span>${t[1]}</span></button>`).join('')}</div>`;
+    <main>${S.tab === 'analyser' ? viewAnalyser() : S.tab === 'marche' ? viewMarche() : S.tab === 'garde' ? viewGarde() : viewProfil()}</main>`;
+  if (keep && $('#k-key')) { if (keep.k) $('#k-key').value = keep.k; if (keep.s) $('#k-sec').value = keep.s; }
+  const alert = S.g.res && S.g.res.level === 'rouge';
+  $('#tabs').innerHTML = `<div>${[['analyser', 'Analyser', I.scope], ['marche', 'Marché', I.waves], ['garde', 'Garde', I.shield], ['profil', 'Profil', I.user]].map(t =>
+    `<button data-act="tab" data-tab="${t[0]}" ${S.tab === t[0] ? 'aria-current="page"' : ''}>${t[2]}<span>${t[1]}${t[0] === 'garde' && alert ? '<i class="pip" aria-label="alerte"></i>' : ''}</span></button>`).join('')}</div>`;
   const sh = $('#sheet');
   if (S.sheet) { if (!sh.firstChild) sh.innerHTML = viewSheet(); else $('#list').innerHTML = (new DOMParser().parseFromString(viewSheet(), 'text/html')).querySelector('#list').innerHTML; }
   else sh.innerHTML = '';
@@ -1011,7 +1361,7 @@ function render() {
 let seq = 0;
 async function analyse(quiet) {
   const my = ++seq, sym = S.symbol;
-  S.loading = true; S.tryAt = Date.now(); if (!quiet) { S.a = null; S.error = null; S.live = null; }
+  S.loading = true; S.tryAt = Date.now(); if (!quiet) { S.a = null; S.error = null; S.live = null; S.coinNews = []; }
   render();
   try {
     const inp = await D.load(sym);
@@ -1020,6 +1370,7 @@ async function analyse(quiet) {
     if (!a.ok) throw new Error(a.error);
     S.a = a; S.at = Date.now(); S.error = null; S.live = a.price; S.liveOk = true;
     const v = sym + S.dir + side(a).verdict; S.fresh = v !== S.lastVerdict; S.lastVerdict = v;
+    D.newsFor(sym).then(n => { if (my === seq && n.length) { S.coinNews = n; if (S.tab === 'analyser' && !S.sheet) render(); } }, () => {});
   } catch (e) { if (my !== seq) return; S.error = e.message || 'Analyse impossible.'; }
   S.loading = false; render();
 }
@@ -1039,12 +1390,64 @@ async function radar() {
   if (my !== radarSeq) return;
   S.radarLoading = false; S.radarAt = Date.now(); render();
 }
+function extras() {
+  D.mood().then(m => { S.mood = m; if (S.tab === 'marche') render(); }, () => {});
+  D.news().then(n => { S.news = n; if (S.tab === 'marche') render(); }, () => {});
+  if (!S.list) D.symbols().then(l => { S.list = l; if (S.tab === 'marche') render(); }, () => {});
+}
 async function loadList() {
   S.listErr = null; render();
   try { S.list = await D.symbols(); } catch (e) { S.listErr = e.message; }
   render();
 }
-function setTab(t) { S.tab = t; S.note = null; render(); window.scrollTo(0, 0); if (t === 'marche' && !S.radarLoading && Date.now() - S.radarAt > 120000) radar(); if (t === 'analyser' && !S.a && !S.loading) analyse(); }
+
+// --- Garde ---
+const anaCache = {};
+async function analyseFor(sym) {
+  const c = anaCache[sym]; if (c && Date.now() - c.t < 60000) return c.a;
+  const a = V.analyze(await D.load(sym, { light: true }), opts()); anaCache[sym] = { t: Date.now(), a }; return a;
+}
+async function demoSnapshot() {
+  const plan = [['INJUSDT', -10200, 0.975, null], ['NEARUSDT', -9800, 1.012, 1.02], ['SOLUSDT', 14600, 1.004, 0.985]];
+  const qs = await Promise.all(plan.map(p => D.quote(p[0])));
+  const positions = [], orders = [];
+  plan.forEach((p, i) => {
+    const mark = qs[i].price, entry = mark * p[2], amt = p[1] / entry;
+    positions.push({ symbol: p[0], amt, entry, mark, pnl: (mark - entry) * amt, liq: amt > 0 ? mark * 0.8 : mark * 1.22, notional: amt * mark });
+    if (p[3]) orders.push({ symbol: p[0], side: amt > 0 ? 'SELL' : 'BUY', type: 'STOP_MARKET', trigger: mark * p[3], close: true, reduce: true });
+  });
+  return { positions, orders, balance: null, stopsKnown: true, time: Date.now() };
+}
+let gSeq = 0;
+async function garde() {
+  const g = S.g; if (g.mode === 'none') return;
+  const my = ++gSeq; g.loading = true; g.tryAt = Date.now(); render();
+  try {
+    const snap = g.mode === 'demo' ? await demoSnapshot() : await A.snapshot({ key: store.get('key', ''), sign: A.browserSigner(store.get('secret', '')) });
+    if (my !== gSeq) return;
+    const an = {};
+    await Promise.all(snap.positions.slice(0, 8).map(p => analyseFor(p.symbol).then(a => { an[p.symbol] = a; }, () => {})));
+    if (my !== gSeq) return;
+    g.res = V.assessAccount(snap, an, opts()); g.bal = snap.balance; g.stopsKnown = snap.stopsKnown; g.at = Date.now(); g.err = null;
+  } catch (e) { if (my !== gSeq) return; g.err = e.message || 'Lecture du compte impossible.'; }
+  g.loading = false; render();
+}
+async function saveKey() {
+  const g = S.g, key = ($('#k-key').value || '').trim(), sec = ($('#k-sec').value || '').trim();
+  if (key.length < 20 || sec.length < 20) { g.err = 'Colle la clé API et la clé secrète en entier.'; render(); return; }
+  g.loading = true; g.err = null; render();
+  try {
+    await A.snapshot({ key, sign: A.browserSigner(sec) });
+    store.set('key', key); store.set('secret', sec); g.mode = 'live'; g.form = false; g.loading = false; g.res = null; garde();
+  } catch (e) { g.loading = false; g.err = e.message; render(); }
+}
+
+function setTab(t) {
+  S.tab = t; S.note = null; render(); window.scrollTo(0, 0);
+  if (t === 'marche') { extras(); if (!S.radarLoading && Date.now() - S.radarAt > 120000) radar(); }
+  if (t === 'analyser' && !S.a && !S.loading) analyse();
+  if (t === 'garde' && S.g.mode !== 'none' && !S.g.loading && Date.now() - S.g.at > 15000) garde();
+}
 function pick(sym, dir) {
   S.symbol = sym; store.set('symbol', sym); if (dir) { S.dir = dir; store.set('dir', dir); }
   S.sheet = false; S.q = ''; S.tab = 'analyser'; window.scrollTo(0, 0); analyse();
@@ -1069,24 +1472,29 @@ function importProfile(file) {
 
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b) return;
-  const act = b.dataset.act;
+  const act = b.dataset.act, g = S.g;
   if (act === 'tab') setTab(b.dataset.tab);
-  else if (act === 'dir') { S.dir = +b.dataset.dir; store.set('dir', S.dir); if (S.a) { const v = S.symbol + S.dir + side(S.a).verdict; S.fresh = true; S.lastVerdict = v; } render(); }
+  else if (act === 'dir') { S.dir = +b.dataset.dir; store.set('dir', S.dir); if (S.a) { S.fresh = true; S.lastVerdict = S.symbol + S.dir + side(S.a).verdict; } render(); }
   else if (act === 'refresh') analyse(!!S.a);
+  else if (act === 'hint') { S.hint = false; store.set('hintSeen', true); render(); }
   else if (act === 'sheet') { S.sheet = true; render(); if (!S.list) loadList(); }
   else if (act === 'close') { S.sheet = false; S.q = ''; render(); }
   else if (act === 'list') loadList();
   else if (act === 'pick') pick(b.dataset.sym);
   else if (act === 'open') pick(b.dataset.sym, +b.dataset.dir || 0);
-  else if (act === 'fav') toggleFav(b.dataset.sym);
-  else if (act === 'unfav') toggleFav(b.dataset.sym);
-  else if (act === 'radar') radar();
+  else if (act === 'fav' || act === 'unfav') toggleFav(b.dataset.sym);
+  else if (act === 'radar') { radar(); extras(); }
   else if (act === 'import') $('#file').click();
   else if (act === 'forget') { S.profile = null; store.del('profile'); S.note = 'Profil effacé de ce téléphone.'; S.a = null; render(); }
+  else if (act === 'g-form') { g.form = true; g.err = null; render(); }
+  else if (act === 'g-cancel') { g.form = false; g.err = null; render(); }
+  else if (act === 'g-save') saveKey();
+  else if (act === 'g-demo') { g.mode = 'demo'; g.res = null; g.err = null; garde(); }
+  else if (act === 'g-quit') { gSeq++; g.mode = store.get('key', null) ? 'live' : 'none'; g.res = null; g.err = null; g.loading = false; render(); if (g.mode === 'live') garde(); }
+  else if (act === 'g-refresh') garde();
+  else if (act === 'g-off') { gSeq++; store.del('key'); store.del('secret'); g.mode = 'none'; g.res = null; g.bal = null; g.err = null; g.loading = false; render(); }
 });
-document.addEventListener('input', e => {
-  if (e.target.id === 'q') { S.q = e.target.value; render(); }
-});
+document.addEventListener('input', e => { if (e.target.id === 'q') { S.q = e.target.value; render(); } });
 document.addEventListener('change', e => {
   const t = e.target;
   if (t.id === 'file' && t.files && t.files[0]) importProfile(t.files[0]);
@@ -1099,13 +1507,15 @@ document.addEventListener('change', e => {
 document.addEventListener('toggle', e => { const k = e.target.dataset && e.target.dataset.key; if (k) S.open[k] = e.target.open; }, true);
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && S.sheet) { S.sheet = false; S.q = ''; render(); } });
 
-// ---------- vie de l'écran : prix en direct toutes les 3 s, analyse complète chaque minute ----------
+// ---------- vie de l'écran : prix toutes les 3 s, analyse chaque minute, compte toutes les 20 s ----------
 let lastQuote = 0;
 setInterval(() => {
   if (document.hidden) return;
-  const age = $('#age'); if (age && S.at) age.textContent = 'Mis à jour ' + ago(S.at);
-  if (S.tab !== 'analyser' || S.sheet || !S.a) return;
   const now = Date.now();
+  const age = $('#age'); if (age && S.at) age.textContent = 'Mis à jour ' + ago(S.at);
+  const ga = $('#g-age'); if (ga && S.g.at && !S.g.err) ga.textContent = 'Mis à jour ' + ago(S.g.at);
+  if (S.tab === 'garde' && S.g.mode !== 'none' && !S.g.form && !S.g.loading && now - Math.max(S.g.at, S.g.tryAt) > 20000) garde();
+  if (S.tab !== 'analyser' || S.sheet || !S.a) return;
   if (now - lastQuote >= 3000) {
     lastQuote = now; const sym = S.symbol;
     D.quote(sym).then(q => { if (sym !== S.symbol || !S.a) return; S.live = q.price; S.liveOk = true; patch(); }, () => { S.liveOk = false; patch(); });
@@ -1119,7 +1529,7 @@ function patch() {
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden && S.tab === 'analyser' && S.a && !S.loading && Date.now() - Math.max(S.at, S.tryAt) > 60000) analyse(true); });
 
-window.VigieApp = { S, analyse, radar, render };
+window.VigieApp = { S, analyse, radar, garde, render };
 analyse();
 })();
 
