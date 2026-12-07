@@ -8,6 +8,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const OUT = fileURLToPath(new URL('../donnees/veille.json', import.meta.url));
 const AGENT = { 'user-agent': 'VigieVeille/1.0 (+https://github.com/DenisSilvestre23/vigie)', accept: '*/*' };
 const CALENDRIER = 'https://nfs.faireconomy.media/ff_calendar_thisweek.json';
+const STABLES = 'https://stablecoins.llama.fi/stablecoincharts/all';
 const FLUX = [['Cryptoast', 'https://cryptoast.fr/feed/'], ['Journal du Coin', 'https://journalducoin.com/feed/']];
 
 // Nom français des grandes annonces américaines. Le premier motif qui correspond gagne.
@@ -63,8 +64,16 @@ export function lireFlux(xml, source) {
   return out;
 }
 
+// Stablecoins : l'argent prêt à acheter dans le marché crypto. Total en dollars, variation sur 7 et 30 jours.
+export function lireStables(serie, maintenant) {
+  const v = (Array.isArray(serie) ? serie : []).map(x => x && x.totalCirculatingUSD && +x.totalCirculatingUSD.peggedUSD).filter(x => x > 0);
+  if (v.length < 32) return null;
+  const n = v.length - 1, pct = k => Math.round((v[n] / v[n - k] - 1) * 10000) / 10000;
+  return { t: maintenant, total: Math.round(v[n] / 1e8) * 1e8, chg7: pct(7), chg30: pct(30) };
+}
+
 // Assemble le résultat. Une source en panne garde ce qu'elle avait donné la fois précédente.
-export function assembler(avant, cal, flux, maintenant) {
+export function assembler(avant, cal, flux, maintenant, stables) {
   avant = avant || {};
   const calendrier = cal || (avant.calendrier || []).filter(e => e.t > maintenant - 2 * 86400000);
   let actus = [];
@@ -74,8 +83,11 @@ export function assembler(avant, cal, flux, maintenant) {
   });
   const vus = new Set();
   actus = actus.filter(a => (vus.has(a.link) ? false : vus.add(a.link))).sort((a, b) => b.date - a.date).slice(0, 30);
-  const change = JSON.stringify([calendrier, actus]) !== JSON.stringify([avant.calendrier || [], avant.actus || []]);
-  return { change, veille: { maj: change ? maintenant : avant.maj || maintenant, calendrier, actus } };
+  const vieux = avant.marche && avant.marche.stables && avant.marche.stables.t > maintenant - 4 * 86400000 ? avant.marche.stables : null;
+  const st = stables || vieux, marche = st ? { stables: st } : {};
+  const sansHeure = m => JSON.stringify(m && m.stables ? [m.stables.total, m.stables.chg7, m.stables.chg30] : []);
+  const change = JSON.stringify([calendrier, actus]) !== JSON.stringify([avant.calendrier || [], avant.actus || []]) || sansHeure(marche) !== sansHeure(avant.marche);
+  return { change, veille: { maj: change ? maintenant : avant.maj || maintenant, calendrier, actus, marche } };
 }
 
 async function lire(url, enJson) {
@@ -88,12 +100,14 @@ const doux = (p, nom) => p.catch(e => { console.log('source indisponible :', nom
 async function main() {
   let avant = null;
   try { avant = JSON.parse(await readFile(OUT, 'utf8')); } catch (e) { /* premier passage */ }
-  const [cal, ...flux] = await Promise.all([
+  const maintenant = Date.now();
+  const [cal, stables, ...flux] = await Promise.all([
     doux(lire(CALENDRIER, true).then(lireCalendrier), 'calendrier'),
+    doux(lire(STABLES, true).then(x => lireStables(x, maintenant)), 'stablecoins'),
     ...FLUX.map(([source, url]) => doux(lire(url, false).then(x => lireFlux(x, source)), source))
   ]);
-  const { change, veille } = assembler(avant, cal, flux, Date.now());
-  console.log(`calendrier : ${veille.calendrier.length} rendez-vous, actualités : ${veille.actus.length}, ${change ? 'du nouveau' : 'rien de nouveau'}`);
+  const { change, veille } = assembler(avant, cal, flux, maintenant, stables);
+  console.log(`calendrier : ${veille.calendrier.length} rendez-vous, actualités : ${veille.actus.length}, stablecoins : ${veille.marche.stables ? Math.round(veille.marche.stables.total / 1e9) + ' Md$' : 'indisponible'}, ${change ? 'du nouveau' : 'rien de nouveau'}`);
   if (!cal && flux.every(f => !f)) { console.log('aucune source n\'a répondu : fichier laissé tel quel'); process.exitCode = 1; return; }
   if (!change) return;
   await mkdir(fileURLToPath(new URL('../donnees/', import.meta.url)), { recursive: true });
