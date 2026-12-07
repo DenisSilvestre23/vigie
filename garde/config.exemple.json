@@ -1,0 +1,17 @@
+{
+  "telegramToken": "",
+  "telegramChat": "",
+  "binanceKey": "",
+  "binanceSecret": "",
+  "favoris": ["BTC", "ETH", "SOL"],
+  "maxLoss": 150,
+  "usualSize": 10000,
+  "briefAt": "07:30",
+  "eveningAt": "22:30",
+  "weeklyAt": "18:00",
+  "timezone": "Europe/Zurich",
+  "signaux": true,
+  "maxSignaux": 4,
+  "quiet": ["23:00", "07:00"],
+  "remindHours": 2
+}

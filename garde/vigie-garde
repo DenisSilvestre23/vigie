@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Vigie — les commandes du Garde.
+#   sudo vigie-garde            dit s'il tourne et montre ses dernières lignes de journal
+#   sudo vigie-garde config     règle Telegram, la clé Binance en lecture seule et les cryptos suivies
+#   sudo vigie-garde test       vérifie le marché, le compte et Telegram, et envoie un message d'essai
+#   sudo vigie-garde journal    montre les 40 dernières lignes du journal (ou : journal 200)
+#   sudo vigie-garde maj        installe la dernière version publiée dans le dépôt de Vigie
+APP=/opt/vigie-garde
+DATA=/var/lib/vigie-garde
+[ "$(id -u)" = 0 ] || { echo "Ajoute sudo devant la commande : sudo vigie-garde $*"; exit 1; }
+garde() { runuser -u vigie -- env VIGIE_CONFIG="$DATA/config.json" VIGIE_STATE="$DATA/etat.json" node --no-warnings "$APP/garde.js" "$@"; }
+case "${1:-etat}" in
+  config)
+    systemctl stop vigie-garde
+    garde --config
+    systemctl start vigie-garde; sleep 3
+    if systemctl is-active -q vigie-garde; then echo "Le Garde a redémarré avec ces réglages."; else echo "Le Garde n'a pas redémarré : sudo vigie-garde journal"; fi ;;
+  test) garde --test ;;
+  journal) journalctl -u vigie-garde -n "${2:-40}" --no-pager -o cat ;;
+  maj) curl -fsSL --retry 3 https://raw.githubusercontent.com/DenisSilvestre23/vigie/main/garde/installer.sh -o /tmp/vigie-installer.sh && bash /tmp/vigie-installer.sh ;;
+  etat)
+    if systemctl is-active -q vigie-garde; then echo "Le Garde tourne."; else echo "Le Garde est arrêté."; fi
+    journalctl -u vigie-garde -n 12 --no-pager -o cat ;;
+  *) sed -n '2,7p' "$0" | sed 's/^# \{0,3\}//' ;;
+esac
