@@ -1,5 +1,5 @@
 {
- "maj": 1796678283952,
+ "maj": 1796680868058,
  "calendrier": [
   {
    "t": 1796842800000,
@@ -25,6 +25,12 @@
    "title": "Impôts : comment les ZKP permettent de prouver sa contribution sans révéler le montant exact",
    "link": "https://cryptoast.fr/impotcible-zkp-prouver-impot-sans-reveler-montant/",
    "date": 1796663545000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Menace cryptographique : « Si la NSA pensait au Bitcoin, elle n’aurait pas fait d’alerte »",
+   "link": "https://cryptoast.fr/menace-cryptographique-si-nsa-pensait-bitcoin-pas-alerte/",
+   "date": 1796657524000,
    "source": "Cryptoast"
   },
   {
@@ -142,12 +148,6 @@
    "source": "Cryptoast"
   },
   {
-   "title": "L’AMF et l’ANSSI appellent les acteurs financiers à accélérer leur transition post-quantique",
-   "link": "https://cryptoast.fr/amf-anssi-transition-cryptographie-post-quantique/",
-   "date": 1796398003000,
-   "source": "Cryptoast"
-  },
-  {
    "title": "Post-quantique : la NSA presse le pas après des découvertes d’IA, le secteur crypto relativise",
    "link": "https://journalducoin.com/actualites/nsa-post-quantique-decouvertes-ia-crypto/",
    "date": 1796286847000,
@@ -195,5 +195,13 @@
    "date": 1795536000000,
    "source": "Journal du Coin"
   }
- ]
+ ],
+ "marche": {
+  "stables": {
+   "t": 1796680868058,
+   "total": 278600000000,
+   "chg7": -0.0063,
+   "chg30": -0.0399
+  }
+ }
 }
