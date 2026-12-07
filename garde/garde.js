@@ -86,13 +86,13 @@ function createGarde(o) {
 
   // ---------- veille du marché : les cryptos suivies ----------
   const sens = k => (k === 'long' ? 'achat' : 'vente');
-  const favLine = a => { const b = a.best && a[a.best]; return `• ${a.sym} : ${b ? `${sens(a.best)} ${b.score} ${ICON[b.verdict] || ''}` : 'rien de net'}`.trim(); };
+  const favLine = a => { const b = a.clear && a[a.clear]; return `• ${a.sym} : ${b ? `${sens(a.clear)} ${b.score} ${ICON[b.verdict] || ''}` : 'rien de net'}`.trim(); };
   function planLine(a, k) {
     const p = a[k].plan; if (!p) return '';
     return `Plan : entrée vers ${F.price(p.entry)}, stop ${F.price(p.stop)} (${F.absPct(p.stopPct)})${p.t1 ? ', premier objectif ' + F.price(p.t1) : ''}. Taille ${F.usd(p.size)} pour risquer ${F.usd(p.lossAtStop != null ? p.lossAtStop : p.maxLoss)} au stop.`;
   }
   function analyseText(a) {
-    const L = [`${a.sym} à ${F.price(a.price)} $.${a.btc ? ' Bitcoin : ' + a.btc.label + '.' : ''}`];
+    const L = [`${a.sym} à ${F.price(a.price)} $.${a.backdrop ? ' Bitcoin sur 4 h et 1 jour : ' + a.backdrop.label + '.' : ''}`];
     for (const k of ['long', 'short']) L.push(`${k === 'long' ? 'Achat' : 'Vente'} : ${a[k].score} sur 100 ${ICON[a[k].verdict]} ${a[k].title}`);
     (a.events || []).filter(e => e.level !== 'info').forEach(e => L.push(`${ICON[e.level] || ''} ${e.text}`));
     if (a.best) { L.push(''); L.push(`Le plus net : ${sens(a.best)}.`); a[a.best].reasons.forEach(r => L.push('• ' + r.text)); const pl = planLine(a, a.best); if (pl) L.push(pl); }
@@ -108,11 +108,13 @@ function createGarde(o) {
       if (!a.ok) continue;
       seen[sym] = true;
       const b = a.best && a[a.best], key = sym + '|' + (a.best || ''), old = st.watch[sym];
-      const green = b && b.verdict === 'vert' ? (old && old.key === key ? (old.green || 0) + 1 : 1) : 0;
-      st.watch[sym] = { key, green, score: b ? b.score : 0, known: true };
-      // Un signal part quand le feu est vert deux passages de suite, après avoir été autre chose, au plus une fois toutes les 6 h par crypto et par sens.
-      if (cfg.signaux && old && old.known && green === 2 && !isQuiet(hm) && st.sigN < cfg.maxSignaux && t - (st.sigAt[key] || 0) >= 6 * HOUR) {
-        st.sigAt[key] = t; st.sigN++;
+      const same = old && old.key === key && old.green > 0;
+      const green = b && b.verdict === 'vert' ? (same ? old.green + 1 : 1) : 0;
+      const cur = st.watch[sym] = { key, green, score: b ? b.score : 0, known: true, told: !!(green && same && old.told) };
+      // Un signal part quand le feu est vert deux passages de suite, une seule fois par série verte, au plus une fois toutes les 6 h par crypto et par sens.
+      // S'il tombe pendant les heures calmes ou après le plafond du jour, il part dès que c'est de nouveau possible, si le feu est toujours vert.
+      if (cfg.signaux && old && old.known && green >= 2 && !cur.told && !isQuiet(hm) && st.sigN < cfg.maxSignaux && t - (st.sigAt[key] || 0) >= 6 * HOUR) {
+        cur.told = true; st.sigAt[key] = t; st.sigN++;
         out.push(`${ICON.vert} ${a.sym} : conditions favorables à ${a.best === 'long' ? 'l\'achat' : 'la vente'} (${b.score} sur 100), à ${F.price(a.price)} $.\n` +
           b.reasons.map(r => '• ' + r.text).join('\n') + `\n${planLine(a, a.best)}\nUne aide à la décision, pas un ordre : vérifie dans Vigie avant d'agir.`);
       }
@@ -135,10 +137,14 @@ function createGarde(o) {
   }
   async function marketText(t) {
     const L = [];
-    if (cfg.mood) { const m = await D.mood().catch(() => null); if (m && m.fng) L.push(`Humeur du marché : ${m.fng.value} sur 100 (${m.fng.label}).`); }
+    if (cfg.mood) {
+      const m = await D.mood().catch(() => null); if (m && m.fng) L.push(`Humeur du marché : ${m.fng.value} sur 100 (${m.fng.label}).`);
+      const c = await D.context().catch(() => null), w = c && c.wall;
+      if (w && (w.nasdaq != null || w.sp500 != null)) L.push(`Bourse américaine sur 24 h : ${[w.nasdaq != null ? 'Nasdaq ' + F.pct(w.nasdaq / 100) : '', w.sp500 != null ? 'S&P 500 ' + F.pct(w.sp500 / 100) : ''].filter(Boolean).join(', ')}.${w.or != null ? ' Or ' + F.pct(w.or / 100) + '.' : ''}`);
+    }
     const rows = [];
     for (const sym of favs) { try { const a = await analyse(sym); if (a.ok) rows.push(a); } catch (e) { /* une crypto illisible n'empêche pas les autres */ } }
-    const btc = rows.find(a => a.btc); if (btc) L.push(`Bitcoin : ${btc.btc.label}.`);
+    const btc = rows.find(a => a.backdrop); if (btc) L.push(`Bitcoin sur 4 h et 1 jour : ${btc.backdrop.label}.`);
     if (rows.length) { L.push('Tes cryptos, le sens le mieux noté :'); rows.sort((x, y) => Math.max(y.long.score, y.short.score) - Math.max(x.long.score, x.short.score)).forEach(a => L.push(favLine(a))); }
     return L;
   }
