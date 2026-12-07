@@ -9,17 +9,17 @@ const last = a => a[a.length - 1];
 const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
 const NBSP = decodeURIComponent('%C2%A0');   // espace insécable
 
-function fr(n, dec) {                       // 12345.678 -> "12 345,68"
+function fr(n, dec) {                       // 12345.678 -> "12 345.68" : point décimal, comme sur Binance
   if (!isFinite(n)) return '–';
   const neg = n < 0; const s = Math.abs(n).toFixed(dec);
   const [i, d] = s.split('.');
   const g = i.replace(/\B(?=(\d{3})+(?!\d))/g, NBSP);
-  return (neg ? '−' : '') + g + (d ? ',' + d : '');
+  return (neg ? '−' : '') + g + (d ? '.' + d : '');
 }
 function fmtPrice(p) {
   if (!isFinite(p)) return '–';
   const a = Math.abs(p);
-  const dec = a >= 10000 ? 0 : a >= 1000 ? 1 : a >= 100 ? 2 : a >= 1 ? 3 : a >= 0.1 ? 4 : a >= 0.01 ? 5 : a >= 0.001 ? 6 : 8;
+  const dec = a >= 10000 ? 0 : a >= 1000 ? 1 : a >= 10 ? 2 : a >= 1 ? 3 : a >= 0.1 ? 4 : a >= 0.01 ? 5 : a >= 0.001 ? 6 : 8;
   return fr(p, dec);
 }
 const fmtPct = (x, dec) => (x > 0 ? '+' : '') + fr(x * 100, dec == null ? 1 : dec) + NBSP + '%';
@@ -434,12 +434,19 @@ function analyzeSide(d, ctx, opts) {
   if (verdict === 'vert') { title = 'Conditions favorables'; advice = `Les conditions sont réunies pour un${acheter ? ' achat' : 'e vente'}. Tiens-toi au plan.`; }
   else if (waitMacro) { title = 'Annonce imminente'; advice = `Laisse passer l'annonce avant d'ouvrir un${acheter ? ' achat' : 'e vente'}.`; }
   else if (verdict === 'orange') {
-    title = pts.trend < 8 ? 'Pas de tendance nette' : pts.crowd <= -5 ? 'Camp surchargé' : pts.liq <= -4 ? 'Marché trop mince' : pts.timing <= -3 ? 'Bon sens, moment discutable' : 'Conditions moyennes';
+    title = pts.trend < 8 ? 'Pas de tendance nette' : pts.crowd <= -5 ? 'Camp surchargé' : pts.liq <= -9 ? 'Marché trop mince' : pts.liq <= -4 ? 'Volume moyen' : pts.timing <= -3 ? 'Bon sens, moment discutable' : 'Conditions moyennes';
     advice = 'Attends un meilleur moment, ou divise ta taille par deux.';
   } else { title = a <= -0.2 ? 'Contre la tendance' : 'Conditions défavorables'; advice = 'Rien ne presse : passe ton tour sur ce trade.'; }
   const all = [].concat(B.trend, B.timing, B.crowd, B.room, B.liq, B.profile);
   const reasons = all.filter(l => l.pts !== 0).sort((p, q) => Math.abs(q.pts) - Math.abs(p.pts)).slice(0, 3);
   return { dir: d, score, verdict, title, advice, reasons, blocks: B, pts, plan, crowdRisk, align: a };
+}
+
+// Le sens à afficher dans une liste : aucun quand rien n'est net (meilleur sens orange et faible).
+function clearSide(long, short, best) {
+  if (!best) return null;
+  const b = best === 'long' ? long : short;
+  return b.verdict === 'vert' || b.score >= 55 ? best : null;
 }
 
 // ---------- analyse complète ----------
@@ -451,6 +458,7 @@ function analyze(inp, opts) {
   if (bk) for (const tf of Object.keys(inp.btc)) bk[tf] = closedOnly(inp.btc[tf], now);
   const coin = trendSet(ks, W_COIN);
   const btc = bk ? trendSet(bk, W_BTC) : null;
+  const backdrop = btc || (inp.symbol === 'BTCUSDT' ? trendSet(ks, W_BTC) : null);          // tendance de fond du Bitcoin, sur 4 h et 1 jour
   const t1h = coin.tfs['1h'], t15 = coin.tfs['15m'], t4h = coin.tfs['4h'];
   if (!t1h) return { ok: false, error: 'Pas assez d\'historique pour analyser cette crypto.' };
   const price = inp.price || t1h.close;
@@ -482,6 +490,13 @@ function analyze(inp, opts) {
     if (cf.fund8h <= -0.0003) lecture.push(`Les vendeurs paient pour garder leurs positions : ils sont nombreux, un rebond brutal est possible.`);
     else if (cf.fund8h >= 0.0003) lecture.push(`Les acheteurs paient pour garder leurs positions : ils sont nombreux, une chute brutale est possible.`);
   }
+  const ven = (inp.venues || []).filter(v => isFinite(v.rate8h));
+  if (ven.length >= 2 && cf.fund8h != null) {
+    const avg = ven.reduce((x, v) => x + v.rate8h, 0) / ven.length, noms = liste(ven.map(v => v.name));
+    if (Math.abs(cf.fund8h) >= 0.0003 && avg * cf.fund8h > 0 && Math.abs(avg) >= 0.0002) lecture.push(`Même excès chez ${noms} : ce n'est pas propre à Binance.`);
+    else if (Math.abs(cf.fund8h) >= 0.0003 && Math.abs(avg) < 0.0001) lecture.push(`Chez ${noms}, le financement est calme : l'excès est propre à Binance.`);
+    else if (Math.abs(cf.fund8h) < 0.0001 && Math.abs(avg) >= 0.0003) lecture.push(`Chez ${noms}, les ${avg > 0 ? 'acheteurs' : 'vendeurs'} paient pour garder leurs positions : le camp est plus chargé qu'il n'y paraît chez Binance.`);
+  }
   if (cf.oiChg24 != null && Math.abs(cf.oiChg24) >= 0.07) lecture.push(`Les positions ouvertes ont ${cf.oiChg24 > 0 ? 'augmenté' : 'diminué'} de ${fmtAbsPct(cf.oiChg24, 0)} en 24 h.`);
   if (levels.res[0] || levels.sup[0]) lecture.push(`${levels.res[0] ? 'Résistance la plus proche : ' + fmtPrice(levels.res[0].p) + '. ' : ''}${levels.sup[0] ? 'Support le plus proche : ' + fmtPrice(levels.sup[0].p) + '.' : ''}`.trim());
 
@@ -491,7 +506,7 @@ function analyze(inp, opts) {
   return {
     ok: true, symbol: inp.symbol, sym, price, now, coin, btc, atr1h: A, atrPct: A / price,
     levels, crowd: cf, vol24: inp.t24 ? inp.t24.quoteVol : null, chg24: inp.t24 ? inp.t24.chgPct : null,
-    long, short, best: leaving ? null : best, lecture, events,
+    long, short, best: leaving ? null : best, clear: clearSide(long, short, leaving ? null : best), backdrop, venues: inp.venues || [], lecture, events,
     chart: { t: ks['1h'].t.slice(-72), c: ks['1h'].c.slice(-72) }
   };
 }

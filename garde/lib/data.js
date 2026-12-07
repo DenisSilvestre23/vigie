@@ -52,7 +52,8 @@ async function load(symbol, opt) {
     book: opt.light ? Promise.resolve(null) : soft(get('/fapi/v1/depth' + q + '&limit=100')),
     contract: soft(within(contract(symbol), 2500)),          // au pire 2,5 s d'attente la première fois ; la réponse est gardée ensuite
     ann: opt.light ? Promise.resolve(null) : soft(within(annFor(symbol), 2000)),
-    cal: soft(within(calendar(), 2000))
+    cal: soft(within(calendar(), 2000)),
+    venues: opt.light ? Promise.resolve(null) : soft(within(venues(symbol), 2500))
   };
   const keys = Object.keys(req), vals = await Promise.all(keys.map(k => req[k])), r = {};
   keys.forEach((k, i) => { r[k] = vals[i]; });
@@ -76,7 +77,7 @@ async function load(symbol, opt) {
     taker: num(r.taker).map(x => ({ t: +x.timestamp, buy: +x.buyVol, sell: +x.sellVol })),
     t24,
     book: r.book && r.book.bids ? { bids: r.book.bids.map(x => [+x[0], +x[1]]), asks: r.book.asks.map(x => [+x[0], +x[1]]) } : null,
-    contract: r.contract || null, ann: r.ann || [], cal: r.cal || []
+    contract: r.contract || null, ann: r.ann || [], cal: r.cal || [], venues: r.venues || []
   };
 }
 
@@ -167,6 +168,87 @@ async function newsFor(symbol) {
   return (await news()).filter(n => re.test(n.title)).slice(0, 4);
 }
 
+// ---------- ce que disent les autres plateformes et les autres marchés ----------
+// Financement de la même crypto ailleurs, ramené à 8 heures pour être comparable à Binance.
+let hlCache = { t: 0, p: null };
+function hyperliquid() {
+  if (hlCache.p && Date.now() - hlCache.t < 60000) return hlCache.p;
+  const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 6000);
+  const p = fetch('https://api.hyperliquid.xyz/info', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ type: 'metaAndAssetCtxs' }), signal: ctl.signal })
+    .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(j => { const m = {}; (j[0].universe || []).forEach((u, i) => { if (j[1][i] && isFinite(+j[1][i].funding)) m[u.name] = +j[1][i].funding; }); return m; })
+    .finally(() => clearTimeout(to));
+  hlCache = { t: Date.now(), p }; p.catch(() => { hlCache = { t: 0, p: null }; });
+  return p;
+}
+async function venues(symbol) {
+  const coin = V.fmt.coin(symbol), bare = coin.replace(/^1000/, ''), k = coin !== bare;
+  const heures = h => (h >= 1 && h <= 8 ? h : 8);
+  const res = await Promise.all([
+    soft(ext('https://api.bybit.com/v5/market/tickers?category=linear&symbol=' + symbol, 4000).then(j => { const x = j.result.list[0]; return { name: 'Bybit', rate8h: +x.fundingRate * 8 / heures(+x.fundingIntervalHour) }; })),
+    soft(ext('https://www.okx.com/api/v5/public/funding-rate?instId=' + bare + '-USDT-SWAP', 4000).then(j => { const x = j.data[0]; return { name: 'OKX', rate8h: +x.fundingRate * 8 / heures(Math.round((+x.nextFundingTime - +x.fundingTime) / 3600000)) }; })),
+    soft(hyperliquid().then(m => { const f = m[k ? 'k' + bare : bare]; if (f == null) throw new Error('absent'); return { name: 'Hyperliquid', rate8h: f * 8 }; }))
+  ]);
+  return res.filter(v => v && isFinite(v.rate8h));
+}
+// Le contexte autour de la crypto : Wall Street et l'or (contrats Binance), nervosité attendue du Bitcoin (Deribit),
+// acheteurs américains (écart de prix Coinbase / Binance), argent disponible dans le marché (stablecoins, via la veille).
+function context() {
+  return cached('context', 5 * 60000, async () => {
+    const now = Date.now();
+    const [list, dv, cb, bs, v] = await Promise.all([
+      soft(symbols()),
+      soft(ext('https://www.deribit.com/api/v2/public/get_volatility_index_data?currency=BTC&resolution=43200&start_timestamp=' + (now - 30 * 86400000) + '&end_timestamp=' + now, 6000)),
+      soft(ext('https://api.exchange.coinbase.com/products/BTC-USD/ticker', 5000)),
+      soft(ext('https://data-api.binance.vision/api/v3/ticker/price?symbol=BTCUSDT', 5000)),
+      soft(veille())
+    ]);
+    const out = {}, chg = sym => { const x = (list || []).find(t => t.symbol === sym); return x && isFinite(x.chgPct) ? x.chgPct : null; };
+    const wall = { nasdaq: chg('QQQUSDT'), sp500: chg('SPYUSDT'), or: chg('XAUUSDT') };
+    if (wall.nasdaq != null || wall.sp500 != null || wall.or != null) out.wall = wall;
+    const d = dv && dv.result && Array.isArray(dv.result.data) ? dv.result.data.map(r => +r[4]).filter(x => x > 0) : [];
+    if (d.length >= 10) out.dvol = { value: d[d.length - 1], avg: d.reduce((a, b) => a + b, 0) / d.length };
+    const c = cb && +cb.price, b = bs && +bs.price;
+    if (c > 0 && b > 0 && Math.abs(c / b - 1) < 0.02) out.premium = c / b - 1;
+    const st = v && v.marche && v.marche.stables;
+    if (st && isFinite(+st.total) && +st.total > 0) out.stables = { total: +st.total, chg7: isFinite(+st.chg7) ? +st.chg7 : null, chg30: isFinite(+st.chg30) ? +st.chg30 : null };
+    if (!Object.keys(out).length) throw new Error('aucune source');
+    return out;
+  });
+}
+// Liquidations en direct : les positions que Binance ferme de force, toutes cryptos confondues.
+// Rien n'est demandé au serveur : l'appli écoute le flux tant qu'elle est ouverte et garde une heure d'historique.
+const liq = (function () {
+  const ev = []; let ws = null, since = 0, wanted = false, retry = 0, timer = null;
+  const url = () => root.VIGIE_WS || 'wss://fstream.binance.com/market/ws/!forceOrder@arr';
+  function open() {
+    if (ws || !wanted || typeof WebSocket === 'undefined') return;
+    let w; try { w = new WebSocket(url()); } catch (e) { return again(); }
+    ws = w;
+    w.onopen = () => { retry = 0; if (!since) since = Date.now(); };
+    w.onmessage = m => {
+      let j; try { j = JSON.parse(m.data); } catch (e) { return; }
+      const o = j && j.o; if (!o || !o.s) return;
+      const usd = +o.q * +(+o.ap > 0 ? o.ap : o.p), t = +o.T || Date.now();
+      if (!(usd > 0)) return;
+      ev.push({ t, s: o.s, long: o.S === 'SELL', usd });          // un ordre de vente forcé ferme un acheteur, et inversement
+      const cut = Date.now() - 3600000; while (ev.length && (ev[0].t < cut || ev.length > 6000)) ev.shift();
+    };
+    w.onclose = () => { if (ws === w) { ws = null; again(); } };
+    w.onerror = () => { try { w.close(); } catch (e) { /* déjà fermé */ } };
+  }
+  function again() { if (!wanted || timer) return; timer = setTimeout(() => { timer = null; open(); }, Math.min(60000, 2000 * Math.pow(2, retry++))); }
+  function start() { wanted = true; open(); }
+  function stop() { wanted = false; since = 0; ev.length = 0; if (timer) { clearTimeout(timer); timer = null; } if (ws) { const w = ws; ws = null; try { w.close(); } catch (e) { /* déjà fermé */ } } }
+  // Total liquidé sur la fenêtre demandée, pour une crypto ou pour tout le marché.
+  function stats(symbol, ms) {
+    const now = Date.now(), from = now - ms, out = { longs: 0, shorts: 0, n: 0, span: since ? Math.min(ms, now - since) : 0 };
+    for (const e of ev) if (e.t >= from && (!symbol || e.s === symbol)) { if (e.long) out.longs += e.usd; else out.shorts += e.usd; out.n++; }
+    return out;
+  }
+  return { start, stop, stats, live: () => !!ws && ws.readyState === 1 };
+})();
+
 // Liste des cryptos négociables, de la plus échangée à la moins échangée.
 let symCache = { t: 0, v: null };
 async function symbols() {
@@ -183,5 +265,5 @@ async function quote(symbol) {
   return { price: +p.markPrice, time: +p.time };
 }
 
-root.VigieData = { load, symbols, quote, mood, news, newsFor, announcements, contract, calendar, veille };
+root.VigieData = { load, symbols, quote, mood, news, newsFor, announcements, contract, calendar, veille, venues, context, liq };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
