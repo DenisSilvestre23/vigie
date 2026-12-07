@@ -244,6 +244,23 @@ button.chip.go { padding: 0 14px; color: var(--text); }
 .pip { display: inline-block; width: 7px; height: 7px; margin-left: 4px; border-radius: 50%; background: var(--stop-l); vertical-align: 2px; }
 .tabs button span { white-space: nowrap; }
 
+/* Annonces de la semaine */
+.agenda { list-style: none; margin: 0; padding: 0; }
+.agenda li { display: grid; grid-template-columns: 92px 1fr; gap: 14px; align-items: baseline; padding: 11px 0; border-top: 1px solid var(--line); font-size: 15px; }
+.agenda li:last-child { border-bottom: 1px solid var(--line); }
+.agenda .when { font-size: 13.5px; color: var(--muted); }
+.agenda .when b { display: block; font: 700 17px/1.25 var(--display); color: var(--text); font-variant-numeric: tabular-nums; }
+.agenda .soon { display: block; margin-top: 2px; font-size: 13px; font-weight: 600; color: var(--wait); }
+/* Bilan : une barre par jour, au-dessus de la ligne quand le jour est gagnant, en dessous quand il est perdant */
+.bars { position: relative; display: grid; grid-template-columns: repeat(30, 1fr); gap: 2px; height: 104px; margin: 16px 0 4px; }
+.bars::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--line); }
+.bars i { position: relative; }
+.bars i::after { content: ""; position: absolute; left: 0; right: 0; height: max(3px, calc(var(--h) / 2)); border-radius: 2px; }
+.bars i:not(.up):not(.dn)::after { display: none; }
+.bars .up::after { bottom: 50%; background: var(--go); }
+.bars .dn::after { top: 50%; background: var(--stop); }
+#bilan .stat b { font-size: 24px; }
+
 </style>
 </head>
 <body>
@@ -528,7 +545,7 @@ function slippage(book, side, usd) {      // side : +1 achat (on consomme les ve
 
 // ---------- analyse d'un sens (achat ou vente) ----------
 function analyzeSide(d, ctx, opts) {
-  const { price, sym, coin, btc, A, t1h, t15, t4h, levels, cf, inp, leaving } = ctx;
+  const { price, sym, coin, btc, A, t1h, t15, t4h, levels, cf, inp, leaving, macro } = ctx;
   const S = d > 0 ? 'achat' : 'vente';
   const acheter = d > 0;
   const B = { trend: [], timing: [], crowd: [], room: [], liq: [], profile: [] };
@@ -680,10 +697,13 @@ function analyzeSide(d, ctx, opts) {
   if (vol != null && vol < 5e6) score = Math.min(score, 40);
   if (crowdRisk >= 75) score = Math.min(score, 55);
   if (leaving) score = Math.min(score, 40);                 // on n'ouvre pas de position sur un contrat qui ferme
+  const waitMacro = macro && score >= 65;                    // on n'ouvre pas de position juste avant une grande annonce
+  if (macro) score = Math.min(score, 60);
   score = Math.round(clamp(score, 0, 100));
   const verdict = score >= 65 ? 'vert' : score >= 45 ? 'orange' : 'rouge';
   let title, advice;
   if (verdict === 'vert') { title = 'Conditions favorables'; advice = `Les conditions sont réunies pour un${acheter ? ' achat' : 'e vente'}. Tiens-toi au plan.`; }
+  else if (waitMacro) { title = 'Annonce imminente'; advice = `Laisse passer l'annonce avant d'ouvrir un${acheter ? ' achat' : 'e vente'}.`; }
   else if (verdict === 'orange') {
     title = pts.trend < 8 ? 'Pas de tendance nette' : pts.crowd <= -5 ? 'Camp surchargé' : pts.liq <= -4 ? 'Marché trop mince' : pts.timing <= -3 ? 'Bon sens, moment discutable' : 'Conditions moyennes';
     advice = 'Attends un meilleur moment, ou divise ta taille par deux.';
@@ -711,7 +731,11 @@ function analyze(inp, opts) {
   const sym = coinName(inp.symbol);
   const events = contractEvents(inp, now);
   const leaving = events.some(e => e.code === 'delist' || e.code === 'closed');
-  const ctx = { price, sym, coin, btc, A, t1h, t15, t4h, levels, cf, inp, leaving };
+  const macro = macroSoon(inp.cal, now);
+  if (macro) events.push({ level: 'orange', code: 'macro', t: macro.t, text: macro.t > now
+    ? `Annonce américaine dans ${Math.max(1, Math.round((macro.t - now) / 60000))}${NBSP}min, à ${heureFr(macro.t, opts.timezone)} : ${macro.titre}. Le marché peut bouger fort, dans un sens comme dans l'autre.`
+    : `Annonce américaine publiée à ${heureFr(macro.t, opts.timezone)} : ${macro.titre}. Le marché digère encore la nouvelle.` });
+  const ctx = { price, sym, coin, btc, A, t1h, t15, t4h, levels, cf, inp, leaving, macro: !!macro };
   const long = analyzeSide(1, ctx, opts), short = analyzeSide(-1, ctx, opts);
   const best = Math.max(long.score, short.score) < 45 ? null : long.score >= short.score ? 'long' : 'short';
 
@@ -732,6 +756,9 @@ function analyze(inp, opts) {
   if (cf.oiChg24 != null && Math.abs(cf.oiChg24) >= 0.07) lecture.push(`Les positions ouvertes ont ${cf.oiChg24 > 0 ? 'augmenté' : 'diminué'} de ${fmtAbsPct(cf.oiChg24, 0)} en 24 h.`);
   if (levels.res[0] || levels.sup[0]) lecture.push(`${levels.res[0] ? 'Résistance la plus proche : ' + fmtPrice(levels.res[0].p) + '. ' : ''}${levels.sup[0] ? 'Support le plus proche : ' + fmtPrice(levels.sup[0].p) + '.' : ''}`.trim());
 
+  const next = macro ? null : (inp.cal || []).filter(e => e.t > now && e.t - now < 18 * 3600000).sort((x, y) => x.t - y.t)[0];
+  if (next) lecture.push(`Rendez-vous à ${heureFr(next.t, opts.timezone)} : ${next.titre}. Le marché peut bouger fort à ce moment-là.`);
+
   return {
     ok: true, symbol: inp.symbol, sym, price, now, coin, btc, atr1h: A, atrPct: A / price,
     levels, crowd: cf, vol24: inp.t24 ? inp.t24.quoteVol : null, chg24: inp.t24 ? inp.t24.chgPct : null,
@@ -740,6 +767,54 @@ function analyze(inp, opts) {
   };
 }
 
+
+// ---------- rendez-vous économiques ----------
+function partsFr(ms, tz, o) {
+  let f; try { f = new Intl.DateTimeFormat('fr-FR', Object.assign({ timeZone: tz || undefined }, o)); } catch (e) { f = new Intl.DateTimeFormat('fr-FR', o); }
+  return f.formatToParts(new Date(ms)).reduce((m, x) => (m[x.type] = x.value, m), {});
+}
+function heureFr(ms, tz) {                  // "14 h 30", "20 h"
+  const p = partsFr(ms, tz, { hour: '2-digit', minute: '2-digit', hour12: false });
+  return (+p.hour % 24) + NBSP + 'h' + (p.minute === '00' ? '' : NBSP + p.minute);
+}
+function jourFr(ms, tz) {                   // "mercredi 9 décembre"
+  const p = partsFr(ms, tz, { weekday: 'long', day: 'numeric', month: 'long' });
+  return `${p.weekday} ${p.day} ${p.month}`;
+}
+function dayKey(ms, tz) { const p = partsFr(ms, tz, { year: 'numeric', month: '2-digit', day: '2-digit' }); return `${p.year}-${p.month}-${p.day}`; }
+// Grande annonce toute proche : de 45 minutes avant à 15 minutes après.
+function macroSoon(cal, now) {
+  let best = null;
+  for (const e of cal || []) { const dt = e.t - now; if (dt >= -15 * 60000 && dt <= 45 * 60000 && (!best || e.t < best.t)) best = e; }
+  return best;
+}
+
+// ---------- bilan du compte : gains réalisés, frais, financement ----------
+const CASH = /^(USDT|USDC|FDUSD|BUSD|BFUSD|USD1|TUSD)$/;       // monnaies comptées comme des dollars
+function bilan(rows, now, tz) {
+  const DAY = 86400000, mk = () => ({ pnl: 0, fees: 0, funding: 0, net: 0 });
+  const d7 = mk(), d30 = mk(), byDay = {}, bySym = {};
+  let autres = 0, n = 0;
+  for (const r of rows || []) {
+    const t = +r.time, v = +r.income;
+    if (!isFinite(t) || !isFinite(v) || t > now || now - t > 30 * DAY) continue;
+    const k = r.incomeType === 'REALIZED_PNL' ? 'pnl' : r.incomeType === 'COMMISSION' ? 'fees' : r.incomeType === 'FUNDING_FEE' ? 'funding' : null;
+    if (!k) continue;
+    if (r.asset && !CASH.test(r.asset)) { autres++; continue; }
+    n++;
+    d30[k] += v; d30.net += v;
+    if (now - t <= 7 * DAY) { d7[k] += v; d7.net += v; }
+    const dk = dayKey(t, tz); byDay[dk] = (byDay[dk] || 0) + v;
+    if (r.symbol) bySym[r.symbol] = (bySym[r.symbol] || 0) + v;
+  }
+  const days = [];
+  for (let i = 29; i >= 0; i--) { const dk = dayKey(now - i * DAY, tz); if (!days.length || days[days.length - 1].day !== dk) days.push({ day: dk, t: now - i * DAY, net: byDay[dk] || 0 }); }
+  const act = days.filter(d => Math.abs(d.net) >= 0.005);
+  const best = act.reduce((m, d) => (!m || d.net > m.net ? d : m), null), worst = act.reduce((m, d) => (!m || d.net < m.net ? d : m), null);
+  const symbols = Object.keys(bySym).map(s => ({ symbol: s, net: bySym[s] })).sort((a, b) => b.net - a.net);
+  return { n, d7, d30, days, best: best && best.net > 0 ? best : null, worst: worst && worst.net < 0 ? worst : null,
+    up: act.filter(d => d.net > 0).length, down: act.filter(d => d.net < 0).length, symbols, autres };
+}
 
 // ---------- événements sur le contrat ----------
 function dateFr(ms) { const d = new Date(ms); return String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0'); }
@@ -812,8 +887,8 @@ function assessAccount(snap, analyses, opts) {
     level: alerts.length ? alerts[0].level : 'ok' };
 }
 
-const api = { ema, rsi, atr, adx, pivots, parseKlines, closedOnly, trendTF, trendSet, trendLabel, buildLevels, slippage, analyze, findStop, assessPosition, assessAccount, contractEvents,
-  fmt: { fr, price: fmtPrice, pct: fmtPct, absPct: fmtAbsPct, usd: fmtUsd, vol: fmtVol, coin: coinName }, TF_NAME };
+const api = { ema, rsi, atr, adx, pivots, parseKlines, closedOnly, trendTF, trendSet, trendLabel, buildLevels, slippage, analyze, findStop, assessPosition, assessAccount, contractEvents, macroSoon, bilan,
+  fmt: { fr, price: fmtPrice, pct: fmtPct, absPct: fmtAbsPct, usd: fmtUsd, vol: fmtVol, coin: coinName, heure: heureFr, jour: jourFr, dayKey }, TF_NAME };
 if (typeof module !== 'undefined' && module.exports) module.exports = api;
 root.Vigie = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
@@ -873,7 +948,8 @@ async function load(symbol, opt) {
     t24: soft(get('/fapi/v1/ticker/24hr' + q)),
     book: opt.light ? Promise.resolve(null) : soft(get('/fapi/v1/depth' + q + '&limit=100')),
     contract: soft(within(contract(symbol), 2500)),          // au pire 2,5 s d'attente la première fois ; la réponse est gardée ensuite
-    ann: opt.light ? Promise.resolve(null) : soft(within(annFor(symbol), 2000))
+    ann: opt.light ? Promise.resolve(null) : soft(within(annFor(symbol), 2000)),
+    cal: soft(within(calendar(), 2000))
   };
   const keys = Object.keys(req), vals = await Promise.all(keys.map(k => req[k])), r = {};
   keys.forEach((k, i) => { r[k] = vals[i]; });
@@ -897,7 +973,7 @@ async function load(symbol, opt) {
     taker: num(r.taker).map(x => ({ t: +x.timestamp, buy: +x.buyVol, sell: +x.sellVol })),
     t24,
     book: r.book && r.book.bids ? { bids: r.book.bids.map(x => [+x[0], +x[1]]), asks: r.book.asks.map(x => [+x[0], +x[1]]) } : null,
-    contract: r.contract || null, ann: r.ann || []
+    contract: r.contract || null, ann: r.ann || [], cal: r.cal || []
   };
 }
 
@@ -956,11 +1032,21 @@ function mood() {
     return out;
   });
 }
-// Actualités crypto en français (Cryptoast, Journal du Coin), lues à travers le service gratuit rss2json.
+// Veille préparée toutes les deux heures par le dépôt de Vigie : calendrier économique et actualités en français.
+const veilleUrl = () => root.VIGIE_VEILLE || 'https://raw.githubusercontent.com/DenisSilvestre23/vigie/main/donnees/veille.json';
+function veille() { return cached('veille', 15 * 60000, () => ext(veilleUrl(), 6000)); }
+async function calendar() {
+  const v = await veille();
+  return ((v && v.calendrier) || []).filter(e => e && isFinite(+e.t) && e.titre).map(e => ({ t: +e.t, titre: String(e.titre) })).sort((a, b) => a.t - b.t);
+}
+// Actualités crypto en français (Cryptoast, Journal du Coin) : d'abord la veille, sinon le service gratuit rss2json.
 const FEEDS = [['Cryptoast', 'https://cryptoast.fr/feed/'], ['Journal du Coin', 'https://journalducoin.com/feed/']];
 function plain(s) { if (typeof DOMParser === 'undefined') return String(s || ''); const d = new DOMParser().parseFromString(String(s || ''), 'text/html'); return (d.body.textContent || '').trim(); }
 function news() {
   return cached('news', 20 * 60000, async () => {
+    const v = await soft(veille());
+    const own = ((v && v.actus) || []).filter(n => n && n.title && /^https:\/\//.test(String(n.link))).map(n => ({ title: String(n.title), link: String(n.link), date: +n.date || 0, source: String(n.source || '') })).sort((a, b) => b.date - a.date);
+    if (own.length && Date.now() - own[0].date < 36 * 3600000) return own;
     const res = await Promise.all(FEEDS.map(f => soft(ext('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(f[1]), 8000)))), out = [];
     res.forEach((j, i) => { for (const it of (j && j.status === 'ok' && j.items) || []) {
       const d = Date.parse(String(it.pubDate || '').replace(' ', 'T') + 'Z'), link = String(it.link || '');
@@ -994,7 +1080,7 @@ async function quote(symbol) {
   return { price: +p.markPrice, time: +p.time };
 }
 
-root.VigieData = { load, symbols, quote, mood, news, newsFor, announcements, contract };
+root.VigieData = { load, symbols, quote, mood, news, newsFor, announcements, contract, calendar, veille };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 
 </script>
@@ -1012,8 +1098,8 @@ async function serverOffset() {
   try { const r = await fetch(base() + '/fapi/v1/time'); const j = await r.json(); offset = +j.serverTime - Date.now(); } catch (e) { return 0; }
   return offset;
 }
-async function signed(path, creds) {
-  const qs = 'recvWindow=10000&timestamp=' + (Date.now() + await serverOffset());
+async function signed(path, creds, params) {
+  const qs = (params ? params + '&' : '') + 'recvWindow=10000&timestamp=' + (Date.now() + await serverOffset());
   const sig = await creds.sign(qs);
   let r;
   try { r = await fetch(base() + path + '?' + qs + '&signature=' + sig, { headers: { 'X-MBX-APIKEY': creds.key }, cache: 'no-store' }); }
@@ -1055,6 +1141,30 @@ async function snapshot(creds) {
   return { positions, orders, balance, stopsKnown: algo != null || open != null, time: Date.now() };
 }
 
+// Historique des gains, frais et financements sur les derniers jours (Binance garde environ trois mois).
+// Lu par tranches de 7 jours et par pages de 1000 lignes.
+async function income(creds, days, until) {
+  const end = until || Date.now() + await serverOffset(), start = end - (days || 30) * 86400000, out = [], seen = new Set();
+  let calls = 0;
+  for (let from = start; from < end; from += 7 * 86400000) {
+    let a = from, b = Math.min(from + 7 * 86400000 - 1, end);
+    while (a <= b && calls++ < 80) {
+      const page = list(await signed('/fapi/v1/income', creds, 'startTime=' + Math.floor(a) + '&endTime=' + Math.floor(b) + '&limit=1000'));
+      let tmin = Infinity, tmax = -Infinity;
+      for (const r of page) {
+        const t = num(r.time); tmin = Math.min(tmin, t); tmax = Math.max(tmax, t);
+        const id = [r.tranId, r.tradeId, r.incomeType, r.symbol, r.time, r.income].join('|');
+        if (seen.has(id)) continue; seen.add(id);
+        out.push({ symbol: r.symbol || '', incomeType: r.incomeType, income: num(r.income), asset: r.asset || '', time: t });
+      }
+      if (page.length < 1000) break;
+      if (num(page[0].time) <= num(page[page.length - 1].time)) a = tmax > a ? tmax : a + 1;      // page pleine, du plus ancien au plus récent : on repart de la dernière ligne
+      else b = tmin < b ? tmin : b - 1;                                                             // ou l'inverse si Binance répond du plus récent au plus ancien
+    }
+  }
+  return out.sort((x, y) => x.time - y.time);
+}
+
 // Signature dans le navigateur (la clé secrète ne quitte jamais l'appareil).
 function browserSigner(secret) {
   let k = null; const enc = new TextEncoder();
@@ -1064,7 +1174,7 @@ function browserSigner(secret) {
     return Array.from(new Uint8Array(sig)).map(b => b.toString(16).padStart(2, '0')).join('');
   };
 }
-const api = { snapshot, browserSigner, resetClock: () => { offset = null; } };
+const api = { snapshot, income, browserSigner, resetClock: () => { offset = null; } };
 if (typeof module !== 'undefined' && module.exports) module.exports = api;
 root.VigieAccount = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
@@ -1082,15 +1192,16 @@ const store = {
   set(k, v) { try { localStorage.setItem('vigie.' + k, JSON.stringify(v)); } catch (e) { /* stockage indisponible : on continue sans */ } },
   del(k) { try { localStorage.removeItem('vigie.' + k); } catch (e) { /* idem */ } }
 };
+const VERSION = 'Version 3, du 7 décembre 2026';
 const FAVS = ['INJUSDT', 'NEARUSDT', 'SOLUSDT', 'HYPEUSDT', 'ARBUSDT', 'BTCUSDT', 'ETHUSDT'];
 const S = {
   tab: 'analyser', symbol: store.get('symbol', 'INJUSDT'), dir: store.get('dir', -1),
   favs: store.get('favs', FAVS), profile: store.get('profile', null),
   maxLoss: store.get('maxLoss', 150), usualSize: store.get('usualSize', null), hint: !store.get('hintSeen', false),
   a: null, loading: false, error: null, at: 0, tryAt: 0, live: null, liveOk: true, lastVerdict: null, fresh: false, coinNews: [],
-  open: {}, radar: [], radarAt: 0, radarLoading: false, radarErr: null, mood: null, news: null,
+  open: {}, radar: [], radarAt: 0, radarLoading: false, radarErr: null, mood: null, news: null, cal: null,
   sheet: false, list: null, listErr: null, q: '', note: null,
-  g: { mode: store.get('key', null) ? 'live' : 'none', form: false, res: null, bal: null, err: null, loading: false, at: 0, tryAt: 0, stopsKnown: true }
+  g: { mode: store.get('key', null) ? 'live' : 'none', form: false, res: null, bal: null, err: null, loading: false, at: 0, tryAt: 0, stopsKnown: true, bilan: null, bilanAt: 0, bilanLoading: false, bilanErr: null }
 };
 const usual = () => S.usualSize || (S.profile && S.profile.tailleHabituelle) || 10000;
 const opts = () => ({ maxLoss: S.maxLoss, usualSize: usual(), profile: S.profile });
@@ -1120,6 +1231,11 @@ function det(key, title, pts, body, label) {
   return `<details data-key="${key}" ${S.open[key] ? 'open' : ''}><summary>${esc(title)}${label ? `<span class="tag">${esc(label)}</span>` : tag(pts)}</summary><div class="inner">${body}</div></details>`;
 }
 const ago = t => { const s = Math.max(0, Math.round((Date.now() - t) / 1000)); return s < 5 ? 'à l\'instant' : s < 90 ? `il y a ${s} s` : s < 5400 ? `il y a ${Math.round(s / 60)} min` : s < 129600 ? `il y a ${Math.round(s / 3600)} h` : `il y a ${Math.round(s / 86400)} j`; };
+const jourCourt = t => { const d = new Date(t), n = new Date(), k = x => x.getFullYear() * 400 + x.getMonth() * 32 + x.getDate(), tm = new Date(n.getTime() + 86400000);
+  return k(d) === k(n) ? 'aujourd\'hui' : k(d) === k(tm) ? 'demain' : new Intl.DateTimeFormat('fr-FR', { weekday: 'short', day: 'numeric' }).format(d); };
+const dans = ms => (ms < 90 * 60000 ? `dans ${Math.max(1, Math.round(ms / 60000))} min` : `dans ${Math.round(ms / 3600000)} h`);
+const money = x => { const r = Math.round(x); return (r > 0 ? '+' : r < 0 ? '−' : '') + F.fr(Math.abs(r), 0) + '&nbsp;$'; };
+const mcls = x => (Math.round(x) > 0 ? 'up-t' : Math.round(x) < 0 ? 'dn-t' : '');
 const lvl = l => (l === 'rouge' ? 'stop' : l === 'orange' ? 'wait' : l === 'ok' || l === 'vert' ? 'go' : 'muted');
 const newsList = arr => `<ul class="news">${arr.map(n => `<li><a href="${esc(n.link)}" target="_blank" rel="noopener noreferrer">${esc(n.title)}</a><span>${esc(n.source)}, ${ago(n.date)}</span></li>`).join('')}</ul>`;
 
@@ -1227,7 +1343,11 @@ function viewMarche() {
     if (tr.length && S.list) h += `<p class="sep" style="margin:4px 0 8px">Les plus recherchées aujourd'hui</p><div class="chips">${tr.map(t => `<button class="chip go" data-act="pick" data-sym="${esc(t)}">${esc(F.coin(t))}</button>`).join('')}</div>`;
     h += `</section>`;
   }
-  h += `<section class="block ${m && (m.fng || m.dom != null) ? '' : 'first'}"><h3>Tes cryptos, de la plus nette à la moins nette</h3>
+  const now = Date.now(), ag = (S.cal || []).filter(e => e.t > now - 30 * 60000).slice(0, 6);
+  if (ag.length) h += `<section class="block ${h ? '' : 'first'}"><h3>Annonces américaines de la semaine</h3>
+    <p class="lead">Elles font bouger tout le marché d'un coup. Évite d'ouvrir une position dans l'heure qui précède.</p>
+    <ul class="agenda">${ag.map(e => `<li><span class="when">${esc(jourCourt(e.t))}<b>${F.heure(e.t)}</b></span><span>${esc(e.titre)}${e.t > now && e.t - now < 12 * 3600000 ? `<span class="soon">${dans(e.t - now)}</span>` : e.t <= now ? '<span class="soon">vient de tomber</span>' : ''}</span></li>`).join('')}</ul></section>`;
+  h += `<section class="block ${h ? '' : 'first'}"><h3>Tes cryptos, de la plus nette à la moins nette</h3>
     <p class="lead">Pour chacune, le sens le mieux noté en ce moment. Touche une ligne pour voir l'analyse.</p>`;
   if (S.radarErr && !S.radar.length) h += `<div class="msg" role="alert"><p>${esc(S.radarErr)}</p><button class="btn main" data-act="radar">Réessayer</button></div></section>`;
   else {
@@ -1286,9 +1406,34 @@ function viewGarde() {
       <button class="btn quiet" data-act="open" data-sym="${esc(p.symbol)}" data-dir="${p.dir}">Voir l'analyse de ${esc(p.sym)}</button></div>`).join('')}</section>`;
   if (g.bal && g.mode === 'live') h += `<section class="block"><h3>Ton compte</h3><dl class="facts"><dt>Solde</dt><dd>${F.usd(g.bal.wallet)}</dd><dt>Disponible</dt><dd>${F.usd(g.bal.available)}</dd></dl></section>`;
   h += `<div class="foot"><span id="g-age">${g.err ? esc(g.err) : 'Mis à jour ' + ago(g.at)}</span><button class="btn" data-act="g-refresh">${g.loading ? 'Actualisation…' : 'Actualiser'}</button></div>`;
+  h += viewBilan();
   if (g.mode === 'live') h += `<div class="actions"><button class="btn quiet" data-act="g-off">Déconnecter mon compte</button></div>`;
   h += `<p class="legal">Le Garde de l'appli veille tant que Vigie est ouverte. Pour être prévenu jour et nuit sur Telegram, il faut aussi le Garde serveur.</p>`;
   return h;
+}
+
+function viewBilan() {
+  const g = S.g, b = g.bilan;
+  let h = `<section class="block" id="bilan"><h3>Ton bilan</h3>`;
+  if (!b) return h + `<p class="lead">Ce que tes trades fermés t'ont rapporté sur 7 et 30 jours, frais et financement compris.</p>
+    ${g.bilanErr ? `<p class="flag f-stop" role="alert">${esc(g.bilanErr)}</p>` : ''}
+    <div class="actions"><button class="btn" data-act="g-bilan" ${g.bilanLoading ? 'disabled' : ''}>${g.bilanLoading ? 'Calcul en cours…' : 'Calculer mon bilan'}</button></div></section>`;
+  if (!b.n) return h + `<p class="empty">Aucun trade fermé sur les 30 derniers jours.</p><div class="actions"><button class="btn" data-act="g-bilan">Recalculer</button></div></section>`;
+  const max = Math.max(1, ...b.days.map(d => Math.abs(d.net)));
+  h += `<div class="stats"><div class="stat"><b class="${mcls(b.d7.net)}">${money(b.d7.net)}</b><span>net sur 7 jours</span></div>
+    <div class="stat"><b class="${mcls(b.d30.net)}">${money(b.d30.net)}</b><span>net sur 30 jours</span></div></div>
+    <div class="bars" role="img" aria-label="Résultat net de chaque jour sur 30 jours : ${b.up} jours dans le vert, ${b.down} dans le rouge">${b.days.map(d => `<i class="${Math.abs(d.net) < 0.5 ? '' : d.net > 0 ? 'up' : 'dn'}" style="--h:${Math.round(Math.abs(d.net) / max * 100)}%"></i>`).join('')}</div>
+    <div class="ends"><span>il y a 30 jours</span><span>aujourd'hui</span></div>`;
+  const f = [['Gains et pertes des trades fermés', money(b.d30.pnl)], ['Frais payés à Binance', money(b.d30.fees)], ['Financement des positions', money(b.d30.funding)], ['Jours dans le vert', `${b.up} sur ${b.up + b.down}`]];
+  if (b.best) f.push(['Meilleur jour', `${money(b.best.net)}, ${esc(F.jour(b.best.t).split(' ').slice(1).join(' '))}`]);
+  if (b.worst) f.push(['Jour le plus dur', `${money(b.worst.net)}, ${esc(F.jour(b.worst.t).split(' ').slice(1).join(' '))}`]);
+  h += `<p class="sep">Sur 30 jours</p><dl class="facts">${f.map(x => `<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('')}</dl>`;
+  const won = b.symbols.filter(x => x.net >= 0.5).slice(0, 3), lost = b.symbols.filter(x => x.net <= -0.5).slice(-3).reverse();
+  const coins = arr => arr.map(x => `<dt>${esc(F.coin(x.symbol))}</dt><dd class="${mcls(x.net)}">${money(x.net)}</dd>`).join('');
+  if (won.length) h += `<p class="sep">Ce qui t'a le plus rapporté</p><dl class="facts">${coins(won)}</dl>`;
+  if (lost.length) h += `<p class="sep">Ce qui t'a le plus coûté</p><dl class="facts">${coins(lost)}</dl>`;
+  if (b.autres) h += `<p class="legal">${b.autres} ligne${b.autres > 1 ? 's' : ''} payée${b.autres > 1 ? 's' : ''} dans une autre monnaie que le dollar (en BNB, par exemple) ${b.autres > 1 ? 'ne sont' : 'n\'est'} pas comptée${b.autres > 1 ? 's' : ''}.</p>`;
+  return h + `<div class="foot"><span>Calculé ${ago(g.bilanAt)}</span><button class="btn" data-act="g-bilan" ${g.bilanLoading ? 'disabled' : ''}>${g.bilanLoading ? 'Calcul en cours…' : 'Recalculer'}</button></div></section>`;
 }
 
 // ---------- vue Profil ----------
@@ -1311,11 +1456,14 @@ function viewProfil() {
   h += `<section class="block"><h3>Tes cryptos suivies</h3><div class="chips">${S.favs.map(f => `<span class="chip">${esc(F.coin(f))}<button data-act="unfav" data-sym="${esc(f)}" aria-label="Retirer ${esc(F.coin(f))}">×</button></span>`).join('')}</div>
     <div class="actions"><button class="btn" data-act="sheet">Ajouter une crypto</button></div></section>`;
   h += `<section class="block prose"><h3>À savoir</h3>
-    <p>Vigie lit le marché directement depuis ton téléphone : les prix et les contrats chez Binance, l'indice de peur et d'avidité chez alternative.me, le poids du Bitcoin chez CoinGecko, les actualités de Cryptoast et du Journal du Coin (via rss2json).</p>
+    <p>Vigie lit le marché directement depuis ton téléphone : les prix et les contrats chez Binance, l'indice de peur et d'avidité chez alternative.me, le poids du Bitcoin chez CoinGecko. Les actualités de Cryptoast et du Journal du Coin et le calendrier des annonces américaines (Forex Factory) sont relevés toutes les deux heures.</p>
     <p>Elle ne passe aucun ordre. Ton profil, tes réglages et ta clé en lecture seule restent dans ce téléphone.</p>
     <p>La note repose surtout sur la tendance à 1 h et 4 h, le camp surchargé et le volume : ce sont les critères qui séparaient le mieux tes gagnants de tes perdants. Elle reste une aide, pas une prédiction.</p>
     <div class="actions">${P ? '<button class="btn" data-act="import">Remplacer mon profil</button><button class="btn quiet" data-act="forget">Effacer mon profil</button>' : ''}</div>
     ${S.note ? `<p role="status" style="margin-top:12px;color:var(--text)">${esc(S.note)}</p>` : ''}</section>
+    <section class="block prose"><h3>Garder Vigie sous la main</h3>
+    <p>Sur iPhone, dans Safari : bouton Partager, puis « Sur l'écran d'accueil ». Sur Android, dans Chrome : menu à trois points, puis « Ajouter à l'écran d'accueil ».</p>
+    <p class="legal">${VERSION}</p></section>
     <input type="file" id="file" accept=".json,application/json" hidden>`;
   return h;
 }
@@ -1393,6 +1541,7 @@ async function radar() {
 function extras() {
   D.mood().then(m => { S.mood = m; if (S.tab === 'marche') render(); }, () => {});
   D.news().then(n => { S.news = n; if (S.tab === 'marche') render(); }, () => {});
+  D.calendar().then(c => { S.cal = c; if (S.tab === 'marche') render(); }, () => {});
   if (!S.list) D.symbols().then(l => { S.list = l; if (S.tab === 'marche') render(); }, () => {});
 }
 async function loadList() {
@@ -1432,6 +1581,31 @@ async function garde() {
   } catch (e) { if (my !== gSeq) return; g.err = e.message || 'Lecture du compte impossible.'; }
   g.loading = false; render();
 }
+// Bilan : dans la démonstration, des lignes fictives mais toujours les mêmes.
+function demoIncome() {
+  const rows = [], now = Date.now(), syms = ['INJUSDT', 'NEARUSDT', 'SOLUSDT', 'HYPEUSDT']; let x = 11;
+  const rnd = () => (x = (x * 16807) % 2147483647) / 2147483647;
+  for (let d = 29; d >= 0; d--) for (let k = 0; k < 3; k++) {
+    if (rnd() < 0.3) continue;
+    const t = now - d * 86400000 - Math.floor(rnd() * 20) * 3600000, sym = syms[Math.floor(rnd() * 4)], v = rnd() < 0.5 ? 60 + rnd() * 420 : -(40 + rnd() * 230);
+    if (t > now) continue;
+    rows.push({ symbol: sym, incomeType: 'REALIZED_PNL', income: v, asset: 'USDT', time: t }, { symbol: sym, incomeType: 'COMMISSION', income: -(2 + rnd() * 4), asset: 'USDT', time: t });
+    if (rnd() < 0.3) rows.push({ symbol: sym, incomeType: 'FUNDING_FEE', income: (rnd() - 0.4) * 6, asset: 'USDT', time: t });
+  }
+  return rows;
+}
+let bSeq = 0;
+async function bilan() {
+  const g = S.g; if (g.mode === 'none' || g.bilanLoading) return;
+  const my = ++bSeq; g.bilanLoading = true; g.bilanErr = null; render();
+  try {
+    const rows = g.mode === 'demo' ? demoIncome() : await A.income({ key: store.get('key', ''), sign: A.browserSigner(store.get('secret', '')) }, 30);
+    if (my !== bSeq) return;
+    g.bilan = V.bilan(rows, Date.now()); g.bilanAt = Date.now();
+  } catch (e) { if (my !== bSeq) return; g.bilanErr = e.message || 'Bilan impossible pour le moment.'; }
+  g.bilanLoading = false; render();
+}
+const noBilan = () => { bSeq++; S.g.bilan = null; S.g.bilanErr = null; S.g.bilanLoading = false; };
 async function saveKey() {
   const g = S.g, key = ($('#k-key').value || '').trim(), sec = ($('#k-sec').value || '').trim();
   if (key.length < 20 || sec.length < 20) { g.err = 'Colle la clé API et la clé secrète en entier.'; render(); return; }
@@ -1489,10 +1663,11 @@ document.addEventListener('click', e => {
   else if (act === 'g-form') { g.form = true; g.err = null; render(); }
   else if (act === 'g-cancel') { g.form = false; g.err = null; render(); }
   else if (act === 'g-save') saveKey();
-  else if (act === 'g-demo') { g.mode = 'demo'; g.res = null; g.err = null; garde(); }
-  else if (act === 'g-quit') { gSeq++; g.mode = store.get('key', null) ? 'live' : 'none'; g.res = null; g.err = null; g.loading = false; render(); if (g.mode === 'live') garde(); }
+  else if (act === 'g-demo') { noBilan(); g.mode = 'demo'; g.res = null; g.err = null; garde(); }
+  else if (act === 'g-bilan') bilan();
+  else if (act === 'g-quit') { gSeq++; noBilan(); g.mode = store.get('key', null) ? 'live' : 'none'; g.res = null; g.err = null; g.loading = false; render(); if (g.mode === 'live') garde(); }
   else if (act === 'g-refresh') garde();
-  else if (act === 'g-off') { gSeq++; store.del('key'); store.del('secret'); g.mode = 'none'; g.res = null; g.bal = null; g.err = null; g.loading = false; render(); }
+  else if (act === 'g-off') { gSeq++; noBilan(); store.del('key'); store.del('secret'); g.mode = 'none'; g.res = null; g.bal = null; g.err = null; g.loading = false; render(); }
 });
 document.addEventListener('input', e => { if (e.target.id === 'q') { S.q = e.target.value; render(); } });
 document.addEventListener('change', e => {
@@ -1529,7 +1704,7 @@ function patch() {
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden && S.tab === 'analyser' && S.a && !S.loading && Date.now() - Math.max(S.at, S.tryAt) > 60000) analyse(true); });
 
-window.VigieApp = { S, analyse, radar, garde, render };
+window.VigieApp = { S, analyse, radar, garde, bilan, render, VERSION };
 analyse();
 })();
 
