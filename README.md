@@ -12,6 +12,6 @@ Aide au trading de contrats perpétuels sur Binance, pour téléphone. Vigie lit
 
 Aucune donnée personnelle dans ce dépôt. Les clés Binance utilisées sont en lecture seule et restent sur le téléphone ou sur la machine du Garde.
 
-Sources : Binance, alternative.me, CoinGecko, Forex Factory, Cryptoast, Journal du Coin.
+Sources, toutes gratuites et sans compte : Binance, Bybit, OKX, Hyperliquid, Deribit, Coinbase, alternative.me, CoinGecko, DefiLlama, Forex Factory, Cryptoast, Journal du Coin.
 
 Une aide à la décision, pas un conseil en investissement.

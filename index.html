@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=swap" rel="stylesheet">
 <style>
 /* Vigie — « quart de nuit » : encre marine, laiton pour les commandes, feux de navigation pour les verdicts.
    Les trois couleurs de feu ne servent qu'aux verdicts. */
@@ -27,7 +27,7 @@
   --go: #34c196; --wait: #f2ae49; --stop: #ee5f56;
   --go-l: #34c196; --wait-l: #f2ae49; --stop-l: #ee5f56;   /* couleur des lampes */
   --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
-  --body: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;   /* police du téléphone : chiffres nets, rien à télécharger */
   --tab-h: 62px;
 }
 @media (prefers-color-scheme: light) {
@@ -240,7 +240,7 @@ button.chip.go { padding: 0 14px; color: var(--text); }
 .ph .pp { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; } .ph .pp small { display: block; font-weight: 400; font-size: 12.5px; }
 .pos .facts { margin-bottom: 4px; } .pos .btn.quiet { min-height: 36px; padding: 0; }
 .stack { display: grid; gap: 6px; margin-top: 14px; } .stack label { font-size: 14px; color: var(--muted); margin-top: 6px; }
-.stack input { width: 100%; min-height: 48px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); font-size: 15px; }
+.stack input { width: 100%; min-height: 48px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); font-size: 16px; }
 .pip { display: inline-block; width: 7px; height: 7px; margin-left: 4px; border-radius: 50%; background: var(--stop-l); vertical-align: 2px; }
 .tabs button span { white-space: nowrap; }
 
@@ -280,17 +280,17 @@ const last = a => a[a.length - 1];
 const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
 const NBSP = decodeURIComponent('%C2%A0');   // espace insécable
 
-function fr(n, dec) {                       // 12345.678 -> "12 345,68"
+function fr(n, dec) {                       // 12345.678 -> "12 345.68" : point décimal, comme sur Binance
   if (!isFinite(n)) return '–';
   const neg = n < 0; const s = Math.abs(n).toFixed(dec);
   const [i, d] = s.split('.');
   const g = i.replace(/\B(?=(\d{3})+(?!\d))/g, NBSP);
-  return (neg ? '−' : '') + g + (d ? ',' + d : '');
+  return (neg ? '−' : '') + g + (d ? '.' + d : '');
 }
 function fmtPrice(p) {
   if (!isFinite(p)) return '–';
   const a = Math.abs(p);
-  const dec = a >= 10000 ? 0 : a >= 1000 ? 1 : a >= 100 ? 2 : a >= 1 ? 3 : a >= 0.1 ? 4 : a >= 0.01 ? 5 : a >= 0.001 ? 6 : 8;
+  const dec = a >= 10000 ? 0 : a >= 1000 ? 1 : a >= 10 ? 2 : a >= 1 ? 3 : a >= 0.1 ? 4 : a >= 0.01 ? 5 : a >= 0.001 ? 6 : 8;
   return fr(p, dec);
 }
 const fmtPct = (x, dec) => (x > 0 ? '+' : '') + fr(x * 100, dec == null ? 1 : dec) + NBSP + '%';
@@ -705,12 +705,19 @@ function analyzeSide(d, ctx, opts) {
   if (verdict === 'vert') { title = 'Conditions favorables'; advice = `Les conditions sont réunies pour un${acheter ? ' achat' : 'e vente'}. Tiens-toi au plan.`; }
   else if (waitMacro) { title = 'Annonce imminente'; advice = `Laisse passer l'annonce avant d'ouvrir un${acheter ? ' achat' : 'e vente'}.`; }
   else if (verdict === 'orange') {
-    title = pts.trend < 8 ? 'Pas de tendance nette' : pts.crowd <= -5 ? 'Camp surchargé' : pts.liq <= -4 ? 'Marché trop mince' : pts.timing <= -3 ? 'Bon sens, moment discutable' : 'Conditions moyennes';
+    title = pts.trend < 8 ? 'Pas de tendance nette' : pts.crowd <= -5 ? 'Camp surchargé' : pts.liq <= -9 ? 'Marché trop mince' : pts.liq <= -4 ? 'Volume moyen' : pts.timing <= -3 ? 'Bon sens, moment discutable' : 'Conditions moyennes';
     advice = 'Attends un meilleur moment, ou divise ta taille par deux.';
   } else { title = a <= -0.2 ? 'Contre la tendance' : 'Conditions défavorables'; advice = 'Rien ne presse : passe ton tour sur ce trade.'; }
   const all = [].concat(B.trend, B.timing, B.crowd, B.room, B.liq, B.profile);
   const reasons = all.filter(l => l.pts !== 0).sort((p, q) => Math.abs(q.pts) - Math.abs(p.pts)).slice(0, 3);
   return { dir: d, score, verdict, title, advice, reasons, blocks: B, pts, plan, crowdRisk, align: a };
+}
+
+// Le sens à afficher dans une liste : aucun quand rien n'est net (meilleur sens orange et faible).
+function clearSide(long, short, best) {
+  if (!best) return null;
+  const b = best === 'long' ? long : short;
+  return b.verdict === 'vert' || b.score >= 55 ? best : null;
 }
 
 // ---------- analyse complète ----------
@@ -722,6 +729,7 @@ function analyze(inp, opts) {
   if (bk) for (const tf of Object.keys(inp.btc)) bk[tf] = closedOnly(inp.btc[tf], now);
   const coin = trendSet(ks, W_COIN);
   const btc = bk ? trendSet(bk, W_BTC) : null;
+  const backdrop = btc || (inp.symbol === 'BTCUSDT' ? trendSet(ks, W_BTC) : null);          // tendance de fond du Bitcoin, sur 4 h et 1 jour
   const t1h = coin.tfs['1h'], t15 = coin.tfs['15m'], t4h = coin.tfs['4h'];
   if (!t1h) return { ok: false, error: 'Pas assez d\'historique pour analyser cette crypto.' };
   const price = inp.price || t1h.close;
@@ -753,6 +761,13 @@ function analyze(inp, opts) {
     if (cf.fund8h <= -0.0003) lecture.push(`Les vendeurs paient pour garder leurs positions : ils sont nombreux, un rebond brutal est possible.`);
     else if (cf.fund8h >= 0.0003) lecture.push(`Les acheteurs paient pour garder leurs positions : ils sont nombreux, une chute brutale est possible.`);
   }
+  const ven = (inp.venues || []).filter(v => isFinite(v.rate8h));
+  if (ven.length >= 2 && cf.fund8h != null) {
+    const avg = ven.reduce((x, v) => x + v.rate8h, 0) / ven.length, noms = liste(ven.map(v => v.name));
+    if (Math.abs(cf.fund8h) >= 0.0003 && avg * cf.fund8h > 0 && Math.abs(avg) >= 0.0002) lecture.push(`Même excès chez ${noms} : ce n'est pas propre à Binance.`);
+    else if (Math.abs(cf.fund8h) >= 0.0003 && Math.abs(avg) < 0.0001) lecture.push(`Chez ${noms}, le financement est calme : l'excès est propre à Binance.`);
+    else if (Math.abs(cf.fund8h) < 0.0001 && Math.abs(avg) >= 0.0003) lecture.push(`Chez ${noms}, les ${avg > 0 ? 'acheteurs' : 'vendeurs'} paient pour garder leurs positions : le camp est plus chargé qu'il n'y paraît chez Binance.`);
+  }
   if (cf.oiChg24 != null && Math.abs(cf.oiChg24) >= 0.07) lecture.push(`Les positions ouvertes ont ${cf.oiChg24 > 0 ? 'augmenté' : 'diminué'} de ${fmtAbsPct(cf.oiChg24, 0)} en 24 h.`);
   if (levels.res[0] || levels.sup[0]) lecture.push(`${levels.res[0] ? 'Résistance la plus proche : ' + fmtPrice(levels.res[0].p) + '. ' : ''}${levels.sup[0] ? 'Support le plus proche : ' + fmtPrice(levels.sup[0].p) + '.' : ''}`.trim());
 
@@ -762,7 +777,7 @@ function analyze(inp, opts) {
   return {
     ok: true, symbol: inp.symbol, sym, price, now, coin, btc, atr1h: A, atrPct: A / price,
     levels, crowd: cf, vol24: inp.t24 ? inp.t24.quoteVol : null, chg24: inp.t24 ? inp.t24.chgPct : null,
-    long, short, best: leaving ? null : best, lecture, events,
+    long, short, best: leaving ? null : best, clear: clearSide(long, short, leaving ? null : best), backdrop, venues: inp.venues || [], lecture, events,
     chart: { t: ks['1h'].t.slice(-72), c: ks['1h'].c.slice(-72) }
   };
 }
@@ -949,7 +964,8 @@ async function load(symbol, opt) {
     book: opt.light ? Promise.resolve(null) : soft(get('/fapi/v1/depth' + q + '&limit=100')),
     contract: soft(within(contract(symbol), 2500)),          // au pire 2,5 s d'attente la première fois ; la réponse est gardée ensuite
     ann: opt.light ? Promise.resolve(null) : soft(within(annFor(symbol), 2000)),
-    cal: soft(within(calendar(), 2000))
+    cal: soft(within(calendar(), 2000)),
+    venues: opt.light ? Promise.resolve(null) : soft(within(venues(symbol), 2500))
   };
   const keys = Object.keys(req), vals = await Promise.all(keys.map(k => req[k])), r = {};
   keys.forEach((k, i) => { r[k] = vals[i]; });
@@ -973,7 +989,7 @@ async function load(symbol, opt) {
     taker: num(r.taker).map(x => ({ t: +x.timestamp, buy: +x.buyVol, sell: +x.sellVol })),
     t24,
     book: r.book && r.book.bids ? { bids: r.book.bids.map(x => [+x[0], +x[1]]), asks: r.book.asks.map(x => [+x[0], +x[1]]) } : null,
-    contract: r.contract || null, ann: r.ann || [], cal: r.cal || []
+    contract: r.contract || null, ann: r.ann || [], cal: r.cal || [], venues: r.venues || []
   };
 }
 
@@ -1064,6 +1080,87 @@ async function newsFor(symbol) {
   return (await news()).filter(n => re.test(n.title)).slice(0, 4);
 }
 
+// ---------- ce que disent les autres plateformes et les autres marchés ----------
+// Financement de la même crypto ailleurs, ramené à 8 heures pour être comparable à Binance.
+let hlCache = { t: 0, p: null };
+function hyperliquid() {
+  if (hlCache.p && Date.now() - hlCache.t < 60000) return hlCache.p;
+  const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 6000);
+  const p = fetch('https://api.hyperliquid.xyz/info', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ type: 'metaAndAssetCtxs' }), signal: ctl.signal })
+    .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(j => { const m = {}; (j[0].universe || []).forEach((u, i) => { if (j[1][i] && isFinite(+j[1][i].funding)) m[u.name] = +j[1][i].funding; }); return m; })
+    .finally(() => clearTimeout(to));
+  hlCache = { t: Date.now(), p }; p.catch(() => { hlCache = { t: 0, p: null }; });
+  return p;
+}
+async function venues(symbol) {
+  const coin = V.fmt.coin(symbol), bare = coin.replace(/^1000/, ''), k = coin !== bare;
+  const heures = h => (h >= 1 && h <= 8 ? h : 8);
+  const res = await Promise.all([
+    soft(ext('https://api.bybit.com/v5/market/tickers?category=linear&symbol=' + symbol, 4000).then(j => { const x = j.result.list[0]; return { name: 'Bybit', rate8h: +x.fundingRate * 8 / heures(+x.fundingIntervalHour) }; })),
+    soft(ext('https://www.okx.com/api/v5/public/funding-rate?instId=' + bare + '-USDT-SWAP', 4000).then(j => { const x = j.data[0]; return { name: 'OKX', rate8h: +x.fundingRate * 8 / heures(Math.round((+x.nextFundingTime - +x.fundingTime) / 3600000)) }; })),
+    soft(hyperliquid().then(m => { const f = m[k ? 'k' + bare : bare]; if (f == null) throw new Error('absent'); return { name: 'Hyperliquid', rate8h: f * 8 }; }))
+  ]);
+  return res.filter(v => v && isFinite(v.rate8h));
+}
+// Le contexte autour de la crypto : Wall Street et l'or (contrats Binance), nervosité attendue du Bitcoin (Deribit),
+// acheteurs américains (écart de prix Coinbase / Binance), argent disponible dans le marché (stablecoins, via la veille).
+function context() {
+  return cached('context', 5 * 60000, async () => {
+    const now = Date.now();
+    const [list, dv, cb, bs, v] = await Promise.all([
+      soft(symbols()),
+      soft(ext('https://www.deribit.com/api/v2/public/get_volatility_index_data?currency=BTC&resolution=43200&start_timestamp=' + (now - 30 * 86400000) + '&end_timestamp=' + now, 6000)),
+      soft(ext('https://api.exchange.coinbase.com/products/BTC-USD/ticker', 5000)),
+      soft(ext('https://data-api.binance.vision/api/v3/ticker/price?symbol=BTCUSDT', 5000)),
+      soft(veille())
+    ]);
+    const out = {}, chg = sym => { const x = (list || []).find(t => t.symbol === sym); return x && isFinite(x.chgPct) ? x.chgPct : null; };
+    const wall = { nasdaq: chg('QQQUSDT'), sp500: chg('SPYUSDT'), or: chg('XAUUSDT') };
+    if (wall.nasdaq != null || wall.sp500 != null || wall.or != null) out.wall = wall;
+    const d = dv && dv.result && Array.isArray(dv.result.data) ? dv.result.data.map(r => +r[4]).filter(x => x > 0) : [];
+    if (d.length >= 10) out.dvol = { value: d[d.length - 1], avg: d.reduce((a, b) => a + b, 0) / d.length };
+    const c = cb && +cb.price, b = bs && +bs.price;
+    if (c > 0 && b > 0 && Math.abs(c / b - 1) < 0.02) out.premium = c / b - 1;
+    const st = v && v.marche && v.marche.stables;
+    if (st && isFinite(+st.total) && +st.total > 0) out.stables = { total: +st.total, chg7: isFinite(+st.chg7) ? +st.chg7 : null, chg30: isFinite(+st.chg30) ? +st.chg30 : null };
+    if (!Object.keys(out).length) throw new Error('aucune source');
+    return out;
+  });
+}
+// Liquidations en direct : les positions que Binance ferme de force, toutes cryptos confondues.
+// Rien n'est demandé au serveur : l'appli écoute le flux tant qu'elle est ouverte et garde une heure d'historique.
+const liq = (function () {
+  const ev = []; let ws = null, since = 0, wanted = false, retry = 0, timer = null;
+  const url = () => root.VIGIE_WS || 'wss://fstream.binance.com/market/ws/!forceOrder@arr';
+  function open() {
+    if (ws || !wanted || typeof WebSocket === 'undefined') return;
+    let w; try { w = new WebSocket(url()); } catch (e) { return again(); }
+    ws = w;
+    w.onopen = () => { retry = 0; if (!since) since = Date.now(); };
+    w.onmessage = m => {
+      let j; try { j = JSON.parse(m.data); } catch (e) { return; }
+      const o = j && j.o; if (!o || !o.s) return;
+      const usd = +o.q * +(+o.ap > 0 ? o.ap : o.p), t = +o.T || Date.now();
+      if (!(usd > 0)) return;
+      ev.push({ t, s: o.s, long: o.S === 'SELL', usd });          // un ordre de vente forcé ferme un acheteur, et inversement
+      const cut = Date.now() - 3600000; while (ev.length && (ev[0].t < cut || ev.length > 6000)) ev.shift();
+    };
+    w.onclose = () => { if (ws === w) { ws = null; again(); } };
+    w.onerror = () => { try { w.close(); } catch (e) { /* déjà fermé */ } };
+  }
+  function again() { if (!wanted || timer) return; timer = setTimeout(() => { timer = null; open(); }, Math.min(60000, 2000 * Math.pow(2, retry++))); }
+  function start() { wanted = true; open(); }
+  function stop() { wanted = false; since = 0; ev.length = 0; if (timer) { clearTimeout(timer); timer = null; } if (ws) { const w = ws; ws = null; try { w.close(); } catch (e) { /* déjà fermé */ } } }
+  // Total liquidé sur la fenêtre demandée, pour une crypto ou pour tout le marché.
+  function stats(symbol, ms) {
+    const now = Date.now(), from = now - ms, out = { longs: 0, shorts: 0, n: 0, span: since ? Math.min(ms, now - since) : 0 };
+    for (const e of ev) if (e.t >= from && (!symbol || e.s === symbol)) { if (e.long) out.longs += e.usd; else out.shorts += e.usd; out.n++; }
+    return out;
+  }
+  return { start, stop, stats, live: () => !!ws && ws.readyState === 1 };
+})();
+
 // Liste des cryptos négociables, de la plus échangée à la moins échangée.
 let symCache = { t: 0, v: null };
 async function symbols() {
@@ -1080,7 +1177,7 @@ async function quote(symbol) {
   return { price: +p.markPrice, time: +p.time };
 }
 
-root.VigieData = { load, symbols, quote, mood, news, newsFor, announcements, contract, calendar, veille };
+root.VigieData = { load, symbols, quote, mood, news, newsFor, announcements, contract, calendar, veille, venues, context, liq };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 
 </script>
@@ -1192,14 +1289,14 @@ const store = {
   set(k, v) { try { localStorage.setItem('vigie.' + k, JSON.stringify(v)); } catch (e) { /* stockage indisponible : on continue sans */ } },
   del(k) { try { localStorage.removeItem('vigie.' + k); } catch (e) { /* idem */ } }
 };
-const VERSION = 'Version 3, du 7 décembre 2026';
+const VERSION = 'Version 4, du 8 décembre 2026';
 const FAVS = ['INJUSDT', 'NEARUSDT', 'SOLUSDT', 'HYPEUSDT', 'ARBUSDT', 'BTCUSDT', 'ETHUSDT'];
 const S = {
   tab: 'analyser', symbol: store.get('symbol', 'INJUSDT'), dir: store.get('dir', -1),
   favs: store.get('favs', FAVS), profile: store.get('profile', null),
   maxLoss: store.get('maxLoss', 150), usualSize: store.get('usualSize', null), hint: !store.get('hintSeen', false),
   a: null, loading: false, error: null, at: 0, tryAt: 0, live: null, liveOk: true, lastVerdict: null, fresh: false, coinNews: [],
-  open: {}, radar: [], radarAt: 0, radarLoading: false, radarErr: null, mood: null, news: null, cal: null,
+  open: {}, radar: [], radarAt: 0, radarLoading: false, radarErr: null, mood: null, news: null, cal: null, ctx: null,
   sheet: false, list: null, listErr: null, q: '', note: null,
   g: { mode: store.get('key', null) ? 'live' : 'none', form: false, res: null, bal: null, err: null, loading: false, at: 0, tryAt: 0, stopsKnown: true, bilan: null, bilanAt: 0, bilanLoading: false, bilanErr: null }
 };
@@ -1236,6 +1333,16 @@ const jourCourt = t => { const d = new Date(t), n = new Date(), k = x => x.getFu
 const dans = ms => (ms < 90 * 60000 ? `dans ${Math.max(1, Math.round(ms / 60000))} min` : `dans ${Math.round(ms / 3600000)} h`);
 const money = x => { const r = Math.round(x); return (r > 0 ? '+' : r < 0 ? '−' : '') + F.fr(Math.abs(r), 0) + '&nbsp;$'; };
 const mcls = x => (Math.round(x) > 0 ? 'up-t' : Math.round(x) < 0 ? 'dn-t' : '');
+const gros = x => (x >= 1e6 ? F.vol(x) : F.usd(x));
+// Liquidations en chaîne sur la crypto affichée : plus de 0,2 % du volume du jour (100 000 $ au moins) fermé de force en 5 minutes.
+function liqBurst(a) {
+  const st = D.liq.stats(a.symbol, 5 * 60000), tot = st.longs + st.shorts;
+  if (tot < Math.max(100000, 0.002 * (a.vol24 || 0))) return null;
+  if (Math.max(st.longs, st.shorts) < 0.65 * tot) return `Liquidations en chaîne sur ${a.sym}, des deux côtés (${gros(tot)} en 5 minutes) : le prix est très nerveux.`;
+  return st.longs > st.shorts ? `Des acheteurs se font liquider en chaîne sur ${a.sym} (${gros(st.longs)} en 5 minutes) : le prix peut encore chuter très vite.`
+    : `Des vendeurs se font liquider en chaîne sur ${a.sym} (${gros(st.shorts)} en 5 minutes) : le prix peut encore monter très vite.`;
+}
+const liqLine = st => (st.n ? `acheteurs ${gros(st.longs)}, vendeurs ${gros(st.shorts)}` : 'aucune');
 const lvl = l => (l === 'rouge' ? 'stop' : l === 'orange' ? 'wait' : l === 'ok' || l === 'vert' ? 'go' : 'muted');
 const newsList = arr => `<ul class="news">${arr.map(n => `<li><a href="${esc(n.link)}" target="_blank" rel="noopener noreferrer">${esc(n.title)}</a><span>${esc(n.source)}, ${ago(n.date)}</span></li>`).join('')}</ul>`;
 
@@ -1277,6 +1384,8 @@ function viewAnalyser() {
     <div class="note" aria-label="Note ${s.score} sur 100">${s.score}<small>sur 100</small></div></section>`;
   const warn = (a.events || []).filter(e => e.level !== 'info');
   if (warn.length) h += warn.map(e => `<p class="flag f-${lvl(e.level)}" role="alert">${esc(e.text)}</p>`).join('');
+  const burst = liqBurst(a); S.burst = burst;
+  if (burst) h += `<p class="flag f-wait" role="alert">${esc(burst)}</p>`;
   h += `<ul class="reasons">${s.reasons.map(r => `<li class="${r.pts > 0 ? 'pro' : 'con'}">${esc(r.text)}</li>`).join('')}</ul>`;
   if (S.error) h += `<p class="aside" role="status">Dernière actualisation impossible : ${esc(S.error)}</p>`;
 
@@ -1300,6 +1409,9 @@ function viewAnalyser() {
   if (cf.topLong != null) facts.push(['Gros comptes côté achat', Math.round(cf.topLong * 100) + '&nbsp;%']);
   if (cf.oiChg24 != null) facts.push(['Positions ouvertes sur 24 h', F.pct(cf.oiChg24, 0)]);
   if (cf.taker3h != null) facts.push(['Ordres pressés depuis 3 h', cf.taker3h > 1.08 ? 'plutôt acheteurs' : cf.taker3h < 0.93 ? 'plutôt vendeurs' : 'équilibrés']);
+  (a.venues || []).forEach(v => facts.push([`Financement chez ${esc(v.name)}`, Math.abs(v.rate8h) < 0.00005 ? 'neutre' : `les ${v.rate8h > 0 ? 'acheteurs' : 'vendeurs'} paient, ${F.absPct(v.rate8h, 3)} par 8 h`]));
+  const lq = D.liq.stats(a.symbol, 3600000);
+  if (lq.span >= 60000) facts.push([`Positions fermées de force depuis ${Math.round(lq.span / 60000)} min`, liqLine(lq)]);
   const rk = s.crowdRisk, rkLab = rk >= 60 ? 'élevé' : rk >= 35 ? 'moyen' : 'faible';
   const foule = (facts.length ? `<dl class="facts">${facts.map(f => `<dt>${f[0]}</dt><dd>${f[1]}</dd>`).join('')}</dl>` : '<p class="empty">Binance ne fournit pas ces chiffres pour cette crypto.</p>')
     + `<dl class="facts"><dt>Risque de retournement violent contre ${buy ? 'un achat' : 'une vente'}</dt><dd>${rkLab}</dd></dl>
@@ -1335,14 +1447,25 @@ function viewMarche() {
     h += `<section class="block first"><h3>Humeur du marché</h3>`;
     if (m.fng) h += `<div class="mood"><b>${m.fng.value}</b><span>sur 100 : ${esc(m.fng.label)}${m.fng.prev != null && m.fng.prev !== m.fng.value ? ` (hier ${m.fng.prev})` : ''}</span></div>
       <div class="scale" role="img" aria-label="Indice de peur et d'avidité : ${m.fng.value} sur 100"><i style="left:${m.fng.value}%"></i></div><div class="ends"><span>peur</span><span>avidité</span></div>`;
-    const f = [];
+    const f = [], cx0 = S.ctx || {};
     if (m.capChg != null) f.push(['Marché entier sur 24 h', F.pct(m.capChg / 100)]);
     if (m.dom != null) f.push(['Poids du Bitcoin dans le marché', F.fr(m.dom, 1) + '&nbsp;%']);
+    if (cx0.dvol) f.push(['Mouvement attendu du Bitcoin par jour', `environ ${F.fr(cx0.dvol.value / 19.1, 1)}&nbsp;%, ${cx0.dvol.value > cx0.dvol.avg * 1.15 ? 'élevé' : cx0.dvol.value < cx0.dvol.avg * 0.85 ? 'faible' : 'habituel'}`]);
+    if (cx0.stables) f.push(['Dollars prêts à acheter (stablecoins)', F.fr(cx0.stables.total / 1e9, 0) + '&nbsp;Md$' + (cx0.stables.chg30 != null ? `, ${F.pct(cx0.stables.chg30)} en 30 j` : '')]);
     if (f.length) h += `<dl class="facts" style="margin-top:14px">${f.map(x => `<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('')}</dl>`;
     const tr = (m.trending || []).map(t => t + 'USDT').filter(t => !S.list || S.list.some(x => x.symbol === t)).slice(0, 6);
     if (tr.length && S.list) h += `<p class="sep" style="margin:4px 0 8px">Les plus recherchées aujourd'hui</p><div class="chips">${tr.map(t => `<button class="chip go" data-act="pick" data-sym="${esc(t)}">${esc(F.coin(t))}</button>`).join('')}</div>`;
     h += `</section>`;
   }
+  const cx = S.ctx || {}, w = cx.wall, g = [], lm = D.liq.stats(null, 3600000);
+  if (w && w.nasdaq != null) g.push(['Nasdaq sur 24 h', F.pct(w.nasdaq / 100)]);
+  if (w && w.sp500 != null) g.push(['S&amp;P 500 sur 24 h', F.pct(w.sp500 / 100)]);
+  if (w && w.or != null) g.push(['Or sur 24 h', F.pct(w.or / 100)]);
+  if (cx.premium != null) g.push(['Acheteurs américains (écart Coinbase)', cx.premium > 0.0008 ? `présents, ${F.pct(cx.premium, 2)}` : cx.premium < -0.0008 ? `en retrait, ${F.pct(cx.premium, 2)}` : 'ni plus ni moins qu\'ailleurs']);
+  if (lm.span >= 120000) g.push([`Positions fermées de force depuis ${Math.round(lm.span / 60000)} min`, liqLine(lm)]);
+  if (g.length) h += `<section class="block ${h ? '' : 'first'}"><h3>Autour de la crypto</h3>
+    <p class="lead">La crypto suit souvent la Bourse américaine. Quand tout baisse ici, un achat est plus risqué.</p>
+    <dl class="facts">${g.map(x => `<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('')}</dl></section>`;
   const now = Date.now(), ag = (S.cal || []).filter(e => e.t > now - 30 * 60000).slice(0, 6);
   if (ag.length) h += `<section class="block ${h ? '' : 'first'}"><h3>Annonces américaines de la semaine</h3>
     <p class="lead">Elles font bouger tout le marché d'un coup. Évite d'ouvrir une position dans l'heure qui précède.</p>
@@ -1353,11 +1476,11 @@ function viewMarche() {
   else {
     const rows = S.radar.slice().sort((x, y) => Math.max(y.long.score, y.short.score) - Math.max(x.long.score, x.short.score));
     h += `<ul class="rows">${rows.map(a => {
-      const b = a.best ? a[a.best] : null, c = b ? (b.verdict === 'vert' ? 'go-l' : 'wait-l') : 'muted';
-      return `<li><button class="rowbtn" data-act="open" data-sym="${esc(a.symbol)}" data-dir="${a.best === 'long' ? 1 : a.best === 'short' ? -1 : 0}">
+      const b = a.clear ? a[a.clear] : null, c = b ? (b.verdict === 'vert' ? 'go-l' : 'wait-l') : 'muted';
+      return `<li><button class="rowbtn" data-act="open" data-sym="${esc(a.symbol)}" data-dir="${a.clear === 'long' ? 1 : a.clear === 'short' ? -1 : 0}">
         <span class="dot" style="--c:var(--${c})"></span>
         <span><span class="nm">${esc(a.sym)}</span><span class="sub">${esc(a.coin.label.charAt(0).toUpperCase() + a.coin.label.slice(1))}</span></span>
-        <span class="side">${b ? (a.best === 'long' ? 'Achat' : 'Vente') + ' ' + b.score : 'Rien de net'}<small>${F.price(a.price)}&nbsp;$${a.chg24 != null ? ', ' + F.pct(a.chg24 / 100) : ''}</small></span></button></li>`;
+        <span class="side">${b ? (a.clear === 'long' ? 'Achat' : 'Vente') + ' ' + b.score : 'Rien de net'}<small>${F.price(a.price)}&nbsp;$${a.chg24 != null ? ', ' + F.pct(a.chg24 / 100) : ''}</small></span></button></li>`;
     }).join('')}</ul>`;
     const left = S.favs.length - S.radar.length;
     h += `<div class="foot"><span>${S.radarLoading ? `Analyse en cours, encore ${left} crypto${left > 1 ? 's' : ''}…` : S.radarAt ? 'Mis à jour ' + ago(S.radarAt) : ''}</span>
@@ -1456,7 +1579,7 @@ function viewProfil() {
   h += `<section class="block"><h3>Tes cryptos suivies</h3><div class="chips">${S.favs.map(f => `<span class="chip">${esc(F.coin(f))}<button data-act="unfav" data-sym="${esc(f)}" aria-label="Retirer ${esc(F.coin(f))}">×</button></span>`).join('')}</div>
     <div class="actions"><button class="btn" data-act="sheet">Ajouter une crypto</button></div></section>`;
   h += `<section class="block prose"><h3>À savoir</h3>
-    <p>Vigie lit le marché directement depuis ton téléphone : les prix et les contrats chez Binance, l'indice de peur et d'avidité chez alternative.me, le poids du Bitcoin chez CoinGecko. Les actualités de Cryptoast et du Journal du Coin et le calendrier des annonces américaines (Forex Factory) sont relevés toutes les deux heures.</p>
+    <p>Vigie lit le marché directement depuis ton téléphone : les prix, les contrats et les liquidations chez Binance, le financement chez Bybit, OKX et Hyperliquid, l'indice de peur et d'avidité chez alternative.me, le poids du Bitcoin chez CoinGecko, la nervosité attendue chez Deribit, l'écart de prix chez Coinbase. Les actualités de Cryptoast et du Journal du Coin, le calendrier des annonces américaines (Forex Factory) et le total des stablecoins (DefiLlama) sont relevés toutes les deux heures.</p>
     <p>Elle ne passe aucun ordre. Ton profil, tes réglages et ta clé en lecture seule restent dans ce téléphone.</p>
     <p>La note repose surtout sur la tendance à 1 h et 4 h, le camp surchargé et le volume : ce sont les critères qui séparaient le mieux tes gagnants de tes perdants. Elle reste une aide, pas une prédiction.</p>
     <div class="actions">${P ? '<button class="btn" data-act="import">Remplacer mon profil</button><button class="btn quiet" data-act="forget">Effacer mon profil</button>' : ''}</div>
@@ -1491,9 +1614,9 @@ function viewSheet() {
 // ---------- rendu ----------
 function render() {
   const a = S.a;
-  const bd = a && a.btc ? a.btc : S.radar.length && S.radar[0].btc ? S.radar[0].btc : a && a.symbol === 'BTCUSDT' ? a.coin : null;
+  const bd = a && a.backdrop ? a.backdrop : S.radar.length && S.radar[0].backdrop ? S.radar[0].backdrop : null;
   const keep = S.g.form ? { k: ($('#k-key') || {}).value, s: ($('#k-sec') || {}).value } : null;
-  $('#root').innerHTML = `<header class="top"><span class="brand">Vigie<i></i></span><span class="backdrop">${bd ? 'Bitcoin : <b>' + esc(bd.label) + '</b>' : ''}</span></header>
+  $('#root').innerHTML = `<header class="top"><span class="brand">Vigie<i></i></span><span class="backdrop">${bd ? 'Bitcoin (4 h, jour) : <b>' + esc(bd.label) + '</b>' : ''}</span></header>
     <main>${S.tab === 'analyser' ? viewAnalyser() : S.tab === 'marche' ? viewMarche() : S.tab === 'garde' ? viewGarde() : viewProfil()}</main>`;
   if (keep && $('#k-key')) { if (keep.k) $('#k-key').value = keep.k; if (keep.s) $('#k-sec').value = keep.s; }
   const alert = S.g.res && S.g.res.level === 'rouge';
@@ -1542,6 +1665,7 @@ function extras() {
   D.mood().then(m => { S.mood = m; if (S.tab === 'marche') render(); }, () => {});
   D.news().then(n => { S.news = n; if (S.tab === 'marche') render(); }, () => {});
   D.calendar().then(c => { S.cal = c; if (S.tab === 'marche') render(); }, () => {});
+  D.context().then(c => { S.ctx = c; if (S.tab === 'marche') render(); }, () => {});
   if (!S.list) D.symbols().then(l => { S.list = l; if (S.tab === 'marche') render(); }, () => {});
 }
 async function loadList() {
@@ -1691,6 +1815,7 @@ setInterval(() => {
   const ga = $('#g-age'); if (ga && S.g.at && !S.g.err) ga.textContent = 'Mis à jour ' + ago(S.g.at);
   if (S.tab === 'garde' && S.g.mode !== 'none' && !S.g.form && !S.g.loading && now - Math.max(S.g.at, S.g.tryAt) > 20000) garde();
   if (S.tab !== 'analyser' || S.sheet || !S.a) return;
+  if (now % 10000 < 1000 && liqBurst(S.a) !== (S.burst || null) && !S.loading) render();          // un emballement commence ou se termine : le bandeau suit
   if (now - lastQuote >= 3000) {
     lastQuote = now; const sym = S.symbol;
     D.quote(sym).then(q => { if (sym !== S.symbol || !S.a) return; S.live = q.price; S.liveOk = true; patch(); }, () => { S.liveOk = false; patch(); });
@@ -1702,7 +1827,13 @@ function patch() {
   if (px && S.live) px.innerHTML = F.price(S.live) + '&nbsp;$';
   if (lv) { lv.textContent = S.liveOk ? 'en direct' : 'hors ligne'; lv.classList.toggle('off', !S.liveOk); }
 }
-document.addEventListener('visibilitychange', () => { if (!document.hidden && S.tab === 'analyser' && S.a && !S.loading && Date.now() - Math.max(S.at, S.tryAt) > 60000) analyse(true); });
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { D.liq.stop(); return; }                 // écran éteint ou appli en arrière-plan : on coupe le flux pour ménager la batterie
+  D.liq.start();
+  if (S.tab === 'analyser' && S.a && !S.loading && Date.now() - Math.max(S.at, S.tryAt) > 60000) analyse(true);
+  if (S.tab === 'marche' && !S.radarLoading && Date.now() - S.radarAt > 120000) { extras(); radar(); }
+});
+D.liq.start();
 
 window.VigieApp = { S, analyse, radar, garde, bilan, render, VERSION };
 analyse();
