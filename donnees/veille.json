@@ -1,1 +1,199 @@
-{"maj":0,"calendrier":[],"actus":[]}
+{
+ "maj": 1796678283952,
+ "calendrier": [
+  {
+   "t": 1796842800000,
+   "titre": "Décision de taux de la Fed"
+  },
+  {
+   "t": 1796844600000,
+   "titre": "Conférence de presse de la Fed"
+  },
+  {
+   "t": 1796909400000,
+   "titre": "Inflation américaine (CPI)"
+  }
+ ],
+ "actus": [
+  {
+   "title": "Projet d’enlèvement de Kylian Mbappé : un mode opératoire qui rappelle les cryptorapts",
+   "link": "https://cryptoast.fr/projet-enlevement-kylian-mbappe-cryptorapts/",
+   "date": 1796666808000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Impôts : comment les ZKP permettent de prouver sa contribution sans révéler le montant exact",
+   "link": "https://cryptoast.fr/impotcible-zkp-prouver-impot-sans-reveler-montant/",
+   "date": 1796663545000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Noël chez Ledger : jusqu'à 30 % de réduction et 10 $ en BTC offerts sur les signers",
+   "link": "https://cryptoast.fr/noel-chez-ledger-jusqua-30-de-reduction-et-10-en-btc-offerts-sur-les-signers/",
+   "date": 1796655648000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "La Fondation Ethereum alerte les utilisateurs de plusieurs protocoles et juge une courbe elliptique non sûre",
+   "link": "https://cryptoast.fr/fondation-ethereum-alerte-courbe-elliptique-bn254-tornado-cash-railgun/",
+   "date": 1796653094000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "« Bitcoin s'en sortira très bien » : Elon Musk rassurant face au risque quantique",
+   "link": "https://cryptoast.fr/bitcoin-risque-quantique-elon-musk/",
+   "date": 1796644363000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "BN254 n’est plus sûre selon l’Ethereum Foundation, les utilisateurs de Tornado Cash invités à retirer leurs fonds",
+   "link": "https://journalducoin.com/actualites/ethereum-foundation-bn254-non-sure-tornado-cash-retraits/",
+   "date": 1796643000000,
+   "source": "Journal du Coin"
+  },
+  {
+   "title": "Trade Republic vous offre jusqu'à 500 € en actions pour Noël – Comment en profiter ?",
+   "link": "https://cryptoast.fr/trade-republic-vous-offre-jusqua-500-e-en-actions-pour-noel-comment-en-profiter/",
+   "date": 1796632214000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Bitcoin : de plus en plus de détenteurs de BTC se protègent du risque quantique",
+   "link": "https://cryptoast.fr/bitcoin-detenteurs-btc-se-protegent-risque-quantique/",
+   "date": 1796625029000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Gel des bitcoins de Satoshi : Saylor fait marche arrière ?",
+   "link": "https://cryptoast.fr/bitcoin-quantique-michael-saylor-gel-btc-perdus/",
+   "date": 1796588769000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "OpenAI et Anthropic ont-ils révélé un secret de la NSA sur le trafic Internet chiffré ?",
+   "link": "https://cryptoast.fr/openai-anthropic-nsa-secret-trafic-internet-chiffre/",
+   "date": 1796578795000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Alerte de la NSA : ce que révèle le nouveau communiqué d’OpenAI et Anthropic",
+   "link": "https://cryptoast.fr/alerte-nsa-nouveau-communique-openai-anthropic-bitcoin/",
+   "date": 1796555096000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Le site Brixhub, utilisé pour des cryptorapts, dans le viseur de la justice",
+   "link": "https://cryptoast.fr/brixhub-cryptorapts-trois-mises-en-examen/",
+   "date": 1796551936000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "EXCLUSIF - Le Journal du Coin vendu, l’acheteur serait lié à Clickout, qui promeut casinos et memecoins",
+   "link": "https://cryptoast.fr/exclusif-le-journal-du-coin-vendu-lacheteur-serait-lie-a-clickout-qui-promeut-casinos-et-memecoins/",
+   "date": 1796490455000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Attaques quantiques : les développeurs de Bitcoin dévoilent leurs pistes techniques pour 2027",
+   "link": "https://cryptoast.fr/comment-proteger-bitcoin-contre-la-menace-quantique-les-pistes-etudiees-par-les-developpeurs/",
+   "date": 1796475638000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Bitcoin : Saylor réclame le gel des BTC de Satoshi Nakamoto - Vers une nouvelle crise de gouvernance ?",
+   "link": "https://cryptoast.fr/bitcoin-saylor-reclame-gel-btc-satoshi-nakamoto-vers-nouvelle-crise-gouvernance/",
+   "date": 1796472042000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Les bitcoins de Satoshi Nakamoto ont-ils vraiment bougé ?",
+   "link": "https://cryptoast.fr/bitcoins-satoshi-nakamoto-ont-ils-bouge/",
+   "date": 1796470293000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Bitcoin sous les 50 000 dollars pour la première fois depuis 2024, puis sous 44 000 dans la nuit",
+   "link": "https://journalducoin.com/actualites/bitcoin-sous-50000-dollars-premiere-depuis-2024-nuit-44000/",
+   "date": 1796470200000,
+   "source": "Journal du Coin"
+  },
+  {
+   "title": "ETF Bitcoin spot : plus de 1,25 milliard de dollars de sorties en deux jours",
+   "link": "https://cryptoast.fr/etf-bitcoin-spot-125-milliard-dollars-sorties/",
+   "date": 1796468448000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Bitcoin : qui a lancé cette rumeur P=BQP qui vient de faire trembler la crypto ?",
+   "link": "https://cryptoast.fr/bitcoin-qui-lance-rumeur-pbqp-vient-faire-trembler-crypto/",
+   "date": 1796464833000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Bitcoin à 40 000 dollars : cette fois-ci, c'est vraiment fini !",
+   "link": "https://cryptoast.fr/bitcoin-fin-ia-informatique-quantique-cryptographie/",
+   "date": 1796423041000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Miner un bloc Bitcoin en 24h, est-ce possible ? Rejoignez notre challenge",
+   "link": "https://cryptoast.fr/miner-bloc-bitcoin-24h-possible-rejoignez-challenge/",
+   "date": 1796401806000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "L’AMF et l’ANSSI appellent les acteurs financiers à accélérer leur transition post-quantique",
+   "link": "https://cryptoast.fr/amf-anssi-transition-cryptographie-post-quantique/",
+   "date": 1796398003000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Post-quantique : la NSA presse le pas après des découvertes d’IA, le secteur crypto relativise",
+   "link": "https://journalducoin.com/actualites/nsa-post-quantique-decouvertes-ia-crypto/",
+   "date": 1796286847000,
+   "source": "Journal du Coin"
+  },
+  {
+   "title": "Solana s’attaque au calcul gaspillé sur des blocs déjà perdus",
+   "link": "https://journalducoin.com/actualites/solana-validateurs-replay-blocs-perdus/",
+   "date": 1795597200000,
+   "source": "Journal du Coin"
+  },
+  {
+   "title": "Après le piratage de Binance, comment les liquidations ont accéléré la chute du bitcoin",
+   "link": "https://journalducoin.com/bitcoin/piratage-binance-liquidations-chute-bitcoin/",
+   "date": 1795593600000,
+   "source": "Journal du Coin"
+  },
+  {
+   "title": "Crypto : le Sénat rejette les amendements crypto du PLF 2027",
+   "link": "https://journalducoin.com/analyses/crypto-le-senat-rejette-les-amendements-crypto-du-plf-2027/",
+   "date": 1795590025000,
+   "source": "Journal du Coin"
+  },
+  {
+   "title": "Crypto : Europol, Binance et Coinbase traquent 28,5 millions de dollars du streaming illégal",
+   "link": "https://journalducoin.com/bitcoin/crypto-europol-binance-et-coinbase-traquent-285-millions-de-dollars-du-streaming-illegal/",
+   "date": 1795586029000,
+   "source": "Journal du Coin"
+  },
+  {
+   "title": "Près de 10 000 adresses Bitcoin présumées perdues ont déplacé 245 000 BTC",
+   "link": "https://journalducoin.com/bitcoin/10-000-adresses-bitcoin-presumees-perdues-deplace/",
+   "date": 1795582800000,
+   "source": "Journal du Coin"
+  },
+  {
+   "title": "Ethereum : l’IA devient une menace plus urgente que le quantique",
+   "link": "https://journalducoin.com/ethereum/ethereum-ia-menace-urgente-quantique/",
+   "date": 1795539600000,
+   "source": "Journal du Coin"
+  },
+  {
+   "title": "Faux placements en cryptos et diamants, jusqu’à 12 ans de prison requis à Nancy",
+   "link": "https://journalducoin.com/actualites/faux-placements-cryptos-diamants-prison-requis/",
+   "date": 1795536000000,
+   "source": "Journal du Coin"
+  }
+ ]
+}
