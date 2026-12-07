@@ -1483,7 +1483,7 @@ function viewMarche() {
         <span class="side">${b ? (a.clear === 'long' ? 'Achat' : 'Vente') + ' ' + b.score : 'Rien de net'}<small>${F.price(a.price)}&nbsp;$${a.chg24 != null ? ', ' + F.pct(a.chg24 / 100) : ''}</small></span></button></li>`;
     }).join('')}</ul>`;
     const left = S.favs.length - S.radar.length;
-    h += `<div class="foot"><span>${S.radarLoading ? `Analyse en cours, encore ${left} crypto${left > 1 ? 's' : ''}…` : S.radarAt ? 'Mis à jour ' + ago(S.radarAt) : ''}</span>
+    h += `<div class="foot"><span>${S.radarLoading ? (left > 0 ? `Analyse en cours, encore ${left} crypto${left > 1 ? 's' : ''}…` : 'Actualisation…') : S.radarAt ? 'Mis à jour ' + ago(S.radarAt) : S.radarErr ? esc(S.radarErr) : ''}</span>
       <button class="btn" data-act="radar" ${S.radarLoading ? 'disabled' : ''}>Actualiser</button></div></section>`;
   }
   if (S.news && S.news.length) h += `<section class="block"><h3>À la une</h3>${newsList(S.news.slice(0, 6))}</section>`;
@@ -1648,18 +1648,21 @@ async function analyse(quiet) {
 let radarSeq = 0;
 async function radar() {
   const my = ++radarSeq;
-  S.radarLoading = true; S.radarErr = null; S.radar = []; render();
+  // Pendant une actualisation, l'ancienne liste reste à l'écran : elle n'est remplacée qu'une fois la nouvelle complète.
+  const first = !S.radar.length || S.radar.some(a => !S.favs.includes(a.symbol)), fresh = [];
+  S.radarLoading = true; S.radarErr = null; if (first) S.radar = []; render();
   const queue = S.favs.slice();
   const work = async () => {
     for (;;) {
       const sym = queue.shift(); if (!sym || my !== radarSeq) return;
-      try { const a = V.analyze(await D.load(sym, { light: true }), opts()); if (my === radarSeq && a.ok) { S.radar.push(a); if (S.tab === 'marche') render(); } }
+      try { const a = V.analyze(await D.load(sym, { light: true }), opts()); if (my === radarSeq && a.ok) { fresh.push(a); if (first) { S.radar = fresh.slice(); if (S.tab === 'marche') render(); } } }
       catch (e) { if (my === radarSeq) S.radarErr = e.message; }
     }
   };
   await Promise.all([work(), work()]);
   if (my !== radarSeq) return;
-  S.radarLoading = false; S.radarAt = Date.now(); render();
+  if (fresh.length || first) S.radar = fresh;
+  S.radarLoading = false; if (fresh.length) S.radarAt = Date.now(); render();
 }
 function extras() {
   D.mood().then(m => { S.mood = m; if (S.tab === 'marche') render(); }, () => {});
