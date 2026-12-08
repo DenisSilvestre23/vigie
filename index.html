@@ -2,8 +2,9 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-T0ude7wgKc0dlbOEXUiyNtdKqv8cB6D6uO0H/1Q/kks=' 'sha256-VtV0irCpdD4N14s14wyJMktQNiy35i0lA0SKKSwxsWU=' 'sha256-XKIIYzc2V/3wIsMI4UAonq7GVe1wtL8l7Dl4plbPsp0=' 'sha256-RRjQ0WEd+4JyV26zJvYM29XXOVf99Io7lCeRgS71Dok='; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src https://fapi.binance.com wss://fstream.binance.com https://data-api.binance.vision https://www.binance.com/bapi/composite/v1/public/cms/ https://raw.githubusercontent.com/DenisSilvestre23/vigie/ https://api.bybit.com https://www.okx.com/api/v5/public/ https://api.hyperliquid.xyz https://www.deribit.com/api/v2/public/ https://api.exchange.coinbase.com https://api.alternative.me https://api.coingecko.com https://api.rss2json.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-T0ude7wgKc0dlbOEXUiyNtdKqv8cB6D6uO0H/1Q/kks=' 'sha256-I7sr67Nmv0UT7ymq7e1wxceXlCSGO1x+K6nZtLYoPf8=' 'sha256-XKIIYzc2V/3wIsMI4UAonq7GVe1wtL8l7Dl4plbPsp0=' 'sha256-KnNS8MhNDwh2ls3aEkzEvTzUYVdJA6ypA49cCkLbvug='; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src https://fapi.binance.com wss://fstream.binance.com https://data-api.binance.vision https://www.binance.com/bapi/composite/v1/public/cms/ https://raw.githubusercontent.com/DenisSilvestre23/vigie/ https://api.bybit.com https://www.okx.com/api/v5/public/ https://api.hyperliquid.xyz https://www.deribit.com/api/v2/public/ https://api.exchange.coinbase.com https://api.alternative.me https://api.coingecko.com https://api.rss2json.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fapi.binance.com" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vigie</title>
 <meta name="description" content="Vigie analyse le marché crypto en direct et te donne un feu vert, orange ou rouge avant chaque trade.">
@@ -44,9 +45,11 @@ body {
   margin: 0; background: var(--bg); color: var(--text);
   font: 400 16px/1.45 var(--body);
   -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;          /* pas d'attente « est-ce un double toucher ? » : la touche part tout de suite */
 }
 button, input { font: inherit; color: inherit; }
 button { cursor: pointer; background: none; border: 0; padding: 0; }
+button:active, summary:active { opacity: .55; }          /* le doigt voit tout de suite que la touche est prise */
 :focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; border-radius: 6px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 
@@ -948,10 +951,16 @@ function btcKlines() {
 }
 
 // Rassemble tout ce dont le moteur a besoin pour une crypto.
+// Deux sources n'entrent pas dans la note : les annonces de Binance et le financement sur les autres plateformes.
+// Avec « defer », l'analyse ne les attend pas : elles arrivent ensuite par « later » (une promesse de { ann, venues })
+// et complètent l'affichage. Sans « defer » (le Garde), tout est attendu comme avant.
 async function load(symbol, opt) {
   opt = opt || {};
   const isBtc = symbol === 'BTCUSDT';
   const q = '?symbol=' + symbol;
+  const extra = opt.light ? null : opt.defer ? { ann: soft(annFor(symbol)), venues: soft(venues(symbol)) }
+    : { ann: soft(within(annFor(symbol), 2000)), venues: soft(within(venues(symbol), 2500)) };
+  const now0 = extra && !opt.defer;
   const req = {
     k15: kl(symbol, '15m', 200), k1: kl(symbol, '1h', 300), k4: kl(symbol, '4h', 300), kd: kl(symbol, '1d', 200),
     btc: isBtc ? Promise.resolve(null) : btcKlines(),
@@ -964,9 +973,9 @@ async function load(symbol, opt) {
     t24: soft(get('/fapi/v1/ticker/24hr' + q)),
     book: opt.light ? Promise.resolve(null) : soft(get('/fapi/v1/depth' + q + '&limit=100')),
     contract: soft(within(contract(symbol), 2500)),          // au pire 2,5 s d'attente la première fois ; la réponse est gardée ensuite
-    ann: opt.light ? Promise.resolve(null) : soft(within(annFor(symbol), 2000)),
+    ann: now0 ? extra.ann : Promise.resolve(null),
     cal: soft(within(calendar(), 2000)),
-    venues: opt.light ? Promise.resolve(null) : soft(within(venues(symbol), 2500))
+    venues: now0 ? extra.venues : Promise.resolve(null)
   };
   const keys = Object.keys(req), vals = await Promise.all(keys.map(k => req[k])), r = {};
   keys.forEach((k, i) => { r[k] = vals[i]; });
@@ -980,7 +989,7 @@ async function load(symbol, opt) {
   else if (fh.length) funding = { last: +fh[fh.length - 1].fundingRate, intervalH };
   const t24 = r.t24 && isFinite(+r.t24.quoteVolume) ? { chgPct: +r.t24.priceChangePercent, quoteVol: +r.t24.quoteVolume, high: +r.t24.highPrice, low: +r.t24.lowPrice, last: +r.t24.lastPrice } : null;
   const price = r.prem && +r.prem.markPrice > 0 ? +r.prem.markPrice : t24 && t24.last > 0 ? t24.last : null;
-  return {
+  const out = {
     symbol, now: r.prem && r.prem.time ? +r.prem.time : Date.now(), price,
     k: { '15m': r.k15, '1h': r.k1, '4h': r.k4, '1d': r.kd }, btc: r.btc,
     funding,
@@ -992,6 +1001,8 @@ async function load(symbol, opt) {
     book: r.book && r.book.bids ? { bids: r.book.bids.map(x => [+x[0], +x[1]]), asks: r.book.asks.map(x => [+x[0], +x[1]]) } : null,
     contract: r.contract || null, ann: r.ann || [], cal: r.cal || [], venues: r.venues || []
   };
+  if (extra && opt.defer) out.later = Promise.all([extra.ann, extra.venues]).then(x => ({ ann: x[0] || [], venues: x[1] || [] }));
+  return out;
 }
 
 // ---------- sources annexes, toutes gratuites et sans clé. Chacune est facultative : si elle ne répond pas, l'appli s'en passe. ----------
@@ -1010,14 +1021,41 @@ async function ext(url, timeout) {
   finally { clearTimeout(to); }
 }
 // État des contrats chez Binance (un contrat qui va être retiré a une date de fin proche).
-function contracts() {
-  return cached('contracts', 12 * 3600000, async () => {
-    const j = await get('/fapi/v1/exchangeInfo', 12000), m = {};
-    for (const s of j.symbols || []) if (s.contractType === 'PERPETUAL') m[s.symbol] = { status: s.status, deliveryDate: +s.deliveryDate, onboardDate: +s.onboardDate };
+// La fiche complète de Binance pèse plus d'un mégaoctet. Vigie n'en garde que trois valeurs par contrat et les range dans
+// la mémoire du téléphone : moins de 3 heures, elle sert telle quelle ; jusqu'à 24 heures, elle sert tout de suite et se
+// rafraîchit quelques secondes plus tard, sans faire attendre l'analyse ; au-delà, ou la première fois, on attend Binance.
+const CT_FRESH = 3 * 3600000, CT_MAX = 24 * 3600000, CT_KEY = 'vigie.contrats';
+let ct = null, ctBusy = null, ctTimer = null;
+function ctStored() {
+  try { const s = JSON.parse(root.localStorage.getItem(CT_KEY)); if (s && typeof s.t === 'number' && s.t <= Date.now() && s.m && typeof s.m === 'object') return s; } catch (e) { /* pas de mémoire (le Garde) ou contenu illisible */ }
+  return null;
+}
+function ctRefresh() {
+  if (ctBusy) return ctBusy;
+  ctBusy = get('/fapi/v1/exchangeInfo', 12000).then(j => {
+    const m = {};
+    for (const s of j.symbols || []) if (s.contractType === 'PERPETUAL') m[s.symbol] = [s.status, +s.deliveryDate, +s.onboardDate];
+    ct = { t: Date.now(), m };
+    try { root.localStorage.setItem(CT_KEY, JSON.stringify(ct)); } catch (e) { /* mémoire pleine ou absente : on s'en passe */ }
     return m;
   });
+  const done = () => { ctBusy = null; }; ctBusy.then(done, done);
+  return ctBusy;
 }
-async function contract(symbol) { const m = await contracts(); return m[symbol] || null; }
+function contracts() {
+  if (!ct) ct = ctStored();
+  const age = ct ? Date.now() - ct.t : Infinity;
+  if (age < CT_FRESH) return Promise.resolve(ct.m);
+  if (age < CT_MAX) {
+    if (!ctBusy && !ctTimer) ctTimer = setTimeout(() => { ctTimer = null; ctRefresh().catch(() => {}); }, 3000);
+    return Promise.resolve(ct.m);
+  }
+  return ctRefresh();
+}
+async function contract(symbol) {
+  const x = (await contracts())[symbol];
+  return Array.isArray(x) ? { status: String(x[0]), deliveryDate: +x[1], onboardDate: +x[2] } : null;
+}
 // Annonces officielles de Binance (nouveaux contrats, retraits, maintenance).
 function announcements() {
   return cached('ann', 20 * 60000, async () => {
@@ -1355,7 +1393,7 @@ const store = {
   set(k, v) { try { localStorage.setItem('vigie.' + k, JSON.stringify(v)); } catch (e) { /* stockage indisponible : on continue sans */ } },
   del(k) { try { localStorage.removeItem('vigie.' + k); } catch (e) { /* idem */ } }
 };
-const VERSION = 'Version 4.3, du 8 décembre 2026';
+const VERSION = 'Version 4.4, du 8 décembre 2026';
 const FAVS = ['INJUSDT', 'NEARUSDT', 'SOLUSDT', 'HYPEUSDT', 'ARBUSDT', 'BTCUSDT', 'ETHUSDT'];
 // Ce qui revient de la mémoire du téléphone ou d'un fichier importé est contrôlé avant d'être utilisé ou affiché.
 const SYM = /^[A-Z0-9]{2,20}USDT$/;
@@ -1712,18 +1750,28 @@ function render() {
 }
 
 // ---------- actions ----------
-let seq = 0;
+let seq = 0, extra = null;
 async function analyse(quiet) {
   const my = ++seq, sym = S.symbol;
   S.loading = true; S.tryAt = Date.now(); if (!quiet) { S.a = null; S.error = null; S.live = null; S.coinNews = []; }
   render();
   try {
-    const inp = await D.load(sym);
+    const inp = await D.load(sym, { defer: true });
     if (my !== seq) return;
-    const a = V.analyze(inp, opts());
+    // Annonces et autres plateformes n'entrent pas dans la note : le feu ne les attend pas. En attendant les nouvelles,
+    // on garde à l'écran celles de la minute précédente (même crypto), pour que rien ne clignote à chaque actualisation.
+    const old = extra && extra.sym === sym ? { ann: extra.ann, venues: extra.venues } : null;
+    const a = V.analyze(old ? Object.assign({}, inp, old) : inp, opts());
     if (!a.ok) throw new Error(a.error);
     S.a = a; S.at = Date.now(); S.error = null; S.live = a.price; S.liveOk = true;
     const v = sym + S.dir + side(a).verdict; S.fresh = v !== S.lastVerdict; S.lastVerdict = v;
+    if (inp.later) inp.later.then(x => {
+      if (my !== seq || S.a !== a) return;
+      extra = { sym, ann: x.ann, venues: x.venues };
+      const b = V.analyze(Object.assign({}, inp, x), opts()), sig = z => JSON.stringify([z.lecture, z.events, z.venues]);
+      if (b.ok && sig(b) !== sig(a)) { S.a = b; if (S.tab === 'analyser' && !S.sheet) render(); }
+    }, () => {});
+    warmList();
     D.newsFor(sym).then(n => { if (my === seq && n.length) { S.coinNews = n; if (S.tab === 'analyser' && !S.sheet) render(); } }, () => {});
   } catch (e) { if (my !== seq) return; S.error = e.message || 'Analyse impossible.'; }
   S.loading = false; render();
@@ -1742,7 +1790,9 @@ async function radar() {
       catch (e) { if (my === radarSeq) S.radarErr = e.message; }
     }
   };
-  await Promise.all([work(), work()]);
+  // 4 cryptos à la fois (2 auparavant). Mesuré sur le vrai Binance le 8 décembre 2026 : 7 cryptos en 0,6 à 1,3 s au lieu de 2,4 à 2,8 s ;
+  // au-delà de 4, Binance ne répond pas plus vite et la première ligne arrive plus tard.
+  await Promise.all(Array.from({ length: Math.min(4, queue.length) }, work));
   if (my !== radarSeq) return;
   if (fresh.length || first) S.radar = fresh;
   S.radarLoading = false; if (fresh.length) S.radarAt = Date.now(); render();
@@ -1754,6 +1804,11 @@ function extras() {
   D.calendarState().then(c => { S.calState = c; if (S.tab === 'marche') render(); });
   D.context().then(c => { S.ctx = c; if (S.tab === 'marche') render(); }, () => {});
   if (!S.list) D.symbols().then(l => { S.list = l; if (S.tab === 'marche') render(); }, () => {});
+}
+let warmed = false;
+function warmList() {
+  if (warmed || S.list) return; warmed = true;
+  setTimeout(() => { if (!S.list && !document.hidden) D.symbols().then(l => { if (!S.list) { S.list = l; if (S.sheet) render(); } }, () => { warmed = false; }); }, 2500);
 }
 async function loadList() {
   S.listErr = null; render();
@@ -1915,6 +1970,7 @@ document.addEventListener('click', e => {
   else if (act === 'g-refresh') garde();
   else if (act === 'g-off') { gSeq++; noBilan(); dropKey(); g.mode = 'none'; g.res = null; g.bal = null; g.err = null; g.loading = false; render(); }
 });
+document.addEventListener('touchstart', () => {}, { passive: true });          // sans cet écouteur, Safari sur iPhone n'affiche pas l'effet « touche enfoncée »
 document.addEventListener('input', e => { if (e.target.id === 'q') { S.q = e.target.value; render(); } });
 document.addEventListener('change', e => {
   const t = e.target;
