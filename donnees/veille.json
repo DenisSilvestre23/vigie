@@ -1,5 +1,5 @@
 {
- "maj": 1796680868058,
+ "maj": 1796715784117,
  "calendrier": [
   {
    "t": 1796842800000,
@@ -15,6 +15,12 @@
   }
  ],
  "actus": [
+  {
+   "title": "BlackRock s'engage pour la défense de Bitcoin",
+   "link": "https://cryptoast.fr/blackrock-engage-pour-defense-bitcoin/",
+   "date": 1796713253000,
+   "source": "Cryptoast"
+  },
   {
    "title": "Projet d’enlèvement de Kylian Mbappé : un mode opératoire qui rappelle les cryptorapts",
    "link": "https://cryptoast.fr/projet-enlevement-kylian-mbappe-cryptorapts/",
@@ -142,12 +148,6 @@
    "source": "Cryptoast"
   },
   {
-   "title": "Miner un bloc Bitcoin en 24h, est-ce possible ? Rejoignez notre challenge",
-   "link": "https://cryptoast.fr/miner-bloc-bitcoin-24h-possible-rejoignez-challenge/",
-   "date": 1796401806000,
-   "source": "Cryptoast"
-  },
-  {
    "title": "Post-quantique : la NSA presse le pas après des découvertes d’IA, le secteur crypto relativise",
    "link": "https://journalducoin.com/actualites/nsa-post-quantique-decouvertes-ia-crypto/",
    "date": 1796286847000,
@@ -198,10 +198,10 @@
  ],
  "marche": {
   "stables": {
-   "t": 1796680868058,
-   "total": 278600000000,
-   "chg7": -0.0063,
-   "chg30": -0.0399
+   "t": 1796715784117,
+   "total": 279400000000,
+   "chg7": -0.0013,
+   "chg30": -0.0373
   }
  }
 }
