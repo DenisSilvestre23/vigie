@@ -41,6 +41,7 @@ install -m 755 "$APP/vigie-garde" /usr/local/bin/vigie-garde
 
 # 5. Service : démarre avec la machine, redémarre seul, droits réduits au strict nécessaire.
 #    Le Garde n'a besoin que du réseau et de son dossier de réglages : tout le reste de la machine lui est fermé.
+#    (Pas de filtre d'appels système : essayé le 8 décembre 2026, il arrête Node.js sur Ubuntu 24.04.)
 UNITE=/etc/systemd/system/vigie-garde.service
 [ -f "$UNITE" ] && cp -p "$UNITE" "$UNITE.old"
 cat > "$UNITE" <<UNIT
@@ -79,8 +80,6 @@ RestrictSUIDSGID=true
 LockPersonality=true
 CapabilityBoundingSet=
 AmbientCapabilities=
-SystemCallArchitectures=native
-SystemCallFilter=@system-service
 
 [Install]
 WantedBy=multi-user.target
@@ -88,8 +87,10 @@ UNIT
 systemctl daemon-reload
 systemctl enable -q vigie-garde
 systemctl restart vigie-garde
-sleep 4
-if systemctl is-active -q vigie-garde; then
+# Le Garde doit tenir 25 secondes sans tomber ni redémarrer : sinon cette version est refusée.
+N0="$(systemctl show -p NRestarts --value vigie-garde)"
+sleep 25
+if systemctl is-active -q vigie-garde && [ "$(systemctl show -p NRestarts --value vigie-garde)" = "$N0" ]; then
   dire "Le Garde est installé et il tourne."
   dire "Réglages (Telegram, clé Binance, cryptos suivies) : sudo vigie-garde config"
   dire "Voir ce qu'il fait : sudo vigie-garde"
