@@ -86,8 +86,10 @@ export function assembler(avant, cal, flux, maintenant, stables) {
   const vieux = avant.marche && avant.marche.stables && avant.marche.stables.t > maintenant - 4 * 86400000 ? avant.marche.stables : null;
   const st = stables || vieux, marche = st ? { stables: st } : {};
   const sansHeure = m => JSON.stringify(m && m.stables ? [m.stables.total, m.stables.chg7, m.stables.chg30] : []);
-  const change = JSON.stringify([calendrier, actus]) !== JSON.stringify([avant.calendrier || [], avant.actus || []]) || sansHeure(marche) !== sansHeure(avant.marche);
-  return { change, veille: { maj: change ? maintenant : avant.maj || maintenant, calendrier, actus, marche } };
+  const change = JSON.stringify([calendrier, actus]) !== JSON.stringify([avant.calendrier || [], avant.actus || []]) || sansHeure(marche) !== sansHeure(avant.marche) || (!!cal && !avant.calMaj);
+  // Heure de la dernière lecture réussie du calendrier : l'appli s'en sert pour prévenir quand il n'est plus à jour.
+  const calMaj = cal ? maintenant : avant.calMaj || 0, rafraichir = !!cal && maintenant - (avant.calMaj || 0) > 12 * 3600000;
+  return { change: change || rafraichir, veille: { maj: change ? maintenant : avant.maj || maintenant, calMaj: change || rafraichir ? calMaj : avant.calMaj || calMaj, calendrier, actus, marche } };
 }
 
 async function lire(url, enJson) {
