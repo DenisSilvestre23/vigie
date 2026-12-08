@@ -2,7 +2,8 @@
    Données publiques uniquement : aucune clé, aucun compte, rien n'est envoyé ailleurs. */
 (function (root) {
 'use strict';
-const base = () => root.VIGIE_BASE || 'https://fapi.binance.com';
+const txt = v => (typeof v === 'string' && v ? v : null);          // un réglage de remplacement doit être un texte, jamais un élément de la page
+const base = () => txt(root.VIGIE_BASE) || 'https://fapi.binance.com';
 const V = root.Vigie;
 
 function fail(code, msg) { const e = new Error(msg); e.code = code; return e; }
@@ -111,7 +112,7 @@ function announcements() {
     const j = await ext('https://www.binance.com/bapi/composite/v1/public/cms/article/list/query?type=1&pageNo=1&pageSize=20', 6000), out = [];
     for (const c of (j.data && j.data.catalogs) || []) {
       if (![48, 161, 49, 157].includes(+c.catalogId)) continue;
-      for (const a of c.articles || []) out.push({ title: String(a.title || '').trim(), date: +a.releaseDate, cat: +c.catalogId, link: 'https://www.binance.com/fr/support/announcement/' + a.code });
+      for (const a of c.articles || []) out.push({ title: String(a.title || '').trim(), date: +a.releaseDate, cat: +c.catalogId, link: 'https://www.binance.com/fr/support/announcement/' + encodeURIComponent(String(a.code || '')) });
     }
     return out.sort((a, b) => b.date - a.date);
   });
@@ -137,7 +138,7 @@ function mood() {
   });
 }
 // Veille préparée toutes les deux heures par le dépôt de Vigie : calendrier économique et actualités en français.
-const veilleUrl = () => root.VIGIE_VEILLE || 'https://raw.githubusercontent.com/DenisSilvestre23/vigie/main/donnees/veille.json';
+const veilleUrl = () => txt(root.VIGIE_VEILLE) || 'https://raw.githubusercontent.com/DenisSilvestre23/vigie/main/donnees/veille.json';
 function veille() { return cached('veille', 15 * 60000, () => ext(veilleUrl(), 6000)); }
 async function calendar() {
   const v = await veille();
@@ -225,7 +226,7 @@ function context() {
 // Rien n'est demandé au serveur : l'appli écoute le flux tant qu'elle est ouverte et garde une heure d'historique.
 const liq = (function () {
   const ev = []; let ws = null, since = 0, wanted = false, retry = 0, timer = null;
-  const url = () => root.VIGIE_WS || 'wss://fstream.binance.com/market/ws/!forceOrder@arr';
+  const url = () => txt(root.VIGIE_WS) || 'wss://fstream.binance.com/market/ws/!forceOrder@arr';
   function open() {
     if (ws || !wanted || typeof WebSocket === 'undefined') return;
     let w; try { w = new WebSocket(url()); } catch (e) { return again(); }
