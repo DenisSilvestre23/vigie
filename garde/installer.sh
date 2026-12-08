@@ -39,8 +39,11 @@ AVANT=non; if [ -d "$APP" ]; then AVANT=oui; rm -rf "$APP.old"; mv "$APP" "$APP.
 mv "$APP.new" "$APP"
 install -m 755 "$APP/vigie-garde" /usr/local/bin/vigie-garde
 
-# 5. Service : démarre avec la machine, redémarre seul, droits réduits au strict nécessaire
-cat > /etc/systemd/system/vigie-garde.service <<UNIT
+# 5. Service : démarre avec la machine, redémarre seul, droits réduits au strict nécessaire.
+#    Le Garde n'a besoin que du réseau et de son dossier de réglages : tout le reste de la machine lui est fermé.
+UNITE=/etc/systemd/system/vigie-garde.service
+[ -f "$UNITE" ] && cp -p "$UNITE" "$UNITE.old"
+cat > "$UNITE" <<UNIT
 [Unit]
 Description=Vigie - le Garde (veille du marche et du compte Binance en lecture seule, alertes Telegram)
 After=network-online.target
@@ -60,6 +63,24 @@ ProtectHome=true
 PrivateTmp=true
 ReadWritePaths=$DATA
 MemoryMax=300M
+UMask=0077
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+ProtectProc=invisible
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+RestrictNamespaces=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+LockPersonality=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
 
 [Install]
 WantedBy=multi-user.target
@@ -74,7 +95,11 @@ if systemctl is-active -q vigie-garde; then
   dire "Voir ce qu'il fait : sudo vigie-garde"
 else
   dire "Le Garde n'a pas démarré avec cette version."
-  if [ "$AVANT" = oui ]; then rm -rf "$APP"; mv "$APP.old" "$APP"; systemctl restart vigie-garde || true; dire "L'ancienne version a été remise en place."; fi
+  if [ "$AVANT" = oui ]; then
+    rm -rf "$APP"; mv "$APP.old" "$APP"
+    [ -f "$UNITE.old" ] && cp -p "$UNITE.old" "$UNITE" && systemctl daemon-reload
+    systemctl restart vigie-garde || true; dire "L'ancienne version a été remise en place."
+  fi
   dire "Détail : sudo journalctl -u vigie-garde -n 30"
   exit 1
 fi

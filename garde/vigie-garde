@@ -17,7 +17,7 @@ case "${1:-etat}" in
     if systemctl is-active -q vigie-garde; then echo "Le Garde a redémarré avec ces réglages."; else echo "Le Garde n'a pas redémarré : sudo vigie-garde journal"; fi ;;
   test) garde --test ;;
   journal) journalctl -u vigie-garde -n "${2:-40}" --no-pager -o cat ;;
-  maj) curl -fsSL --retry 3 https://raw.githubusercontent.com/DenisSilvestre23/vigie/main/garde/installer.sh -o /tmp/vigie-installer.sh && bash /tmp/vigie-installer.sh ;;
+  maj) F="$(mktemp)"; curl -fsSL --retry 3 https://raw.githubusercontent.com/DenisSilvestre23/vigie/main/garde/installer.sh -o "$F" && bash "$F"; R=$?; rm -f "$F"; exit $R ;;
   etat)
     if systemctl is-active -q vigie-garde; then echo "Le Garde tourne."; else echo "Le Garde est arrêté."; fi
     journalctl -u vigie-garde -n 12 --no-pager -o cat ;;

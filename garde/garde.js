@@ -4,6 +4,7 @@
    Sans clé Binance : il veille sur le marché (point du matin, cryptos suivies, grandes annonces).
    Avec une clé Binance en LECTURE SEULE : il surveille aussi les positions du compte.
    Il ne peut ni passer d'ordre ni déplacer d'argent : il n'appelle que des lectures.
+   Il vérifie lui-même que sa clé ne sait rien faire d'autre que lire, et la retire de la machine si ce n'est plus le cas.
 
    node garde.js             tourne en continu
    node garde.js --config    règle Telegram, la clé Binance et les cryptos suivies (questions à l'écran)
@@ -32,10 +33,12 @@ function createGarde(o) {
   const now = o.now || (() => Date.now());
   const tgBase = o.telegramBase || 'https://api.telegram.org', ghBase = o.githubBase || 'https://api.github.com';
   const statePath = o.statePath || path.join(__dirname, 'etat.json');
-  const log = o.log || ((...a) => console.log(new Date().toISOString().slice(0, 19).replace('T', ' '), ...a));
+  const hide = x => [cfg.binanceSecret, cfg.binanceKey, cfg.telegramToken, cfg.githubToken].filter(k => k && String(k).length >= 8).reduce((t, k) => t.split(String(k)).join('•••'), String(x));
+  const out = o.log || ((...a) => console.log(new Date().toISOString().slice(0, 19).replace('T', ' '), ...a));
+  const log = (...a) => out(...a.map(hide));          // un secret ne peut pas se retrouver dans le journal, même par accident
   const opts = { maxLoss: cfg.maxLoss, usualSize: cfg.usualSize, profile: cfg.profile || null, timezone: cfg.timezone };
   const creds = { key: cfg.binanceKey, sign: async qs => crypto.createHmac('sha256', cfg.binanceSecret).update(qs).digest('hex') };
-  const hasKey = !!(cfg.binanceKey && cfg.binanceSecret), canTalk = !!(cfg.telegramToken && cfg.telegramChat);
+  let hasKey = !!(cfg.binanceKey && cfg.binanceSecret); const canTalk = !!(cfg.telegramToken && cfg.telegramChat);
   const favs = (Array.isArray(cfg.favoris) ? cfg.favoris : []).map(symOf).filter(Boolean).slice(0, 10);
   let st = { alerts: {}, positions: {}, briefDay: null, eveningDay: null, weekKey: null, downSince: null, downTold: false, keyTold: false, tgOffset: 0,
     watch: {}, watchAt: 0, sigAt: {}, sigDay: null, sigN: 0, macro: {} };
@@ -51,7 +54,7 @@ function createGarde(o) {
   // Sans Telegram, le message est écrit dans le journal : on voit ce que le Garde aurait envoyé.
   async function say(text) {
     if (!canTalk) { log('[message non envoyé, Telegram pas encore réglé]\n' + clean(text)); return true; }
-    try { await tg('sendMessage', { chat_id: cfg.telegramChat, text: clean(text), disable_web_page_preview: true }); return true; }
+    try { await tg('sendMessage', { chat_id: cfg.telegramChat, text: hide(clean(text)), disable_web_page_preview: true }); return true; }
     catch (e) { log('message non envoyé :', e.message); return false; }
   }
   function local(t) {
@@ -65,6 +68,32 @@ function createGarde(o) {
   async function analyse(sym) {
     const c = cache[sym]; if (c && now() - c.t < 55000) return c.a;
     const a = V.analyze(await D.load(sym, { light: true }), opts); cache[sym] = { t: now(), a }; return a;
+  }
+  // La clé du Garde ne doit savoir faire qu'une chose : lire. Vérifié au démarrage, à chaque nouvelle clé, puis une fois par jour.
+  // Si elle peut trader, retirer ou transférer, elle est retirée de la machine et la lecture du compte s'arrête.
+  const keyId = () => crypto.createHash('sha256').update(String(cfg.binanceKey)).digest('hex').slice(0, 12);
+  async function checkKey(t) {
+    if (!hasKey) return null;
+    const fresh = st.rightsKey === keyId();
+    if (fresh && t - (st.rightsAt || 0) < 24 * HOUR - MIN) return null;
+    if (fresh && t - (st.rightsTry || 0) < HOUR - MIN) return null;
+    st.rightsTry = t; if (!fresh) { st.rightsKey = keyId(); st.rightsAt = 0; st.rightsOther = ''; }
+    let r; try { r = await A.rights(creds); } catch (e) { r = { known: false, can: [], other: [] }; }
+    if (!r.known) { log('clé : droits pas encore vérifiés (Binance n\'a pas répondu), nouvel essai dans une heure.'); return r; }
+    st.rightsAt = t;
+    if (r.can.length) {
+      const quoi = r.can.join(', ');
+      hasKey = false; cfg.binanceKey = ''; cfg.binanceSecret = '';
+      let efface = false;
+      if (o.configPath) try { const c = JSON.parse(fs.readFileSync(o.configPath, 'utf8')); delete c.binanceKey; delete c.binanceSecret; fs.writeFileSync(o.configPath, JSON.stringify(c, null, 2) + '\n', { mode: 0o600 }); efface = true; } catch (e) { log('clé : réglages non réécrits :', e.message); }
+      log(`clé : elle autorise ${quoi}. ${efface ? 'Retirée de la machine.' : 'Je ne m\'en sers plus.'}`);
+      await say(`${ICON.rouge} Ta clé Binance n'est pas en lecture seule : elle autorise ${quoi}.\n${efface ? 'Je l\'ai retirée de la machine' : 'Je ne m\'en sers plus'} et j'arrête de lire ton compte.\nDans Binance, supprime cette clé, crée-en une nouvelle avec la seule case « Activer la lecture », puis relance « sudo vigie-garde config ».`);
+    } else if (r.other && r.other.length && st.rightsOther !== r.other.join(',')) {
+      st.rightsOther = r.other.join(',');
+      log('clé : Binance signale un droit que je ne connais pas :', st.rightsOther);
+      await say(`${ICON.orange} Binance signale sur ta clé un droit que je ne connais pas (${st.rightsOther}). Vérifie dans Binance, à « Gestion des API », que la seule case cochée est « Activer la lecture ».`);
+    }
+    return r;
   }
   async function read() {
     const snap = await A.snapshot(creds), an = {};
@@ -181,7 +210,8 @@ function createGarde(o) {
     const t = now(), lo = local(t), out = [];
     if (canTalk && !listening) await commands(0).catch(e => log('commandes Telegram :', e.message));
 
-    // 1. Le compte, si une clé est réglée
+    // 1. Le compte, si une clé est réglée (et seulement si elle ne sait que lire)
+    await checkKey(t).catch(e => log('clé :', e.message));
     let res = null, error = null;
     if (hasKey) {
       let r = null;
@@ -281,7 +311,7 @@ function createGarde(o) {
     }
     if (ups && ups.length) save();
   }
-  return { tick, listen, commands, read, say, summary, tg, cfg, favs, hasKey, canTalk, analyse, analyseText, marketText, bilanText, state: () => st };
+  return { tick, listen, commands, read, say, summary, tg, cfg, favs, get hasKey() { return hasKey; }, canTalk, checkKey, hide, rights: () => A.rights(creds), analyse, analyseText, marketText, bilanText, state: () => st };
 }
 
 // ---------- réglage guidé ----------
@@ -317,23 +347,36 @@ async function configure(file) {
         if (last) { chat = last.message.chat; await tg(token, 'getUpdates', { offset: last.update_id + 1, timeout: 0 }).catch(() => {}); }      // ce message est traité : le Garde n'y répondra pas une seconde fois
         else await new Promise(r => setTimeout(r, 3000));
       }
+      const qui = chat ? [chat.first_name, chat.last_name].filter(Boolean).join(' ') + (chat.username ? ' (@' + chat.username + ')' : '') : '';
+      if (chat && !/^o/i.test(await ask(`   Message reçu de : ${qui || 'sans nom'}. Est-ce bien la bonne personne ? (o/n) : `))) { chat = null; console.log('   Conversation refusée : rien n\'a été enregistré.'); }
+      else if (!chat) console.log('   Aucun message reçu : Telegram n\'a pas été modifié. Relance le réglage quand tu veux.');
       if (chat) {
         cfg.telegramToken = token; cfg.telegramChat = String(chat.id); write();
         await tg(token, 'sendMessage', { chat_id: chat.id, text: 'Le Garde de Vigie est relié à cette conversation. Envoie /aide pour voir ce qu\'il sait faire.' }).catch(() => {});
-        console.log(`   Conversation trouvée (${chat.first_name || 'sans nom'}). Un message de confirmation vient de partir.`);
-      } else console.log('   Aucun message reçu : Telegram n\'a pas été modifié. Relance le réglage quand tu veux.');
+        console.log('   Conversation enregistrée. Un message de confirmation vient de partir.');
+      }
     } catch (e) { console.log(`   Telegram refuse ce jeton (${e.message}). Rien n'a été modifié.`); }
   }
 
   console.log(`\n2. Compte Binance en lecture seule ${cfg.binanceKey ? '(déjà réglé)' : '(pas encore réglé)'}`);
   console.log('   La clé doit avoir pour seule permission « Activer la lecture ». Jamais « Trading », jamais « Retraits ».');
+  console.log('   Le mieux : une clé créée rien que pour le Garde (pas celle du téléphone), que Binance limite à l\'adresse de cette machine.');
+  let ip = ''; try { const r = await fetch(process.env.VIGIE_IP_URL || 'https://checkip.amazonaws.com', { signal: AbortSignal.timeout(4000) }); const x = (await r.text()).trim(); if (/^\d{1,3}(\.\d{1,3}){3}$/.test(x)) ip = x; } catch (e) { /* adresse inconnue : on s'en passe */ }
+  if (ip) console.log(`   Adresse de cette machine, à coller dans Binance à « Restreindre l'accès aux adresses IP de confiance » : ${ip}`);
   const key = await ask('   Clé API : ');
   if (key) {
     const secret = await ask('   Clé secrète (la saisie reste cachée) : ', true);
     try {
-      const snap = await A.snapshot({ key, sign: async qs => crypto.createHmac('sha256', secret).update(qs).digest('hex') });
-      cfg.binanceKey = key; cfg.binanceSecret = secret; write();
-      console.log(`   Compte lu : ${plur(snap.positions.length, 'position')} ouverte${snap.positions.length > 1 ? 's' : ''}.`);
+      const c = { key, sign: async qs => crypto.createHmac('sha256', secret).update(qs).digest('hex') };
+      const snap = await A.snapshot(c), r = await A.rights(c);
+      if (r.can.length) console.log(`   Cette clé autorise ${r.can.join(', ')} : je refuse de l'enregistrer.\n   Dans Binance, supprime-la et crée-en une nouvelle avec la seule case « Activer la lecture ».`);
+      else {
+        cfg.binanceKey = key; cfg.binanceSecret = secret; write();
+        console.log(`   Compte lu : ${plur(snap.positions.length, 'position')} ouverte${snap.positions.length > 1 ? 's' : ''}.`);
+        console.log(r.known ? '   Droits vérifiés auprès de Binance : lecture seule.' : '   Droits pas encore vérifiés (Binance n\'a pas répondu) : le Garde le fera au démarrage.');
+        if (r.ipRestrict === true) console.log('   Clé limitée à des adresses de confiance : même volée, elle ne servirait à rien ailleurs.');
+        else if (r.ipRestrict === false) console.log(`   Conseil : dans Binance, limite cette clé à l'adresse de cette machine${ip ? ' (' + ip + ')' : ''}. Volée, elle ne servirait alors à rien ailleurs.`);
+      }
     } catch (e) { console.log(`   Lecture impossible : ${e.message}\n   La clé n'a pas été enregistrée.`); }
   }
 
@@ -381,19 +424,27 @@ async function main() {
   const file = process.env.VIGIE_CONFIG || path.join(__dirname, 'config.json');
   if (process.env.VIGIE_BASE) globalThis.VIGIE_BASE = process.env.VIGIE_BASE;            // réservé aux tests
   if (process.env.VIGIE_VEILLE) globalThis.VIGIE_VEILLE = process.env.VIGIE_VEILLE;
+  if (process.env.VIGIE_SPOT) globalThis.VIGIE_SPOT = process.env.VIGIE_SPOT;
   const arg = process.argv[2];
   if (arg === '--autotest') return autotest();
   if (arg === '--config') return configure(file);
   let config = {};
   if (fs.existsSync(file)) config = JSON.parse(fs.readFileSync(file, 'utf8'));
   else console.log('Pas encore de réglages : le Garde veille sur le marché avec ses réglages de départ, sans rien envoyer.');
-  const g = createGarde({ config, telegramBase: process.env.VIGIE_TELEGRAM_BASE, githubBase: process.env.VIGIE_GITHUB_BASE, statePath: process.env.VIGIE_STATE });
+  const g = createGarde({ config, configPath: file, telegramBase: process.env.VIGIE_TELEGRAM_BASE, githubBase: process.env.VIGIE_GITHUB_BASE, statePath: process.env.VIGIE_STATE });
   if (arg === '--test') {
     let ok = true;
     try { const L = await g.marketText(Date.now()); if (!L.some(x => x.startsWith('•'))) throw new Error('aucune crypto lue'); console.log('1. Marché : lecture réussie.\n' + clean(L.join('\n'))); }
     catch (e) { ok = false; console.log('1. Marché : lecture impossible (' + e.message + ')'); }
     let compte = '';
-    if (g.hasKey) { try { compte = clean(g.summary((await g.read()).res, 'État de ton compte.')); console.log('\n2. Compte Binance : lecture réussie.\n' + compte); } catch (e) { ok = false; console.log('\n2. Compte Binance : lecture impossible. ' + e.message); } }
+    if (g.hasKey) {
+      try { compte = clean(g.summary((await g.read()).res, 'État de ton compte.')); console.log('\n2. Compte Binance : lecture réussie.\n' + compte); } catch (e) { ok = false; console.log('\n2. Compte Binance : lecture impossible. ' + e.message); }
+      try {
+        const r = await g.rights();
+        if (r.can.length) { ok = false; console.log(`   Droits de la clé : ELLE AUTORISE ${r.can.join(', ')}. Supprime-la dans Binance et recrée-la en lecture seule.`); }
+        else console.log('   Droits de la clé : ' + (r.known ? 'lecture seule, vérifié auprès de Binance' : 'pas pu vérifier pour l\'instant') + (r.ipRestrict === true ? ', limitée à des adresses de confiance.' : r.ipRestrict === false ? ', utilisable depuis n\'importe quelle adresse (conseil : la limiter à cette machine).' : '.'));
+      } catch (e) { console.log('   Droits de la clé : pas pu vérifier (' + e.message + ').'); }
+    }
     else console.log('\n2. Compte Binance : pas encore branché.');
     if (g.canTalk) { const sent = await g.say('Essai du Garde : la connexion à Telegram fonctionne.' + (compte ? '\n\n' + compte : '')); if (!sent) ok = false; console.log('\n3. Telegram : ' + (sent ? 'message d\'essai envoyé.' : 'le message n\'est pas parti, vérifie le jeton et la conversation.')); }
     else console.log('\n3. Telegram : pas encore réglé.');
@@ -403,7 +454,7 @@ async function main() {
   console.log(`Garde démarré. Un passage toutes les ${g.cfg.everySeconds} secondes. Compte Binance : ${g.hasKey ? 'branché' : 'pas encore branché'}. Telegram : ${g.canTalk ? 'réglé' : 'pas encore réglé'}. Cryptos suivies : ${g.favs.map(F.coin).join(', ') || 'aucune'}. Lancement de la veille : ${g.cfg.githubToken ? 'par le Garde' : 'par GitHub seul'}.`);
   if (g.canTalk) g.listen();
   for (;;) {
-    try { await g.tick(); } catch (e) { console.error(new Date().toISOString(), 'erreur inattendue :', e.message); }
+    try { await g.tick(); } catch (e) { console.error(new Date().toISOString(), 'erreur inattendue :', g.hide(e.message)); }
     await new Promise(r => setTimeout(r, g.cfg.everySeconds * 1000));
   }
 }
