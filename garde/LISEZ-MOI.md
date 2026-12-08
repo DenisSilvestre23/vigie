@@ -26,6 +26,8 @@ Il pose les questions une par une. Entrée sans rien taper garde le réglage en 
 2. **Binance.** Créer une clé avec la seule permission « Activer la lecture ». Jamais « Trading », jamais « Retraits ». Coller la clé API puis la clé secrète.
 3. **Cryptos suivies**, perte maximale par trade, taille habituelle.
 
+4. **Lancement de la veille, facultatif.** Si la tâche programmée de GitHub ne part pas toute seule, le Garde peut la lancer toutes les deux heures. Il lui faut un jeton GitHub « fine-grained » limité au seul dépôt vigie, avec la permission « Actions : lecture et écriture ». Ce jeton ne peut rien faire d'autre.
+
 Les secrets sont rangés dans `/var/lib/vigie-garde/config.json`, lisible par le seul compte `vigie`.
 
 ## Au quotidien

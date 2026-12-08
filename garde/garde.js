@@ -22,7 +22,7 @@ const clean = s => String(s).replace(/ /g, ' ');
 const HOUR = 3600000, MIN = 60000;
 const DEFAULTS = { binanceKey: '', binanceSecret: '', telegramToken: '', telegramChat: '', favoris: ['BTC', 'ETH', 'SOL'],
   maxLoss: 150, usualSize: 10000, briefAt: '07:30', eveningAt: '22:30', weeklyAt: '18:00', timezone: 'Europe/Zurich',
-  everySeconds: 60, watchMinutes: 5, remindHours: 2, signaux: true, maxSignaux: 4, quiet: ['23:00', '07:00'], mood: true };
+  everySeconds: 60, watchMinutes: 5, remindHours: 2, signaux: true, maxSignaux: 4, quiet: ['23:00', '07:00'], mood: true, githubToken: '', githubRepo: 'DenisSilvestre23/vigie' };
 const symOf = s => { s = String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); return !s ? '' : /USDT$/.test(s) ? s : s + 'USDT'; };
 const signe = x => (Math.round(x) >= 0 ? '+' : '−') + F.fr(Math.abs(Math.round(x)), 0) + ' $';          // au dollar près, pour les bilans
 const plur = (n, mot) => `${n} ${mot}${n > 1 ? 's' : ''}`;
@@ -30,7 +30,7 @@ const plur = (n, mot) => `${n} ${mot}${n > 1 ? 's' : ''}`;
 function createGarde(o) {
   const cfg = Object.assign({}, DEFAULTS, o.config);
   const now = o.now || (() => Date.now());
-  const tgBase = o.telegramBase || 'https://api.telegram.org';
+  const tgBase = o.telegramBase || 'https://api.telegram.org', ghBase = o.githubBase || 'https://api.github.com';
   const statePath = o.statePath || path.join(__dirname, 'etat.json');
   const log = o.log || ((...a) => console.log(new Date().toISOString().slice(0, 19).replace('T', ' '), ...a));
   const opts = { maxLoss: cfg.maxLoss, usualSize: cfg.usualSize, profile: cfg.profile || null, timezone: cfg.timezone };
@@ -164,6 +164,18 @@ function createGarde(o) {
     return L.join('\n');
   }
 
+  // Avec un jeton GitHub limité au dépôt de Vigie, le Garde lance lui-même la veille (calendrier, actualités) toutes les deux heures,
+  // sans dépendre de l'horloge de GitHub. Le jeton ne sert qu'à cela.
+  async function declencher(t) {
+    if (!cfg.githubToken || t - (st.veilleAt || 0) < 2 * HOUR - MIN) return;
+    st.veilleAt = t;
+    try {
+      const r = await fetch(`${ghBase}/repos/${cfg.githubRepo}/actions/workflows/veille.yml/dispatches`, { method: 'POST', headers: { authorization: 'Bearer ' + cfg.githubToken, accept: 'application/vnd.github+json', 'content-type': 'application/json', 'user-agent': 'vigie-garde' }, body: JSON.stringify({ ref: 'main' }) });
+      if (r.status === 204) { if (st.veilleKo) log('veille : de nouveau lancée normalement.'); st.veilleKo = false; }
+      else if (!st.veilleKo) { st.veilleKo = true; log(`veille : GitHub refuse le lancement (réponse ${r.status}). Le jeton est peut-être expiré : sudo vigie-garde config`); }
+    } catch (e) { log('veille : lancement impossible (' + e.message + ')'); }
+  }
+
   // ---------- un passage ----------
   async function tick() {
     const t = now(), lo = local(t), out = [];
@@ -210,6 +222,7 @@ function createGarde(o) {
     }
 
     // 2. Le marché : grandes annonces, puis les cryptos suivies toutes les quelques minutes
+    await declencher(t);
     const m = await macro(t).catch(e => { log('calendrier :', e.message); return { cal: [], out: [] }; });
     m.out.forEach(x => out.push(x));
     if (favs.length && t - st.watchAt >= cfg.watchMinutes * MIN - 5000) (await watch(t, lo.hm, lo.day).catch(e => { log('veille :', e.message); return []; })).forEach(x => out.push(x));
@@ -220,6 +233,7 @@ function createGarde(o) {
       const L = [`Point du matin, ${F.jour(t, cfg.timezone)}.`].concat(await marketText(t).catch(() => []));
       const ag = agendaLines(m.cal, t, 18 * HOUR);
       if (ag.length) { L.push('Annonces américaines du jour :'); ag.forEach(x => L.push(x)); }
+      const cs = await D.calendarState().catch(() => ({ ok: true })); if (!cs.ok) L.push('Le calendrier des annonces n\'est plus à jour : vérifie-les toi-même aujourd\'hui.');
       if (res) { L.push(''); L.push(summary(res, 'Ton compte.')); }
       if (await say(L.join('\n'))) st.briefDay = lo.day;
     }
@@ -331,6 +345,17 @@ async function configure(file) {
   if (+loss > 0) cfg.maxLoss = Math.round(+loss);
   const size = await ask(`   Taille habituelle d'une position, en dollars [${cfg.usualSize || DEFAULTS.usualSize}] : `);
   if (+size > 0) cfg.usualSize = Math.round(+size);
+  console.log(`\n4. Lancement de la veille par le Garde, facultatif ${cfg.githubToken ? '(déjà réglé)' : '(pas réglé)'}`);
+  console.log('   Jeton GitHub « fine-grained » limité au seul dépôt vigie, permission « Actions : lecture et écriture ». Entrée pour passer.');
+  const gh = await ask('   Jeton (la saisie reste cachée) : ', true);
+  if (gh) {
+    const repo = cfg.githubRepo || DEFAULTS.githubRepo, ghBase = process.env.VIGIE_GITHUB_BASE || 'https://api.github.com';
+    try {
+      const r = await fetch(`${ghBase}/repos/${repo}/actions/workflows/veille.yml`, { headers: { authorization: 'Bearer ' + gh, accept: 'application/vnd.github+json', 'user-agent': 'vigie-garde' } });
+      if (r.status === 200) { cfg.githubToken = gh; console.log('   Jeton accepté : le Garde lancera la veille toutes les deux heures.'); }
+      else console.log(`   GitHub refuse ce jeton (réponse ${r.status}). Il n'a pas été enregistré.`);
+    } catch (e) { console.log(`   GitHub ne répond pas (${e.message}). Le jeton n'a pas été enregistré.`); }
+  }
   write(); rl.close();
   console.log('\nRéglages enregistrés. Redémarre le Garde pour qu\'il les prenne en compte (la commande « vigie-garde config » le fait toute seule).');
 }
@@ -362,7 +387,7 @@ async function main() {
   let config = {};
   if (fs.existsSync(file)) config = JSON.parse(fs.readFileSync(file, 'utf8'));
   else console.log('Pas encore de réglages : le Garde veille sur le marché avec ses réglages de départ, sans rien envoyer.');
-  const g = createGarde({ config, telegramBase: process.env.VIGIE_TELEGRAM_BASE, statePath: process.env.VIGIE_STATE });
+  const g = createGarde({ config, telegramBase: process.env.VIGIE_TELEGRAM_BASE, githubBase: process.env.VIGIE_GITHUB_BASE, statePath: process.env.VIGIE_STATE });
   if (arg === '--test') {
     let ok = true;
     try { const L = await g.marketText(Date.now()); if (!L.some(x => x.startsWith('•'))) throw new Error('aucune crypto lue'); console.log('1. Marché : lecture réussie.\n' + clean(L.join('\n'))); }
@@ -375,7 +400,7 @@ async function main() {
     if (!ok) process.exitCode = 1;
     return;
   }
-  console.log(`Garde démarré. Un passage toutes les ${g.cfg.everySeconds} secondes. Compte Binance : ${g.hasKey ? 'branché' : 'pas encore branché'}. Telegram : ${g.canTalk ? 'réglé' : 'pas encore réglé'}. Cryptos suivies : ${g.favs.map(F.coin).join(', ') || 'aucune'}.`);
+  console.log(`Garde démarré. Un passage toutes les ${g.cfg.everySeconds} secondes. Compte Binance : ${g.hasKey ? 'branché' : 'pas encore branché'}. Telegram : ${g.canTalk ? 'réglé' : 'pas encore réglé'}. Cryptos suivies : ${g.favs.map(F.coin).join(', ') || 'aucune'}. Lancement de la veille : ${g.cfg.githubToken ? 'par le Garde' : 'par GitHub seul'}.`);
   if (g.canTalk) g.listen();
   for (;;) {
     try { await g.tick(); } catch (e) { console.error(new Date().toISOString(), 'erreur inattendue :', e.message); }
