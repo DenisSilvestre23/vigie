@@ -1055,6 +1055,11 @@ async function calendar() {
   const v = await veille();
   return ((v && v.calendrier) || []).filter(e => e && isFinite(+e.t) && e.titre).map(e => ({ t: +e.t, titre: String(e.titre) })).sort((a, b) => a.t - b.t);
 }
+// Le calendrier est-il à jour ? Faux s'il n'a pas été relu depuis plus de trois jours, ou si la veille ne répond pas.
+async function calendarState() {
+  try { const v = await veille(), t = +(v && (v.calMaj || v.maj)) || 0; return { ok: t > 0 && Date.now() - t < 3 * 86400000, since: t }; }
+  catch (e) { return { ok: false, since: 0 }; }
+}
 // Actualités crypto en français (Cryptoast, Journal du Coin) : d'abord la veille, sinon le service gratuit rss2json.
 const FEEDS = [['Cryptoast', 'https://cryptoast.fr/feed/'], ['Journal du Coin', 'https://journalducoin.com/feed/']];
 function plain(s) { if (typeof DOMParser === 'undefined') return String(s || ''); const d = new DOMParser().parseFromString(String(s || ''), 'text/html'); return (d.body.textContent || '').trim(); }
@@ -1177,7 +1182,7 @@ async function quote(symbol) {
   return { price: +p.markPrice, time: +p.time };
 }
 
-root.VigieData = { load, symbols, quote, mood, news, newsFor, announcements, contract, calendar, veille, venues, context, liq };
+root.VigieData = { load, symbols, quote, mood, news, newsFor, announcements, contract, calendar, calendarState, veille, venues, context, liq };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 
 </script>
@@ -1289,14 +1294,14 @@ const store = {
   set(k, v) { try { localStorage.setItem('vigie.' + k, JSON.stringify(v)); } catch (e) { /* stockage indisponible : on continue sans */ } },
   del(k) { try { localStorage.removeItem('vigie.' + k); } catch (e) { /* idem */ } }
 };
-const VERSION = 'Version 4, du 8 décembre 2026';
+const VERSION = 'Version 4.1, du 8 décembre 2026';
 const FAVS = ['INJUSDT', 'NEARUSDT', 'SOLUSDT', 'HYPEUSDT', 'ARBUSDT', 'BTCUSDT', 'ETHUSDT'];
 const S = {
   tab: 'analyser', symbol: store.get('symbol', 'INJUSDT'), dir: store.get('dir', -1),
   favs: store.get('favs', FAVS), profile: store.get('profile', null),
   maxLoss: store.get('maxLoss', 150), usualSize: store.get('usualSize', null), hint: !store.get('hintSeen', false),
   a: null, loading: false, error: null, at: 0, tryAt: 0, live: null, liveOk: true, lastVerdict: null, fresh: false, coinNews: [],
-  open: {}, radar: [], radarAt: 0, radarLoading: false, radarErr: null, mood: null, news: null, cal: null, ctx: null,
+  open: {}, radar: [], radarAt: 0, radarLoading: false, radarErr: null, mood: null, news: null, cal: null, calState: null, ctx: null,
   sheet: false, list: null, listErr: null, q: '', note: null,
   g: { mode: store.get('key', null) ? 'live' : 'none', form: false, res: null, bal: null, err: null, loading: false, at: 0, tryAt: 0, stopsKnown: true, bilan: null, bilanAt: 0, bilanLoading: false, bilanErr: null }
 };
@@ -1470,6 +1475,8 @@ function viewMarche() {
   if (ag.length) h += `<section class="block ${h ? '' : 'first'}"><h3>Annonces américaines de la semaine</h3>
     <p class="lead">Elles font bouger tout le marché d'un coup. Évite d'ouvrir une position dans l'heure qui précède.</p>
     <ul class="agenda">${ag.map(e => `<li><span class="when">${esc(jourCourt(e.t))}<b>${F.heure(e.t)}</b></span><span>${esc(e.titre)}${e.t > now && e.t - now < 12 * 3600000 ? `<span class="soon">${dans(e.t - now)}</span>` : e.t <= now ? '<span class="soon">vient de tomber</span>' : ''}</span></li>`).join('')}</ul></section>`;
+  if (S.calState && !S.calState.ok) h += `<section class="block ${h ? '' : 'first'}">${ag.length ? '' : '<h3>Annonces américaines de la semaine</h3>'}
+    <p class="flag f-wait" role="alert">Le calendrier des annonces n'a pas pu être mis à jour${S.calState.since ? ' depuis le ' + esc(F.jour(S.calState.since).split(' ').slice(1).join(' ')) : ''}. Vigie ne peut pas te prévenir avant une annonce : vérifie-les toi-même avant de trader.</p></section>`;
   h += `<section class="block ${h ? '' : 'first'}"><h3>Tes cryptos, de la plus nette à la moins nette</h3>
     <p class="lead">Pour chacune, le sens le mieux noté en ce moment. Touche une ligne pour voir l'analyse.</p>`;
   if (S.radarErr && !S.radar.length) h += `<div class="msg" role="alert"><p>${esc(S.radarErr)}</p><button class="btn main" data-act="radar">Réessayer</button></div></section>`;
@@ -1668,6 +1675,7 @@ function extras() {
   D.mood().then(m => { S.mood = m; if (S.tab === 'marche') render(); }, () => {});
   D.news().then(n => { S.news = n; if (S.tab === 'marche') render(); }, () => {});
   D.calendar().then(c => { S.cal = c; if (S.tab === 'marche') render(); }, () => {});
+  D.calendarState().then(c => { S.calState = c; if (S.tab === 'marche') render(); });
   D.context().then(c => { S.ctx = c; if (S.tab === 'marche') render(); }, () => {});
   if (!S.list) D.symbols().then(l => { S.list = l; if (S.tab === 'marche') render(); }, () => {});
 }
