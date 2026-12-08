@@ -6,11 +6,19 @@ Aide au trading de contrats perpétuels sur Binance, pour téléphone. Vigie lit
 
 | Dossier | Contenu |
 |---|---|
-| `index.html` | L'appli entière, en un seul fichier |
+| `index.html` | L'appli entière, en un seul fichier (plus `bricolage-grotesque.woff2`, la police des titres, sous licence OFL) |
 | `garde/` | Le Garde : le programme qui veille jour et nuit et écrit sur Telegram (voir `garde/LISEZ-MOI.md`) |
 | `outils/`, `donnees/` | La veille : toutes les deux heures, GitHub relève le calendrier des annonces américaines et les actualités, que l'appli lit ensuite |
 
 Aucune donnée personnelle dans ce dépôt. Les clés Binance utilisées sont en lecture seule et restent sur le téléphone ou sur la machine du Garde.
+
+## Sécurité
+
+- **Lecture seule, vérifiée.** Avant de garder une clé, l'appli et le Garde vérifient qu'elle ne peut pas passer d'ordre. Une clé qui peut trader, retirer ou transférer est refusée, et effacée si elle reçoit ces droits plus tard. Le Garde relit chaque jour auprès de Binance la liste exacte des droits de sa clé.
+- **Clé secrète illisible.** Dans le téléphone, elle est confiée au navigateur sous une forme non extractible : l'appli peut signer une demande, personne ne peut relire la clé. Elle n'est envoyée qu'à Binance, jamais ailleurs.
+- **Page verrouillée.** Seuls les scripts de Vigie, reconnus à leur empreinte, peuvent s'exécuter ; la page ne peut parler qu'aux sources listées plus bas ; aucune ressource ne vient d'un autre site ; l'appli refuse de s'afficher dans une autre page.
+- **Aucun ordre possible.** Ni l'appli ni le Garde ne contiennent d'appel capable de passer un ordre ou de déplacer de l'argent. La vérification des droits passe par l'adresse de test de Binance, où rien n'est jamais exécuté.
+- **Ce qui reste entre tes mains** : ne cocher que « Activer la lecture » en créant la clé, protéger les comptes Binance, GitHub et Telegram par une double authentification, et n'ouvrir Vigie que depuis son adresse officielle.
 
 Sources, toutes gratuites et sans compte : Binance, Bybit, OKX, Hyperliquid, Deribit, Coinbase, alternative.me, CoinGecko, DefiLlama, Forex Factory, Cryptoast, Journal du Coin.
 
