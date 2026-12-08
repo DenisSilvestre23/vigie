@@ -11,7 +11,7 @@ const NBSP = decodeURIComponent('%C2%A0');   // espace insécable
 
 function fr(n, dec) {                       // 12345.678 -> "12 345.68" : point décimal, comme sur Binance
   if (!isFinite(n)) return '–';
-  const neg = n < 0; const s = Math.abs(n).toFixed(dec);
+  const s = Math.abs(n).toFixed(dec), neg = n < 0 && +s !== 0;          // pas de « −0 » : un nombre arrondi à zéro s'écrit sans signe
   const [i, d] = s.split('.');
   const g = i.replace(/\B(?=(\d{3})+(?!\d))/g, NBSP);
   return (neg ? '−' : '') + g + (d ? '.' + d : '');
@@ -22,7 +22,7 @@ function fmtPrice(p) {
   const dec = a >= 10000 ? 0 : a >= 1000 ? 1 : a >= 10 ? 2 : a >= 1 ? 3 : a >= 0.1 ? 4 : a >= 0.01 ? 5 : a >= 0.001 ? 6 : 8;
   return fr(p, dec);
 }
-const fmtPct = (x, dec) => (x > 0 ? '+' : '') + fr(x * 100, dec == null ? 1 : dec) + NBSP + '%';
+const fmtPct = (x, dec) => { const d = dec == null ? 1 : dec; return (+(x * 100).toFixed(d) > 0 ? '+' : '') + fr(x * 100, d) + NBSP + '%'; };
 const fmtAbsPct = (x, dec) => fr(Math.abs(x) * 100, dec == null ? 1 : dec) + NBSP + '%';
 function fmtUsd(x) {
   const a = Math.abs(x);
