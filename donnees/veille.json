@@ -1,5 +1,6 @@
 {
- "maj": 1796715784117,
+ "maj": 1796734003340,
+ "calMaj": 1796734003340,
  "calendrier": [
   {
    "t": 1796842800000,
@@ -15,6 +16,36 @@
   }
  ],
  "actus": [
+  {
+   "title": "La communauté Bitcoin l'a rendu millionnaire pour le remercier",
+   "link": "https://cryptoast.fr/communaute-bitcoin-rendu-millionnaire-pour-remercier/",
+   "date": 1796727614000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Les développeurs Bitcoin répondent à la menace IA avec un nouveau type d'adresse",
+   "link": "https://cryptoast.fr/10-developpeurs-bitcoin-repondent-menace-ia-nouveau-type-adresse/",
+   "date": 1796725815000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Les validateurs de Bittensor et d’autre projets cryptos en danger après le hack de Latitude ?",
+   "link": "https://cryptoast.fr/hack-latitude-sh-validateurs-solana-bittensor-exposes/",
+   "date": 1796725435000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Bitcoin : quelles perspectives pour le BTC en cette fin d'année ?",
+   "link": "https://cryptoast.fr/bitcoin-quelles-perspectives-pour-le-btc-en-cette-fin-dannee/",
+   "date": 1796724053000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Épargne Bitcoin : StackinSat décroche l'agrément MiCA et lance sa V2",
+   "link": "https://cryptoast.fr/epargne-bitcoin-stackinsat-decroche-lagrement-mica-et-lance-sa-v2/",
+   "date": 1796720409000,
+   "source": "Cryptoast"
+  },
   {
    "title": "BlackRock s'engage pour la défense de Bitcoin",
    "link": "https://cryptoast.fr/blackrock-engage-pour-defense-bitcoin/",
@@ -112,40 +143,10 @@
    "source": "Cryptoast"
   },
   {
-   "title": "Bitcoin : Saylor réclame le gel des BTC de Satoshi Nakamoto - Vers une nouvelle crise de gouvernance ?",
-   "link": "https://cryptoast.fr/bitcoin-saylor-reclame-gel-btc-satoshi-nakamoto-vers-nouvelle-crise-gouvernance/",
-   "date": 1796472042000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "Les bitcoins de Satoshi Nakamoto ont-ils vraiment bougé ?",
-   "link": "https://cryptoast.fr/bitcoins-satoshi-nakamoto-ont-ils-bouge/",
-   "date": 1796470293000,
-   "source": "Cryptoast"
-  },
-  {
    "title": "Bitcoin sous les 50 000 dollars pour la première fois depuis 2024, puis sous 44 000 dans la nuit",
    "link": "https://journalducoin.com/actualites/bitcoin-sous-50000-dollars-premiere-depuis-2024-nuit-44000/",
    "date": 1796470200000,
    "source": "Journal du Coin"
-  },
-  {
-   "title": "ETF Bitcoin spot : plus de 1,25 milliard de dollars de sorties en deux jours",
-   "link": "https://cryptoast.fr/etf-bitcoin-spot-125-milliard-dollars-sorties/",
-   "date": 1796468448000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "Bitcoin : qui a lancé cette rumeur P=BQP qui vient de faire trembler la crypto ?",
-   "link": "https://cryptoast.fr/bitcoin-qui-lance-rumeur-pbqp-vient-faire-trembler-crypto/",
-   "date": 1796464833000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "Bitcoin à 40 000 dollars : cette fois-ci, c'est vraiment fini !",
-   "link": "https://cryptoast.fr/bitcoin-fin-ia-informatique-quantique-cryptographie/",
-   "date": 1796423041000,
-   "source": "Cryptoast"
   },
   {
    "title": "Post-quantique : la NSA presse le pas après des découvertes d’IA, le secteur crypto relativise",
@@ -198,10 +199,10 @@
  ],
  "marche": {
   "stables": {
-   "t": 1796715784117,
+   "t": 1796734003340,
    "total": 279400000000,
-   "chg7": -0.0013,
-   "chg30": -0.0373
+   "chg7": -0.0012,
+   "chg30": -0.0372
   }
  }
 }
