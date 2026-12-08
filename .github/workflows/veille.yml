@@ -19,7 +19,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      # Outil de GitHub figé à une version précise (v4.4.0) : une modification ultérieure de l'outil ne peut pas s'inviter ici.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - name: Lire les sources
         run: node outils/veille.mjs
       - name: Enregistrer si quelque chose a changé
