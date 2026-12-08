@@ -36,10 +36,16 @@ function btcKlines() {
 }
 
 // Rassemble tout ce dont le moteur a besoin pour une crypto.
+// Deux sources n'entrent pas dans la note : les annonces de Binance et le financement sur les autres plateformes.
+// Avec « defer », l'analyse ne les attend pas : elles arrivent ensuite par « later » (une promesse de { ann, venues })
+// et complètent l'affichage. Sans « defer » (le Garde), tout est attendu comme avant.
 async function load(symbol, opt) {
   opt = opt || {};
   const isBtc = symbol === 'BTCUSDT';
   const q = '?symbol=' + symbol;
+  const extra = opt.light ? null : opt.defer ? { ann: soft(annFor(symbol)), venues: soft(venues(symbol)) }
+    : { ann: soft(within(annFor(symbol), 2000)), venues: soft(within(venues(symbol), 2500)) };
+  const now0 = extra && !opt.defer;
   const req = {
     k15: kl(symbol, '15m', 200), k1: kl(symbol, '1h', 300), k4: kl(symbol, '4h', 300), kd: kl(symbol, '1d', 200),
     btc: isBtc ? Promise.resolve(null) : btcKlines(),
@@ -52,9 +58,9 @@ async function load(symbol, opt) {
     t24: soft(get('/fapi/v1/ticker/24hr' + q)),
     book: opt.light ? Promise.resolve(null) : soft(get('/fapi/v1/depth' + q + '&limit=100')),
     contract: soft(within(contract(symbol), 2500)),          // au pire 2,5 s d'attente la première fois ; la réponse est gardée ensuite
-    ann: opt.light ? Promise.resolve(null) : soft(within(annFor(symbol), 2000)),
+    ann: now0 ? extra.ann : Promise.resolve(null),
     cal: soft(within(calendar(), 2000)),
-    venues: opt.light ? Promise.resolve(null) : soft(within(venues(symbol), 2500))
+    venues: now0 ? extra.venues : Promise.resolve(null)
   };
   const keys = Object.keys(req), vals = await Promise.all(keys.map(k => req[k])), r = {};
   keys.forEach((k, i) => { r[k] = vals[i]; });
@@ -68,7 +74,7 @@ async function load(symbol, opt) {
   else if (fh.length) funding = { last: +fh[fh.length - 1].fundingRate, intervalH };
   const t24 = r.t24 && isFinite(+r.t24.quoteVolume) ? { chgPct: +r.t24.priceChangePercent, quoteVol: +r.t24.quoteVolume, high: +r.t24.highPrice, low: +r.t24.lowPrice, last: +r.t24.lastPrice } : null;
   const price = r.prem && +r.prem.markPrice > 0 ? +r.prem.markPrice : t24 && t24.last > 0 ? t24.last : null;
-  return {
+  const out = {
     symbol, now: r.prem && r.prem.time ? +r.prem.time : Date.now(), price,
     k: { '15m': r.k15, '1h': r.k1, '4h': r.k4, '1d': r.kd }, btc: r.btc,
     funding,
@@ -80,6 +86,8 @@ async function load(symbol, opt) {
     book: r.book && r.book.bids ? { bids: r.book.bids.map(x => [+x[0], +x[1]]), asks: r.book.asks.map(x => [+x[0], +x[1]]) } : null,
     contract: r.contract || null, ann: r.ann || [], cal: r.cal || [], venues: r.venues || []
   };
+  if (extra && opt.defer) out.later = Promise.all([extra.ann, extra.venues]).then(x => ({ ann: x[0] || [], venues: x[1] || [] }));
+  return out;
 }
 
 // ---------- sources annexes, toutes gratuites et sans clé. Chacune est facultative : si elle ne répond pas, l'appli s'en passe. ----------
@@ -98,14 +106,41 @@ async function ext(url, timeout) {
   finally { clearTimeout(to); }
 }
 // État des contrats chez Binance (un contrat qui va être retiré a une date de fin proche).
-function contracts() {
-  return cached('contracts', 12 * 3600000, async () => {
-    const j = await get('/fapi/v1/exchangeInfo', 12000), m = {};
-    for (const s of j.symbols || []) if (s.contractType === 'PERPETUAL') m[s.symbol] = { status: s.status, deliveryDate: +s.deliveryDate, onboardDate: +s.onboardDate };
+// La fiche complète de Binance pèse plus d'un mégaoctet. Vigie n'en garde que trois valeurs par contrat et les range dans
+// la mémoire du téléphone : moins de 3 heures, elle sert telle quelle ; jusqu'à 24 heures, elle sert tout de suite et se
+// rafraîchit quelques secondes plus tard, sans faire attendre l'analyse ; au-delà, ou la première fois, on attend Binance.
+const CT_FRESH = 3 * 3600000, CT_MAX = 24 * 3600000, CT_KEY = 'vigie.contrats';
+let ct = null, ctBusy = null, ctTimer = null;
+function ctStored() {
+  try { const s = JSON.parse(root.localStorage.getItem(CT_KEY)); if (s && typeof s.t === 'number' && s.t <= Date.now() && s.m && typeof s.m === 'object') return s; } catch (e) { /* pas de mémoire (le Garde) ou contenu illisible */ }
+  return null;
+}
+function ctRefresh() {
+  if (ctBusy) return ctBusy;
+  ctBusy = get('/fapi/v1/exchangeInfo', 12000).then(j => {
+    const m = {};
+    for (const s of j.symbols || []) if (s.contractType === 'PERPETUAL') m[s.symbol] = [s.status, +s.deliveryDate, +s.onboardDate];
+    ct = { t: Date.now(), m };
+    try { root.localStorage.setItem(CT_KEY, JSON.stringify(ct)); } catch (e) { /* mémoire pleine ou absente : on s'en passe */ }
     return m;
   });
+  const done = () => { ctBusy = null; }; ctBusy.then(done, done);
+  return ctBusy;
 }
-async function contract(symbol) { const m = await contracts(); return m[symbol] || null; }
+function contracts() {
+  if (!ct) ct = ctStored();
+  const age = ct ? Date.now() - ct.t : Infinity;
+  if (age < CT_FRESH) return Promise.resolve(ct.m);
+  if (age < CT_MAX) {
+    if (!ctBusy && !ctTimer) ctTimer = setTimeout(() => { ctTimer = null; ctRefresh().catch(() => {}); }, 3000);
+    return Promise.resolve(ct.m);
+  }
+  return ctRefresh();
+}
+async function contract(symbol) {
+  const x = (await contracts())[symbol];
+  return Array.isArray(x) ? { status: String(x[0]), deliveryDate: +x[1], onboardDate: +x[2] } : null;
+}
 // Annonces officielles de Binance (nouveaux contrats, retraits, maintenance).
 function announcements() {
   return cached('ann', 20 * 60000, async () => {
