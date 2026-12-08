@@ -1,6 +1,6 @@
 {
- "maj": 1796737606283,
- "calMaj": 1796737606283,
+ "maj": 1796761701638,
+ "calMaj": 1796761701638,
  "calendrier": [
   {
    "t": 1796842800000,
@@ -16,6 +16,30 @@
   }
  ],
  "actus": [
+  {
+   "title": "Qivalis annonce le lancement de son stablecoin en euro EURqi sur Ethereum en 2027",
+   "link": "https://cryptoast.fr/qivalis-lance-stablecoin-eurqi-ethereum-mica-euro/",
+   "date": 1796747216000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "« La tokenisation pourrait être la principale transformation des marchés depuis leur dématérialisation »",
+   "link": "https://cryptoast.fr/rapport-franco-allemand-tokenisation-finance-numerique/",
+   "date": 1796743657000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Investissements : 34% des Français prévoient l’achat d’actions, 12% détiennent déjà des cryptos (AMF)",
+   "link": "https://cryptoast.fr/amf-francais-actions-cryptos-arnaques-2026/",
+   "date": 1796740356000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Fed du 9 décembre : le scénario rêvé pour le Bitcoin ? L'analyse de Vincent Ganne",
+   "link": "https://cryptoast.fr/fed-du-9-decembre-le-scenario-reve-pour-le-bitcoin-lanalyse-de-vincent-ganne/",
+   "date": 1796737804000,
+   "source": "Cryptoast"
+  },
   {
    "title": "La communauté Bitcoin l'a rendu millionnaire pour le remercier",
    "link": "https://cryptoast.fr/communaute-bitcoin-rendu-millionnaire-pour-remercier/",
@@ -119,30 +143,6 @@
    "source": "Cryptoast"
   },
   {
-   "title": "Alerte de la NSA : ce que révèle le nouveau communiqué d’OpenAI et Anthropic",
-   "link": "https://cryptoast.fr/alerte-nsa-nouveau-communique-openai-anthropic-bitcoin/",
-   "date": 1796555096000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "Le site Brixhub, utilisé pour des cryptorapts, dans le viseur de la justice",
-   "link": "https://cryptoast.fr/brixhub-cryptorapts-trois-mises-en-examen/",
-   "date": 1796551936000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "EXCLUSIF - Le Journal du Coin vendu, l’acheteur serait lié à Clickout, qui promeut casinos et memecoins",
-   "link": "https://cryptoast.fr/exclusif-le-journal-du-coin-vendu-lacheteur-serait-lie-a-clickout-qui-promeut-casinos-et-memecoins/",
-   "date": 1796490455000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "Attaques quantiques : les développeurs de Bitcoin dévoilent leurs pistes techniques pour 2027",
-   "link": "https://cryptoast.fr/comment-proteger-bitcoin-contre-la-menace-quantique-les-pistes-etudiees-par-les-developpeurs/",
-   "date": 1796475638000,
-   "source": "Cryptoast"
-  },
-  {
    "title": "Bitcoin sous les 50 000 dollars pour la première fois depuis 2024, puis sous 44 000 dans la nuit",
    "link": "https://journalducoin.com/actualites/bitcoin-sous-50000-dollars-premiere-depuis-2024-nuit-44000/",
    "date": 1796470200000,
@@ -199,10 +199,10 @@
  ],
  "marche": {
   "stables": {
-   "t": 1796737606283,
-   "total": 279500000000,
-   "chg7": -0.0011,
-   "chg30": -0.0371
+   "t": 1796761701638,
+   "total": 279400000000,
+   "chg7": -0.0013,
+   "chg30": -0.0373
   }
  }
 }
