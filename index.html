@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-T0ude7wgKc0dlbOEXUiyNtdKqv8cB6D6uO0H/1Q/kks=' 'sha256-I7sr67Nmv0UT7ymq7e1wxceXlCSGO1x+K6nZtLYoPf8=' 'sha256-XKIIYzc2V/3wIsMI4UAonq7GVe1wtL8l7Dl4plbPsp0=' 'sha256-KnNS8MhNDwh2ls3aEkzEvTzUYVdJA6ypA49cCkLbvug='; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src https://fapi.binance.com wss://fstream.binance.com https://data-api.binance.vision https://www.binance.com/bapi/composite/v1/public/cms/ https://raw.githubusercontent.com/DenisSilvestre23/vigie/ https://api.bybit.com https://www.okx.com/api/v5/public/ https://api.hyperliquid.xyz https://www.deribit.com/api/v2/public/ https://api.exchange.coinbase.com https://api.alternative.me https://api.coingecko.com https://api.rss2json.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-T0ude7wgKc0dlbOEXUiyNtdKqv8cB6D6uO0H/1Q/kks=' 'sha256-I7sr67Nmv0UT7ymq7e1wxceXlCSGO1x+K6nZtLYoPf8=' 'sha256-XKIIYzc2V/3wIsMI4UAonq7GVe1wtL8l7Dl4plbPsp0=' 'sha256-JbEEDHRWR2C9+fCoNHb5P/723DkN1hC0A95WaAFvgj8='; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src https://fapi.binance.com wss://fstream.binance.com https://data-api.binance.vision https://www.binance.com/bapi/composite/v1/public/cms/ https://raw.githubusercontent.com/DenisSilvestre23/vigie/ https://api.bybit.com https://www.okx.com/api/v5/public/ https://api.hyperliquid.xyz https://www.deribit.com/api/v2/public/ https://api.exchange.coinbase.com https://api.alternative.me https://api.coingecko.com https://api.rss2json.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://fapi.binance.com" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1790,9 +1790,10 @@ async function radar() {
       catch (e) { if (my === radarSeq) S.radarErr = e.message; }
     }
   };
-  // 4 cryptos à la fois (2 auparavant). Mesuré sur le vrai Binance le 8 décembre 2026 : 7 cryptos en 0,6 à 1,3 s au lieu de 2,4 à 2,8 s ;
-  // au-delà de 4, Binance ne répond pas plus vite et la première ligne arrive plus tard.
-  await Promise.all(Array.from({ length: Math.min(4, queue.length) }, work));
+  // Jusqu'à 8 cryptos à la fois (2 auparavant). Mesuré sur le vrai Binance le 8 décembre 2026, 7 cryptos suivies :
+  // deux par deux 2,4 à 2,8 s ; quatre par quatre 0,6 à 1,9 s ; toutes ensemble 0,8 à 1,0 s, de façon régulière.
+  // Binance traite une vingtaine de demandes à la fois : le plus rapide est de tout lui envoyer d'un coup, sans temps mort.
+  await Promise.all(Array.from({ length: Math.min(8, queue.length) }, work));
   if (my !== radarSeq) return;
   if (fresh.length || first) S.radar = fresh;
   S.radarLoading = false; if (fresh.length) S.radarAt = Date.now(); render();
