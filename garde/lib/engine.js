@@ -360,33 +360,26 @@ function analyzeSide(d, ctx, opts) {
   if (x != null) crowdRisk += clamp(x / 3, 0, 1) * 15;
   crowdRisk = Math.round(clamp(crowdRisk, 0, 100));
 
-  // 4. Plan : stop, objectif, taille
-  const behind = acheter ? levels.sup : levels.res;      // où cacher le stop
+  // 4. Plan : stop, taille, sortie
   const ahead = acheter ? levels.res : levels.sup;       // obstacles sur le chemin
-  // Stop : derrière le premier niveau situé entre 0,7 et 1,6 fois le mouvement horaire moyen.
-  // (Dans l'historique rejoué, un trade parti de plus de 2 % dans le mauvais sens n'est jamais revenu sans passer par 4 % ou plus.)
-  const minD = 0.7 * A, maxD = 1.6 * A, buf = 0.15 * A;
-  let stop, stopWhy;
-  const lv = behind.find(l => l.dist >= minD);
-  if (lv && lv.dist <= maxD) { stop = lv.p - d * buf; stopWhy = `juste ${acheter ? 'sous' : 'au-dessus'} du ${lv.src} à ${fmtPrice(lv.p)}`; }
-  else { stop = price - d * 1.2 * A; stopWhy = `à 1,2 fois le mouvement horaire moyen (aucun niveau net à proximité)`; }
+  // Stop : à 2 fois le mouvement horaire moyen.
+  // (Rejeu d'un an sur 15 cryptos, décembre 2026 : le stop serré derrière le premier niveau sautait deux fois sur trois.
+  //  À 2 fois le mouvement, moins de sorties pour rien et un résultat positif sur les 4 trimestres ; le caler derrière un niveau n'apportait rien de plus.)
+  const stop = price - d * 2 * A, stopWhy = `à 2 fois le mouvement moyen d'une heure`;
   const risk = Math.abs(stop - price), stopPct = risk / price;
   const fee = 2 * (opts.feeRate != null ? opts.feeRate : 0.0005);
   const strong = ahead.filter(l => l.w >= 2);            // un simple creux horaire n'est pas un obstacle
   const first = strong[0] || null;
   const roomR = first ? first.dist / risk : Infinity;
-  const tLv = strong.find(l => l.dist >= 1.2 * risk);
-  const t1 = tLv ? tLv.p : price + d * 2 * risk;
-  const t1Why = tLv ? tLv.src : 'objectif théorique à 2 fois le risque (aucun niveau connu devant)';
-  const rr = Math.abs(t1 - price) / risk;
+  // Pas d'objectif de prix : dans le même rejeu, sortir au premier obstacle coupait les gagnants et rendait le plan perdant ;
+  // garder la position tant que le feu de son sens n'est pas rouge le rendait gagnant. Le premier obstacle reste un simple repère.
   const maxLoss = opts.maxLoss || 150, usual = opts.usualSize || 10000;
   const ideal = maxLoss / (stopPct + fee);
   const capped = ideal > usual;                         // jamais plus gros que sa taille habituelle
   const size = capped ? usual : ideal;
   const plan = {
-    entry: price, stop, stopPct, stopWhy, t1, t1Why, rr, roomR, size, capped, lossAtStop: size * (stopPct + fee), maxLoss,
-    usualSize: usual, usualLoss: usual * (stopPct + fee), fees: size * fee,
-    gainAtT1: size * (Math.abs(t1 - price) / price - fee)
+    entry: price, stop, stopPct, stopWhy, obst: first ? { p: first.p, src: first.src, r: roomR } : null, roomR, size, capped, lossAtStop: size * (stopPct + fee), maxLoss,
+    usualSize: usual, usualLoss: usual * (stopPct + fee), fees: size * fee
   };
   const obst = acheter ? 'résistance' : 'support';
   if (!first) push('room', 0, `Aucun niveau marquant devant : le prix est en terrain dégagé.`);
@@ -411,18 +404,21 @@ function analyzeSide(d, ctx, opts) {
     const st = ss && ss.n >= 8 ? ss : P.bySide[sideKey];
     const sur = ss && ss.n >= 8 ? ` sur ${sym}` : '';
     const mot = acheter ? 'achats' : 'ventes';
-    if (st && st.n >= 8) {
-      if (st.net < 0 && st.win < 0.4) push('profile', -4, `Dans ton historique, tes ${mot}${sur} perdent : ${Math.round(st.win * 100)}${NBSP}% de gagnants sur ${st.n} trades.`);
-      else if (st.net > 0 && st.win >= 0.5) push('profile', 3, `Dans ton historique, tes ${mot}${sur} gagnent : ${Math.round(st.win * 100)}${NBSP}% de gagnants sur ${st.n} trades.`);
+    if (st && st.n >= 8) {      // information seulement, sans point : un mois d'historique reflète surtout le sens du marché de ce mois-là
+      if (st.net < 0 && st.win < 0.4) push('profile', 0, `Dans ton historique, tes ${mot}${sur} perdent : ${Math.round(st.win * 100)}${NBSP}% de gagnants sur ${st.n} trades.`);
+      else if (st.net > 0 && st.win >= 0.5) push('profile', 0, `Dans ton historique, tes ${mot}${sur} gagnent : ${Math.round(st.win * 100)}${NBSP}% de gagnants sur ${st.n} trades.`);
     }
     if ((!sy || sy.n < 3) && P.rare && P.rare.net < 0) push('profile', -3, `Tu connais peu ${sym} : les cryptos que tu as tradées une ou deux fois t'ont coûté ${fmtUsd(Math.abs(P.rare.net))} au total.`);
   }
 
   // Note finale
-  const lim = { trend: [-25, 25], timing: [-5, 5], crowd: [-15, 10], room: [0, 0], liq: [-13, 0], profile: [-7, 3] };
+  const lim = { trend: [-25, 25], timing: [-5, 5], crowd: [-15, 10], room: [0, 0], liq: [-13, 0], profile: [-3, 0] };
   const pts = {}; let score = 50;
   for (const k of Object.keys(B)) { pts[k] = clamp(B[k].reduce((s, l) => s + l.pts, 0), lim[k][0], lim[k][1]); score += pts[k]; }
   if (a <= -0.5) score = Math.min(score, 40);
+  // Contre la tendance du jour, pas de feu vert. (Rejeu d'un an : ces feux verts-là perdaient sur les deux moitiés de l'année, les autres gagnaient.)
+  const jour = coin.tfs['1d'], contreJour = !!jour && d * jour.score <= -0.25, bride = contreJour && score > 60;
+  if (contreJour) score = Math.min(score, 60);
   if (vol != null && vol < 5e6) score = Math.min(score, 40);
   if (crowdRisk >= 75) score = Math.min(score, 55);
   if (leaving) score = Math.min(score, 40);                 // on n'ouvre pas de position sur un contrat qui ferme
@@ -431,11 +427,12 @@ function analyzeSide(d, ctx, opts) {
   score = Math.round(clamp(score, 0, 100));
   const verdict = score >= 65 ? 'vert' : score >= 45 ? 'orange' : 'rouge';
   let title, advice;
-  if (verdict === 'vert') { title = 'Conditions favorables'; advice = `Les conditions sont réunies pour un${acheter ? ' achat' : 'e vente'}. Tiens-toi au plan.`; }
+  if (verdict === 'vert') { title = 'Conditions favorables'; advice = `Les conditions sont réunies pour un${acheter ? ' achat' : 'e vente'}. Tiens-toi au plan, et laisse courir tant que le feu n'est pas rouge.`; }
   else if (waitMacro) { title = 'Annonce imminente'; advice = `Laisse passer l'annonce avant d'ouvrir un${acheter ? ' achat' : 'e vente'}.`; }
   else if (verdict === 'orange') {
-    title = pts.trend < 8 ? 'Pas de tendance nette' : pts.crowd <= -5 ? 'Camp surchargé' : pts.liq <= -9 ? 'Marché trop mince' : pts.liq <= -4 ? 'Volume moyen' : pts.timing <= -3 ? 'Bon sens, moment discutable' : 'Conditions moyennes';
-    advice = 'Attends un meilleur moment, ou divise ta taille par deux.';
+    title = bride ? 'Contre la tendance du jour' : pts.trend < 8 ? 'Pas de tendance nette' : pts.crowd <= -5 ? 'Camp surchargé' : pts.liq <= -9 ? 'Marché trop mince' : pts.liq <= -4 ? 'Volume moyen' : pts.timing <= -3 ? 'Bon sens, moment discutable' : 'Conditions moyennes';
+    advice = bride ? `Le court terme va dans ton sens, mais pas la tendance du jour : au mieux un ${acheter ? 'rebond' : 'repli'} passager. Attends que le jour se retourne, ou divise ta taille par deux.`
+      : 'Attends un meilleur moment, ou divise ta taille par deux.';
   } else { title = a <= -0.2 ? 'Contre la tendance' : 'Conditions défavorables'; advice = 'Rien ne presse : passe ton tour sur ce trade.'; }
   const all = [].concat(B.trend, B.timing, B.crowd, B.room, B.liq, B.profile);
   const reasons = all.filter(l => l.pts !== 0).sort((p, q) => Math.abs(q.pts) - Math.abs(p.pts)).slice(0, 3);
@@ -608,7 +605,7 @@ function assessPosition(pos, orders, a, opts) {
   if (a && a.ok) {
     const s = buy ? a.long : a.short; verdict = { score: s.score, verdict: s.verdict, title: s.title };
     if (a.events && a.events.some(e => e.code === 'delist')) add('rouge', 'delist', `${sym} : ${a.events.find(e => e.code === 'delist').text}`);
-    if (s.verdict === 'rouge' && s.align <= -0.2) add('orange', 'turn', `Le marché va maintenant contre ${de} ${sym} (${s.title.toLowerCase()}).`);
+    if (s.verdict === 'rouge') add('orange', 'turn', `Le feu est rouge pour ${de} ${sym} (${s.title.toLowerCase()}) : c'est le signal de sortie du plan.`);
     if (s.crowdRisk >= 60) add('orange', 'squeeze', `${sym} : risque élevé de retournement violent contre ${de}.`);
   }
   al.sort((x, y) => RANK[x.level] - RANK[y.level]);
