@@ -595,10 +595,14 @@ function assessPosition(pos, orders, a, opts) {
   else if (stop.loss < -2 * maxLoss) add('orange', 'farstop', `Ton stop sur ${sym} te coûterait ${fmtUsd(Math.abs(stop.loss))}, plus du double de ta limite de ${fmtUsd(maxLoss)}.`);
   if (pos.pnl <= -2 * maxLoss) add('rouge', 'loss2', `${sym} : perte en cours de ${fmtUsd(Math.abs(pos.pnl))}, le double de ta limite de ${fmtUsd(maxLoss)}.`);
   else if (pos.pnl <= -maxLoss) add('orange', 'loss1', `${sym} : perte en cours de ${fmtUsd(Math.abs(pos.pnl))}. Ta limite par trade (${fmtUsd(maxLoss)}) est dépassée.`);
-  if (pnlPct <= -0.02) add(pnlPct <= -0.04 ? 'rouge' : 'orange', 'adverse', opts.profile && opts.profile.tenus
-    ? `${sym} est à ${fmtAbsPct(pnlPct)} contre toi. Dans ton historique, aucun trade parti à plus de 2 % dans le mauvais sens n'est revenu sans passer par 4 % ou plus.`
-    : `${sym} est à ${fmtAbsPct(pnlPct)} contre toi.`);
+  // Prix parti contre lui : jamais avant le stop du plan (2 fois le mouvement horaire), et jamais avant 2 %.
   const atrPct = a && a.ok ? a.atrPct : null;
+  const seuil = Math.max(0.02, 2 * (atrPct || 0));
+  if (pnlPct <= -seuil) add(pnlPct <= -2 * seuil ? 'rouge' : 'orange', 'adverse', seuil > 0.02
+    ? `${sym} est à ${fmtAbsPct(pnlPct)} contre toi : c'est plus loin que le stop du plan (${fmtAbsPct(seuil)}).`
+    : opts.profile && opts.profile.tenus
+      ? `${sym} est à ${fmtAbsPct(pnlPct)} contre toi. Dans ton historique, aucun trade parti à plus de 2 % dans le mauvais sens n'est revenu sans passer par 4 % ou plus.`
+      : `${sym} est à ${fmtAbsPct(pnlPct)} contre toi.`);
   if (liqDist != null && liqDist < Math.max(0.05, 3 * (atrPct || 0))) add('rouge', 'liq', `${sym} : liquidation à ${fmtAbsPct(liqDist)} du prix actuel.`);
   if (notional > 1.5 * usual) add('orange', 'size', `${sym} : position de ${fmtUsd(notional)}, bien au-dessus de ta taille habituelle (${fmtUsd(usual)}).`);
   let verdict = null;
