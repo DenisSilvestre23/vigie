@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ZlB0qe0kvfIC2TW0Jd0Jbmh5lPcaffPF0eq1H+HmieY=' 'sha256-I7sr67Nmv0UT7ymq7e1wxceXlCSGO1x+K6nZtLYoPf8=' 'sha256-XKIIYzc2V/3wIsMI4UAonq7GVe1wtL8l7Dl4plbPsp0=' 'sha256-b6f9nRFIaXlmDXTrwpk6jEINrLAkvn6J6tfo17Z4CIU='; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src https://fapi.binance.com wss://fstream.binance.com https://data-api.binance.vision https://www.binance.com/bapi/composite/v1/public/cms/ https://raw.githubusercontent.com/DenisSilvestre23/vigie/ https://api.bybit.com https://www.okx.com/api/v5/public/ https://api.hyperliquid.xyz https://www.deribit.com/api/v2/public/ https://api.exchange.coinbase.com https://api.alternative.me https://api.coingecko.com https://api.rss2json.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2HxrReiqIOcDVSexvJ4e7/0sQb0TWEisBAraQ4oNw8k=' 'sha256-tXcfyFK1RImpgfpUfBqtChYxzfUPRhcwxlivNGGUXYk=' 'sha256-YyyJdT7aEHoV5EMxAEq8iSNJTHHRSXmfrUKYUPBq85I=' 'sha256-GptkwuVFdsxhE6FHil/E7Py/Ag79OhV0Fv8elew90QU='; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src https://fapi.binance.com wss://fstream.binance.com https://data-api.binance.vision https://www.binance.com/bapi/composite/v1/public/cms/ https://raw.githubusercontent.com/DenisSilvestre23/vigie/ https://api.bybit.com https://www.okx.com/api/v5/public/ https://api.hyperliquid.xyz https://www.deribit.com/api/v2/public/ https://api.exchange.coinbase.com https://api.alternative.me https://api.coingecko.com https://api.rss2json.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://fapi.binance.com" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -263,6 +263,18 @@ button.chip.go { padding: 0 14px; color: var(--text); }
 .bars .up::after { bottom: 50%; background: var(--go); }
 .bars .dn::after { top: 50%; background: var(--stop); }
 #bilan .stat b { font-size: 24px; }
+
+/* Tes trades, un par un */
+.jsum { margin: 0 0 4px; }
+.block h4 { margin: 18px 0 4px; font-size: 14px; font-weight: 600; color: var(--muted); }
+.jcost { list-style: none; margin: 0 0 6px; padding: 0; }
+.jcost li { display: grid; grid-template-columns: 1fr auto auto; gap: 12px; align-items: baseline; padding: 9px 0; border-top: 1px solid var(--line); font-size: 15px; font-variant-numeric: tabular-nums; }
+.jcost li:first-child { border-top: 0; } .jcost .n { color: var(--muted); font-size: 13.5px; } .jcost li > span:last-child { font-weight: 600; min-width: 74px; text-align: right; }
+.jt .jl { display: flex; align-items: center; gap: 4px 10px; flex-wrap: wrap; } .jt .jl small { flex-basis: 100%; padding-left: 22px; font-size: 13px; font-weight: 400; color: var(--muted); }
+.jt summary { padding: 6px 0; } .jt .jn { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.jt .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--muted); flex: none; }
+.dot.d-vert { background: var(--go); } .dot.d-orange { background: var(--wait); } .dot.d-rouge { background: var(--stop); }
+.jt .jhead { margin: 2px 0 0; } .jt .reasons { margin-top: 6px; } .jt .facts { margin: 12px 0 16px; }
 
 </style>
 </head>
@@ -906,8 +918,93 @@ function assessAccount(snap, analyses, opts) {
     level: alerts.length ? alerts[0].level : 'ok' };
 }
 
-const api = { ema, rsi, atr, adx, pivots, parseKlines, closedOnly, trendTF, trendSet, trendLabel, buildLevels, slippage, analyze, findStop, assessPosition, assessAccount, contractEvents, macroSoon, bilan,
-  fmt: { fr, price: fmtPrice, pct: fmtPct, absPct: fmtAbsPct, usd: fmtUsd, vol: fmtVol, coin: coinName, heure: heureFr, jour: jourFr, dayKey }, TF_NAME };
+// ---------- revue des trades fermés ----------
+// Reconstitue les allers-retours à partir des exécutions de Binance.
+// fills : [{ symbol, time, side 'BUY'|'SELL', pside, price, qty, pnl, fee, order }] ; pnl ≠ 0 seulement quand l'exécution réduit une position.
+// income : les lignes du bilan (pour le financement payé ou reçu pendant le trade).
+function roundTrips(fills, income) {
+  const by = {}, out = [];
+  for (const f of (fills || []).slice().sort((a, b) => a.time - b.time)) { const k = f.symbol + '|' + (f.pside || 'BOTH'); (by[k] = by[k] || []).push(f); }
+  const open = (f, d) => ({ symbol: f.symbol, dir: d, entryT: f.time, exitT: f.time, inQty: 0, inCost: 0, outQty: 0, outCost: 0, gross: 0, fee: 0, maxQty: 0, orders: {}, adds: 0 });
+  for (const k of Object.keys(by)) {
+    let pos = 0, t = null;
+    const close = () => {
+      const entry = t.inCost / t.inQty, exit = t.outCost / t.outQty;
+      let funding = 0;
+      for (const r of income || []) if (r.incomeType === 'FUNDING_FEE' && r.symbol === t.symbol && r.time >= t.entryT && r.time <= t.exitT && CASH.test(r.asset || 'USDT')) funding += r.income;
+      out.push({ id: t.symbol + '|' + t.entryT + '|' + t.exitT, symbol: t.symbol, dir: t.dir, entryT: t.entryT, exitT: t.exitT, entry, exit, notional: t.maxQty * entry,
+        gross: t.gross, fee: t.fee, funding, net: t.gross - t.fee + funding, durH: (t.exitT - t.entryT) / 3600000, nIn: Object.keys(t.orders).length, adds: t.adds });
+      t = null; pos = 0;
+    };
+    for (const f of by[k]) {
+      if (!(f.qty > 0) || !(f.price > 0)) continue;
+      const d = f.side === 'BUY' ? 1 : -1, key = f.order != null ? f.order : f.time; let q = f.qty;
+      if (!t) { if (f.pnl) continue; t = open(f, d); }      // une réduction sans position connue = fin d'un trade ouvert avant la période : on ne peut pas le juger
+      if (d === t.dir) {
+        if (!(key in t.orders)) { if (t.inQty > 0 && d * (f.price - t.inCost / t.inQty) < -0.002 * f.price) t.adds++; t.orders[key] = 1; }      // renfort à un prix moins bon que l'entrée
+        t.inQty += q; t.inCost += q * f.price; t.fee += f.fee || 0; pos += q; if (pos > t.maxQty) t.maxQty = pos;
+      } else {
+        const c = Math.min(q, pos), part = c / q;
+        t.outQty += c; t.outCost += c * f.price; t.gross += f.pnl || 0; t.fee += (f.fee || 0) * part; t.exitT = f.time; pos -= c; q -= c;
+        if (pos <= 1e-9 * t.maxQty) {
+          close();
+          if (q > 1e-12) { t = open(f, d); t.orders[key] = 1; t.inQty = q; t.inCost = q * f.price; t.fee = (f.fee || 0) * (1 - part); pos = q; t.maxQty = q; }      // retournement : le reste ouvre le trade suivant
+        }
+      }
+    }
+  }
+  return out.sort((a, b) => a.entryT - b.entryT);
+}
+const FAUTES = { stop: 'Stop du plan dépassé', limite: 'Pertes au-delà de ta limite', rouge: 'Entrées au feu rouge', jour: 'Entrées contre la tendance du jour', orange: 'Feu orange en pleine taille',
+  taille: 'Positions trop grosses', renfort: 'Renforts sur une position perdante', court: `Allers-retours de moins d'une heure`, tot: 'Gagnants coupés trop tôt' };
+function dureeFr(h) { return h < 1 ? Math.max(1, Math.round(h * 60)) + NBSP + 'min' : h < 48 ? fr(h, h < 10 && Math.round(h * 10) % 10 ? 1 : 0) + NBSP + 'h' : fr(h / 24, 1) + NBSP + 'jours'; }
+// t : un aller-retour ; a : l'analyse rejouée au moment de l'entrée (ou null) ; path : { mae, mfe, after } en parts du prix
+// (mae = le plus loin contre lui pendant le trade, after = le plus loin dans son sens dans les 24 h après la sortie).
+function debrief(t, a, path, opts) {
+  opts = opts || {};
+  const maxLoss = opts.maxLoss || 150, usual = opts.usualSize || 10000, lost = t.net < 0, P = [];
+  const add = (kind, code, text) => P.push({ kind, code, text });
+  const s = a && a.ok ? (t.dir > 0 ? a.long : a.short) : null, stopPct = s ? s.plan.stopPct : null;
+  if (s) {
+    const jr = a.coin.tfs['1d'];
+    if (s.verdict === 'rouge') add('faute', 'rouge', `Entrée au feu rouge (${s.score} sur 100, ${s.title.toLowerCase()}).`);
+    else if (jr && t.dir * jr.score <= -0.25) add('faute', 'jour', `Entrée contre la tendance du jour : au mieux un ${t.dir > 0 ? 'rebond' : 'repli'} passager.`);
+    else if (s.verdict === 'orange' && t.notional > 0.75 * usual) add('faute', 'orange', `Feu orange (${s.score} sur 100) : le plan disait d'attendre ou de diviser la taille par deux, tu as engagé ${fmtUsd(t.notional)}.`);
+    else if (s.verdict === 'vert') add('bien', 'vert', `Entrée au feu vert (${s.score} sur 100), dans le sens du marché.`);
+  }
+  const planLoss = stopPct != null ? t.notional * (stopPct + 0.001) : null;
+  if (lost && path && planLoss != null && path.mae >= 1.25 * stopPct && -t.net >= 1.25 * planLoss)
+    add('faute', 'stop', `Le stop du plan était à ${fmtAbsPct(stopPct)} de ton entrée. Le prix est allé jusqu'à ${fmtAbsPct(path.mae)} contre toi et tu as tenu : ${fmtUsd(-t.net)} perdus, contre environ ${fmtUsd(planLoss)} avec le stop.`);
+  else if (lost && -t.net >= 1.5 * maxLoss) add('faute', 'limite', `Perte de ${fmtUsd(-t.net)} : ${fr(-t.net / maxLoss, 1)} fois ta limite de ${fmtUsd(maxLoss)} par trade.`);
+  if (t.notional > 1.5 * usual) add('faute', 'taille', `Position de ${fmtUsd(t.notional)}, bien au-dessus de ta taille habituelle (${fmtUsd(usual)}).`);
+  if (lost && t.adds >= 1) add('faute', 'renfort', `Tu as renforcé ${t.adds > 1 ? t.adds + ' fois ' : ''}une position qui perdait déjà.`);
+  if (lost && t.durH < 1) add('faute', 'court', `Aller-retour de ${dureeFr(t.durH)} : trop court pour que la tendance joue. Ces trades-là coûtent surtout des frais.`);
+  if (!lost && s && s.verdict !== 'rouge' && path && path.after != null && path.after >= 2 * stopPct && t.durH < 48)
+    add('faute', 'tot', `Gagnant coupé tôt : dans les 24 h après ta sortie, le prix a encore fait ${fmtAbsPct(path.after)} dans ton sens. Le plan disait de garder tant que le feu n'était pas rouge.`);
+  if (!lost && t.durH >= 24) add('bien', 'tenu', `Gagnant tenu ${dureeFr(t.durH)} : ce sont ces trades-là qui paient les stops.`);
+  if (lost && -t.net <= 1.1 * maxLoss && !P.some(x => x.code === 'stop')) add('bien', 'coupe', `Perte coupée à ${fmtUsd(-t.net)}, dans ta limite.`);
+  const cost = t.fee - t.funding;
+  if (cost > 20 && cost > 0.3 * Math.abs(t.gross)) add('info', 'frais', `Frais et financement : ${fmtUsd(cost)}, une grosse part du résultat de ce trade.`);
+  const fautes = P.filter(x => x.kind === 'faute').map(x => x.code);
+  const head = !s ? `Je n'ai pas pu rejouer le marché de ce moment-là.`
+    : lost ? (fautes.length ? 'Ce qui a coûté ce trade :' : 'Rien à te reprocher : la perte est restée dans le plan. Trois trades sur quatre finissent ainsi.')
+    : fautes.includes('rouge') || fautes.includes('jour') ? 'Gagné, mais contre le plan : sur la durée, ces entrées-là ne rapportent rien.'
+    : fautes.length ? 'Gagné, avec un point à corriger :' : 'Bien joué : un trade dans le plan.';
+  return { light: s ? { score: s.score, verdict: s.verdict, title: s.title } : null, stopPct, points: P, fautes, head };
+}
+// Ce qui revient le plus, du plus coûteux au moins coûteux. list : [{ net, fautes: [codes] }]
+function debriefSummary(list) {
+  const by = {}, clean = { n: 0, net: 0 }; let net = 0, wins = 0;
+  for (const r of list) {
+    net += r.net; if (r.net > 0) wins++;
+    if (!r.fautes.length) { clean.n++; clean.net += r.net; }
+    for (const c of r.fautes) { const b = by[c] || (by[c] = { code: c, label: FAUTES[c] || c, n: 0, net: 0 }); b.n++; b.net += r.net; }
+  }
+  return { n: list.length, net, win: list.length ? wins / list.length : 0, clean, fautes: Object.keys(by).map(k => by[k]).sort((x, y) => x.net - y.net) };
+}
+
+const api = { ema, rsi, atr, adx, pivots, parseKlines, closedOnly, trendTF, trendSet, trendLabel, buildLevels, slippage, analyze, findStop, assessPosition, assessAccount, contractEvents, macroSoon, bilan, roundTrips, debrief, debriefSummary,
+  fmt: { fr, price: fmtPrice, pct: fmtPct, absPct: fmtAbsPct, usd: fmtUsd, vol: fmtVol, coin: coinName, heure: heureFr, jour: jourFr, dayKey, duree: dureeFr }, TF_NAME };
 if (typeof module !== 'undefined' && module.exports) module.exports = api;
 root.Vigie = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
@@ -1222,7 +1319,41 @@ async function quote(symbol) {
   return { price: +p.markPrice, time: +p.time };
 }
 
-root.VigieData = { load, symbols, quote, mood, news, newsFor, announcements, contract, calendar, calendarState, veille, venues, context, liq };
+// ---------- le marché à un instant passé (revue des trades) ----------
+const klAt = (s, tf, limit, end) => get('/fapi/v1/klines?symbol=' + s + '&interval=' + tf + '&limit=' + limit + '&endTime=' + Math.floor(end)).then(V.parseKlines);
+const btcAt = {};
+function btcKlinesAt(t) {
+  const key = Math.floor(t / 3600000);                    // à l'heure près : les trades de la même heure partagent la réponse
+  if (!btcAt[key]) { btcAt[key] = Promise.all([klAt('BTCUSDT', '4h', 300, t), klAt('BTCUSDT', '1d', 200, t)]).then(r => ({ '4h': r[0], '1d': r[1] })); btcAt[key].catch(() => { delete btcAt[key]; }); }
+  return btcAt[key];
+}
+// tr : { symbol, dir, entryT, exitT, entry, exit }. Rend de quoi rejouer l'analyse à l'entrée, et le chemin du prix pendant et après le trade.
+async function loadAt(tr) {
+  const sym = tr.symbol, t = tr.entryT, Q = 900000;
+  const [k15, k1, k4, kd, btc, pk] = await Promise.all([klAt(sym, '15m', 200, t), klAt(sym, '1h', 300, t), klAt(sym, '4h', 300, t), klAt(sym, '1d', 200, t),
+    sym === 'BTCUSDT' ? null : btcKlinesAt(t),
+    soft(get('/fapi/v1/klines?symbol=' + sym + '&interval=15m&limit=1500&startTime=' + Math.floor(t / Q) * Q + '&endTime=' + Math.floor(tr.exitT + 86400000)).then(V.parseKlines))]);
+  const c = V.closedOnly(k15, t), n = c.c.length; if (n < 100) throw new Error('historique trop court');
+  let qv = 0, hi = -Infinity, lo = Infinity; const s0 = Math.max(0, n - 96);
+  for (let i = s0; i < n; i++) { qv += c.qv[i]; hi = Math.max(hi, c.h[i]); lo = Math.min(lo, c.l[i]); }
+  const price = tr.entry > 0 ? tr.entry : c.c[n - 1];
+  const inp = { symbol: sym, now: t, price, k: { '15m': k15, '1h': k1, '4h': k4, '1d': kd }, btc, t24: { chgPct: (price / c.o[s0] - 1) * 100, quoteVol: qv, high: hi, low: lo, last: price },
+    funding: null, oi: [], ls: [], top: [], taker: [], book: null, contract: null, ann: [], cal: [], venues: [] };
+  let path = null;
+  if (pk && pk.t.length && tr.entry > 0 && tr.exit > 0) {
+    let mae = 0, mfe = 0, after = null; const d = tr.dir;
+    for (let i = 0; i < pk.t.length; i++) {
+      const adv = d > 0 ? pk.l[i] : pk.h[i], fav = d > 0 ? pk.h[i] : pk.l[i];
+      if (pk.ct[i] < t) continue;
+      if (pk.t[i] <= tr.exitT) { mae = Math.max(mae, -d * (adv - tr.entry) / tr.entry); mfe = Math.max(mfe, d * (fav - tr.entry) / tr.entry); }
+      else if (pk.t[i] <= tr.exitT + 86400000) after = Math.max(after == null ? 0 : after, d * (fav - tr.exit) / tr.exit);
+    }
+    path = { mae, mfe, after };
+  }
+  return { inp, path };
+}
+
+root.VigieData = { load, loadAt, symbols, quote, mood, news, newsFor, announcements, contract, calendar, calendarState, veille, venues, context, liq };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 
 </script>
@@ -1374,7 +1505,34 @@ async function sealed(secret) {
 }
 async function unseal() { try { const k = await vault('readonly', s => s.get('secret')); return k ? signerOf(k) : null; } catch (e) { return null; } }
 async function forget() { try { await vault('readwrite', s => s.delete('secret')); } catch (e) { /* rien à effacer */ } }
-const api = { snapshot, income, canTrade, rights, sealed, unseal, forget, resetClock: () => { offset = null; } };
+// ---------- exécutions (achats et ventes réellement passés), pour la revue des trades ----------
+// Binance ne répond que par fenêtres de 7 jours et crypto par crypto. Lecture seule.
+const STABLE = /^(USDT|USDC|FDUSD|BUSD|BFUSD|USD1|TUSD)$/;
+async function fills(creds, symbols, days, until) {
+  const end = until || Date.now() + await serverOffset(), start = end - (days || 30) * 86400000, out = [];
+  let calls = 0;
+  for (const sym of symbols || []) {
+    const seen = new Set();
+    for (let from = start; from < end; from += 7 * 86400000) {
+      let a = from; const b = Math.min(from + 7 * 86400000 - 1, end);
+      while (a <= b && calls++ < 400) {
+        const page = list(await signed('/fapi/v1/userTrades', creds, 'symbol=' + sym + '&startTime=' + Math.floor(a) + '&endTime=' + Math.floor(b) + '&limit=1000'));
+        let tmax = -Infinity;
+        for (const r of page) {
+          const t = num(r.time); tmax = Math.max(tmax, t);
+          const id = r.id + '|' + r.orderId + '|' + t; if (seen.has(id)) continue; seen.add(id);
+          out.push({ symbol: sym, time: t, side: r.side, pside: r.positionSide || 'BOTH', price: num(r.price), qty: num(r.qty), pnl: num(r.realizedPnl),
+            fee: STABLE.test(r.commissionAsset || 'USDT') ? num(r.commission) : 0, order: r.orderId });
+        }
+        if (page.length < 1000) break;
+        a = tmax > a ? tmax : a + 1;                      // page pleine : on repart de la dernière exécution lue
+      }
+    }
+  }
+  return out.sort((x, y) => x.time - y.time);
+}
+
+const api = { snapshot, income, fills, canTrade, rights, sealed, unseal, forget, resetClock: () => { offset = null; } };
 if (typeof module !== 'undefined' && module.exports) module.exports = api;
 root.VigieAccount = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
@@ -1394,7 +1552,7 @@ const store = {
   set(k, v) { try { localStorage.setItem('vigie.' + k, JSON.stringify(v)); } catch (e) { /* stockage indisponible : on continue sans */ } },
   del(k) { try { localStorage.removeItem('vigie.' + k); } catch (e) { /* idem */ } }
 };
-const VERSION = 'Version 4.5, du 9 décembre 2026';
+const VERSION = 'Version 4.6, du 9 décembre 2026';
 const FAVS = ['INJUSDT', 'NEARUSDT', 'SOLUSDT', 'HYPEUSDT', 'ARBUSDT', 'BTCUSDT', 'ETHUSDT'];
 // Ce qui revient de la mémoire du téléphone ou d'un fichier importé est contrôlé avant d'être utilisé ou affiché.
 const SYM = /^[A-Z0-9]{2,20}USDT$/;
@@ -1651,6 +1809,7 @@ function viewGarde() {
   if (g.bal && g.mode === 'live') h += `<section class="block"><h3>Ton compte</h3><dl class="facts"><dt>Solde</dt><dd>${F.usd(g.bal.wallet)}</dd><dt>Disponible</dt><dd>${F.usd(g.bal.available)}</dd></dl></section>`;
   h += `<div class="foot"><span id="g-age">${g.err ? esc(g.err) : 'Mis à jour ' + ago(g.at)}</span><button class="btn" data-act="g-refresh">${g.loading ? 'Actualisation…' : 'Actualiser'}</button></div>`;
   h += viewBilan();
+  h += viewJournal();
   if (g.mode === 'live') {
     if (g.rights === 'inconnu') h += `<p class="flag f-wait">Je n'ai pas pu vérifier que ta clé est en lecture seule. Vérifie dans Binance, à « Gestion des API », que la seule case cochée est « Activer la lecture ».</p>`;
     if (!g.kept) h += `<p class="flag f-wait">Ce navigateur n'a pas pu mettre ta clé à l'abri : elle te sera redemandée à la prochaine ouverture.</p>`;
@@ -1893,6 +2052,81 @@ function demoIncome() {
   }
   return rows;
 }
+// ---------- Tes trades, un par un : Vigie relit chaque trade fermé et dit ce qui a coûté ----------
+const J_VER = 1;                                            // à augmenter si les règles de la revue changent : les anciennes fiches sont alors refaites
+const jNet = v => `${v > 0 ? '+' : ''}${F.usd(v)}`;
+function viewJournal() {
+  const g = S.g, j = g.journal;
+  let h = `<section class="block" id="journal"><h3>Tes trades, un par un</h3>`;
+  const btn = label => `<button class="btn" data-act="g-journal" ${g.jLoading ? 'disabled' : ''}>${g.jLoading ? `<span id="j-prog">${esc(g.jLoading)}</span>` : label}</button>`;
+  const err = g.jErr ? `<p class="flag f-stop" role="alert">${esc(g.jErr)}</p>` : '';
+  if (!j) return h + `<p class="aside">Vigie relit chacun de tes trades fermés des 30 derniers jours : le feu qu'il y avait à l'entrée, ce que tu as bien fait, ce qui t'a coûté.</p>${err}<div class="actions">${btn('Revoir mes trades')}</div></section>`;
+  if (!j.list.length) return h + `<p class="empty">Aucun trade ouvert puis fermé sur les 30 derniers jours.</p>${err}<div class="actions">${btn('Relire')}</div></section>`;
+  const s = j.sum, nb = n => `${n}&nbsp;trade${n > 1 ? 's' : ''}`, col = v => v >= 0 ? 'up-t' : 'dn-t';
+  h += `<p class="jsum">${nb(s.n)}, ${Math.round(s.win * 100)}&nbsp;% gagnants, résultat net <b class="${col(s.net)}">${jNet(s.net)}</b>.</p>`;
+  if (s.fautes.length) h += `<h4>Ce qui revient le plus</h4><ul class="jcost">${s.fautes.map(f => `<li><span>${esc(f.label)}</span><span class="n">${nb(f.n)}</span><span class="${col(f.net)}">${jNet(f.net)}</span></li>`).join('')}
+    ${s.clean.n ? `<li><span>Trades sans faute</span><span class="n">${nb(s.clean.n)}</span><span class="${col(s.clean.net)}">${jNet(s.clean.net)}</span></li>` : ''}</ul>
+    <p class="aside">Le montant est le résultat des trades concernés. Un trade peut compter dans plusieurs lignes.</p>`;
+  h += j.list.map(r => `<details class="jt"><summary><span class="jl"><i class="dot d-${r.light ? r.light.verdict : 'nul'}"></i>${esc(F.coin(r.symbol))} ${r.dir > 0 ? 'achat' : 'vente'}<small>${F.jour(r.exitT)}, ${esc(r.dur)}</small></span><span class="jn ${col(r.net)}">${jNet(r.net)}</span></summary>
+    <p class="jhead">${esc(r.head)}</p>${r.points.length ? `<ul class="reasons">${r.points.map(x => `<li class="${x.kind === 'faute' ? 'con' : x.kind === 'bien' ? 'pro' : ''}">${esc(x.text)}</li>`).join('')}</ul>` : ''}
+    <dl class="facts"><dt>Entrée</dt><dd>${F.price(r.entry)}, ${F.jour(r.entryT)} à ${F.heure(r.entryT)}</dd><dt>Sortie</dt><dd>${F.price(r.exit)}</dd><dt>Montant engagé</dt><dd>${F.usd(r.notional)}</dd>
+      ${r.light ? `<dt>Feu à l'entrée</dt><dd>${r.light.verdict}, ${r.light.score} sur 100</dd>` : ''}</dl></details>`).join('');
+  return h + `${err}<div class="foot"><span>Relu ${ago(j.at)}</span>${btn('Relire')}</div></section>`;
+}
+// Démonstration : trois fiches d'exemple, toujours les mêmes.
+function demoJournal() {
+  const now = Date.now(), H = 3600000, pt = (kind, code, text) => ({ kind, code, text });
+  const mk = (symbol, dir, agoH, dur, entry, exit, net, notional, light, head, points) => ({ id: symbol + agoH, symbol, dir, entryT: now - (agoH + dur) * H, exitT: now - agoH * H, entry, exit, net, notional,
+    dur: F.duree(dur), light, head, points, fautes: points.filter(x => x.kind === 'faute').map(x => x.code) });
+  return [
+    mk('INJUSDT', -1, 20, 31, 5.42, 5.18, 410, 9800, { score: 72, verdict: 'vert' }, 'Bien joué : un trade dans le plan.',
+      [pt('bien', 'vert', 'Entrée au feu vert (72 sur 100), dans le sens du marché.'), pt('bien', 'tenu', 'Gagnant tenu 31 h : ce sont ces trades-là qui paient les stops.')]),
+    mk('NEARUSDT', 1, 70, 0.4, 2.31, 2.29, -118, 10400, { score: 31, verdict: 'rouge' }, 'Ce qui a coûté ce trade :',
+      [pt('faute', 'rouge', 'Entrée au feu rouge (31 sur 100, contre la tendance).'), pt('faute', 'court', 'Aller-retour de 24 min : trop court pour que la tendance joue. Ces trades-là coûtent surtout des frais.')]),
+    mk('SOLUSDT', -1, 140, 9, 148.2, 152.9, -390, 12400, { score: 58, verdict: 'orange' }, 'Ce qui a coûté ce trade :',
+      [pt('faute', 'orange', `Feu orange (58 sur 100) : le plan disait d'attendre ou de diviser la taille par deux, tu as engagé 12 400 $.`),
+        pt('faute', 'stop', `Le stop du plan était à 1.6 % de ton entrée. Le prix est allé jusqu'à 3.4 % contre toi et tu as tenu : 390 $ perdus, contre environ 210 $ avec le stop.`)])];
+}
+let jSeq = 0;
+async function journal() {
+  const g = S.g; if (g.mode === 'none' || g.jLoading) return;
+  const my = ++jSeq, o = opts(), sig = J_VER + '|' + o.maxLoss + '|' + o.usualSize; g.jLoading = 'Lecture de tes trades…'; g.jErr = null; render();
+  try {
+    let out;
+    if (g.mode === 'demo') out = demoJournal();
+    else {
+      const c = await creds(), inc = await A.income(c, 30);
+      const syms = Array.from(new Set(inc.filter(r => r.incomeType === 'REALIZED_PNL' && okSym(r.symbol)).map(r => r.symbol))).slice(0, 40);
+      const trips = V.roundTrips(await A.fills(c, syms, 30), inc).sort((x, y) => y.exitT - x.exitT).slice(0, 60);
+      if (my !== jSeq) return;
+      const memo = store.get('journal', {}), queue = trips.slice(); let done = 0; out = [];
+      const work = async () => {
+        for (let t = queue.shift(); t; t = queue.shift()) {
+          let rec = memo[t.id] && memo[t.id].sig === sig ? memo[t.id] : null;
+          if (!rec) {
+            let a = null, path = null;
+            try { const m = await D.loadAt(t); a = V.analyze(m.inp, o); path = m.path; } catch (e) { /* marché illisible pour ce trade : la fiche le dira */ }
+            const d = V.debrief(t, a, path, o);
+            rec = { sig, id: t.id, symbol: t.symbol, dir: t.dir, entryT: t.entryT, exitT: t.exitT, entry: t.entry, exit: t.exit, net: t.net, notional: t.notional, dur: F.duree(t.durH),
+              light: d.light, head: d.head, points: d.points, fautes: d.fautes };
+            if (d.light) memo[t.id] = rec;                  // une fiche complète n'est plus recalculée : l'historique se construit au fil du temps
+          }
+          out.push(rec); done++;
+          if (my !== jSeq) return;
+          g.jLoading = `Relecture : ${done} sur ${trips.length}…`; const el = document.getElementById('j-prog'); if (el) el.textContent = g.jLoading;
+        }
+      };
+      await Promise.all(Array.from({ length: Math.min(4, queue.length) }, work));
+      if (my !== jSeq) return;
+      const keep = Object.keys(memo).sort((x, y) => memo[y].exitT - memo[x].exitT).slice(0, 400), slim = {}; for (const k of keep) slim[k] = memo[k];
+      store.set('journal', slim);
+      out.sort((x, y) => y.exitT - x.exitT);
+    }
+    if (my !== jSeq) return;
+    g.journal = { list: out, sum: V.debriefSummary(out), at: Date.now() };
+  } catch (e) { if (my !== jSeq) return; g.jErr = e.message || 'Revue impossible pour le moment.'; }
+  g.jLoading = null; render();
+}
 let bSeq = 0;
 async function bilan() {
   const g = S.g; if (g.mode === 'none' || g.bilanLoading) return;
@@ -1904,7 +2138,7 @@ async function bilan() {
   } catch (e) { if (my !== bSeq) return; g.bilanErr = e.message || 'Bilan impossible pour le moment.'; }
   g.bilanLoading = false; render();
 }
-const noBilan = () => { bSeq++; S.g.bilan = null; S.g.bilanErr = null; S.g.bilanLoading = false; };
+const noBilan = () => { bSeq++; jSeq++; S.g.bilan = null; S.g.bilanErr = null; S.g.bilanLoading = false; S.g.journal = null; S.g.jErr = null; S.g.jLoading = null; };
 async function saveKey() {
   const g = S.g, key = ($('#k-key').value || '').trim(), sec = ($('#k-sec').value || '').trim();
   if (key.length < 20 || sec.length < 20) { g.err = 'Colle la clé API et la clé secrète en entier.'; render(); return; }
@@ -1972,6 +2206,7 @@ document.addEventListener('click', e => {
   else if (act === 'g-save') saveKey();
   else if (act === 'g-demo') { noBilan(); g.mode = 'demo'; g.res = null; g.err = null; garde(); }
   else if (act === 'g-bilan') bilan();
+  else if (act === 'g-journal') journal();
   else if (act === 'g-quit') { gSeq++; noBilan(); g.mode = store.get('key', null) ? 'live' : 'none'; g.res = null; g.err = null; g.loading = false; render(); if (g.mode === 'live') garde(); }
   else if (act === 'g-refresh') garde();
   else if (act === 'g-off') { gSeq++; noBilan(); dropKey(); g.mode = 'none'; g.res = null; g.bal = null; g.err = null; g.loading = false; render(); }
@@ -2019,7 +2254,7 @@ document.addEventListener('visibilitychange', () => {
 });
 D.liq.start();
 
-window.VigieApp = { S, analyse, radar, garde, bilan, render, VERSION };
+window.VigieApp = { S, analyse, radar, garde, bilan, journal, render, VERSION };
 analyse();
 })();
 
