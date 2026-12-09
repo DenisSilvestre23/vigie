@@ -1,6 +1,6 @@
 # Vigie
 
-Aide au trading de contrats perpétuels sur Binance, pour téléphone. Vigie lit le marché en direct et donne, pour chaque crypto, un feu vert, orange ou rouge, un stop, une taille et un objectif. Elle ne passe aucun ordre.
+Aide au trading de contrats perpétuels sur Binance, pour téléphone. Vigie lit le marché en direct et donne, pour chaque crypto, un feu vert, orange ou rouge, un stop, une taille et le moment de sortir. Elle relit aussi les trades fermés et dit ce qui a coûté. Elle ne passe aucun ordre.
 
 **Ouvrir l'appli : https://denissilvestre23.github.io/vigie/**
 
@@ -8,7 +8,7 @@ Aide au trading de contrats perpétuels sur Binance, pour téléphone. Vigie lit
 |---|---|
 | `index.html` | L'appli entière, en un seul fichier (plus `bricolage-grotesque.woff2`, la police des titres, sous licence OFL) |
 | `garde/` | Le Garde : le programme qui veille jour et nuit et écrit sur Telegram (voir `garde/LISEZ-MOI.md`) |
-| `outils/`, `donnees/` | La veille : toutes les deux heures, GitHub relève le calendrier des annonces américaines et les actualités, que l'appli lit ensuite |
+| `outils/`, `donnees/` | La veille : toutes les deux heures, GitHub relève le calendrier des annonces américaines et les actualités, que l'appli lit ensuite. `outils/banc.js` et `outils/banc-suite.js` servent à rejouer la stratégie sur un an de données |
 
 Aucune donnée personnelle dans ce dépôt. Les clés Binance utilisées sont en lecture seule et restent sur le téléphone ou sur la machine du Garde.
 
