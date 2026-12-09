@@ -632,8 +632,93 @@ function assessAccount(snap, analyses, opts) {
     level: alerts.length ? alerts[0].level : 'ok' };
 }
 
-const api = { ema, rsi, atr, adx, pivots, parseKlines, closedOnly, trendTF, trendSet, trendLabel, buildLevels, slippage, analyze, findStop, assessPosition, assessAccount, contractEvents, macroSoon, bilan,
-  fmt: { fr, price: fmtPrice, pct: fmtPct, absPct: fmtAbsPct, usd: fmtUsd, vol: fmtVol, coin: coinName, heure: heureFr, jour: jourFr, dayKey }, TF_NAME };
+// ---------- revue des trades fermés ----------
+// Reconstitue les allers-retours à partir des exécutions de Binance.
+// fills : [{ symbol, time, side 'BUY'|'SELL', pside, price, qty, pnl, fee, order }] ; pnl ≠ 0 seulement quand l'exécution réduit une position.
+// income : les lignes du bilan (pour le financement payé ou reçu pendant le trade).
+function roundTrips(fills, income) {
+  const by = {}, out = [];
+  for (const f of (fills || []).slice().sort((a, b) => a.time - b.time)) { const k = f.symbol + '|' + (f.pside || 'BOTH'); (by[k] = by[k] || []).push(f); }
+  const open = (f, d) => ({ symbol: f.symbol, dir: d, entryT: f.time, exitT: f.time, inQty: 0, inCost: 0, outQty: 0, outCost: 0, gross: 0, fee: 0, maxQty: 0, orders: {}, adds: 0 });
+  for (const k of Object.keys(by)) {
+    let pos = 0, t = null;
+    const close = () => {
+      const entry = t.inCost / t.inQty, exit = t.outCost / t.outQty;
+      let funding = 0;
+      for (const r of income || []) if (r.incomeType === 'FUNDING_FEE' && r.symbol === t.symbol && r.time >= t.entryT && r.time <= t.exitT && CASH.test(r.asset || 'USDT')) funding += r.income;
+      out.push({ id: t.symbol + '|' + t.entryT + '|' + t.exitT, symbol: t.symbol, dir: t.dir, entryT: t.entryT, exitT: t.exitT, entry, exit, notional: t.maxQty * entry,
+        gross: t.gross, fee: t.fee, funding, net: t.gross - t.fee + funding, durH: (t.exitT - t.entryT) / 3600000, nIn: Object.keys(t.orders).length, adds: t.adds });
+      t = null; pos = 0;
+    };
+    for (const f of by[k]) {
+      if (!(f.qty > 0) || !(f.price > 0)) continue;
+      const d = f.side === 'BUY' ? 1 : -1, key = f.order != null ? f.order : f.time; let q = f.qty;
+      if (!t) { if (f.pnl) continue; t = open(f, d); }      // une réduction sans position connue = fin d'un trade ouvert avant la période : on ne peut pas le juger
+      if (d === t.dir) {
+        if (!(key in t.orders)) { if (t.inQty > 0 && d * (f.price - t.inCost / t.inQty) < -0.002 * f.price) t.adds++; t.orders[key] = 1; }      // renfort à un prix moins bon que l'entrée
+        t.inQty += q; t.inCost += q * f.price; t.fee += f.fee || 0; pos += q; if (pos > t.maxQty) t.maxQty = pos;
+      } else {
+        const c = Math.min(q, pos), part = c / q;
+        t.outQty += c; t.outCost += c * f.price; t.gross += f.pnl || 0; t.fee += (f.fee || 0) * part; t.exitT = f.time; pos -= c; q -= c;
+        if (pos <= 1e-9 * t.maxQty) {
+          close();
+          if (q > 1e-12) { t = open(f, d); t.orders[key] = 1; t.inQty = q; t.inCost = q * f.price; t.fee = (f.fee || 0) * (1 - part); pos = q; t.maxQty = q; }      // retournement : le reste ouvre le trade suivant
+        }
+      }
+    }
+  }
+  return out.sort((a, b) => a.entryT - b.entryT);
+}
+const FAUTES = { stop: 'Stop du plan dépassé', limite: 'Pertes au-delà de ta limite', rouge: 'Entrées au feu rouge', jour: 'Entrées contre la tendance du jour', orange: 'Feu orange en pleine taille',
+  taille: 'Positions trop grosses', renfort: 'Renforts sur une position perdante', court: `Allers-retours de moins d'une heure`, tot: 'Gagnants coupés trop tôt' };
+function dureeFr(h) { return h < 1 ? Math.max(1, Math.round(h * 60)) + NBSP + 'min' : h < 48 ? fr(h, h < 10 && Math.round(h * 10) % 10 ? 1 : 0) + NBSP + 'h' : fr(h / 24, 1) + NBSP + 'jours'; }
+// t : un aller-retour ; a : l'analyse rejouée au moment de l'entrée (ou null) ; path : { mae, mfe, after } en parts du prix
+// (mae = le plus loin contre lui pendant le trade, after = le plus loin dans son sens dans les 24 h après la sortie).
+function debrief(t, a, path, opts) {
+  opts = opts || {};
+  const maxLoss = opts.maxLoss || 150, usual = opts.usualSize || 10000, lost = t.net < 0, P = [];
+  const add = (kind, code, text) => P.push({ kind, code, text });
+  const s = a && a.ok ? (t.dir > 0 ? a.long : a.short) : null, stopPct = s ? s.plan.stopPct : null;
+  if (s) {
+    const jr = a.coin.tfs['1d'];
+    if (s.verdict === 'rouge') add('faute', 'rouge', `Entrée au feu rouge (${s.score} sur 100, ${s.title.toLowerCase()}).`);
+    else if (jr && t.dir * jr.score <= -0.25) add('faute', 'jour', `Entrée contre la tendance du jour : au mieux un ${t.dir > 0 ? 'rebond' : 'repli'} passager.`);
+    else if (s.verdict === 'orange' && t.notional > 0.75 * usual) add('faute', 'orange', `Feu orange (${s.score} sur 100) : le plan disait d'attendre ou de diviser la taille par deux, tu as engagé ${fmtUsd(t.notional)}.`);
+    else if (s.verdict === 'vert') add('bien', 'vert', `Entrée au feu vert (${s.score} sur 100), dans le sens du marché.`);
+  }
+  const planLoss = stopPct != null ? t.notional * (stopPct + 0.001) : null;
+  if (lost && path && planLoss != null && path.mae >= 1.25 * stopPct && -t.net >= 1.25 * planLoss)
+    add('faute', 'stop', `Le stop du plan était à ${fmtAbsPct(stopPct)} de ton entrée. Le prix est allé jusqu'à ${fmtAbsPct(path.mae)} contre toi et tu as tenu : ${fmtUsd(-t.net)} perdus, contre environ ${fmtUsd(planLoss)} avec le stop.`);
+  else if (lost && -t.net >= 1.5 * maxLoss) add('faute', 'limite', `Perte de ${fmtUsd(-t.net)} : ${fr(-t.net / maxLoss, 1)} fois ta limite de ${fmtUsd(maxLoss)} par trade.`);
+  if (t.notional > 1.5 * usual) add('faute', 'taille', `Position de ${fmtUsd(t.notional)}, bien au-dessus de ta taille habituelle (${fmtUsd(usual)}).`);
+  if (lost && t.adds >= 1) add('faute', 'renfort', `Tu as renforcé ${t.adds > 1 ? t.adds + ' fois ' : ''}une position qui perdait déjà.`);
+  if (lost && t.durH < 1) add('faute', 'court', `Aller-retour de ${dureeFr(t.durH)} : trop court pour que la tendance joue. Ces trades-là coûtent surtout des frais.`);
+  if (!lost && s && s.verdict !== 'rouge' && path && path.after != null && path.after >= 2 * stopPct && t.durH < 48)
+    add('faute', 'tot', `Gagnant coupé tôt : dans les 24 h après ta sortie, le prix a encore fait ${fmtAbsPct(path.after)} dans ton sens. Le plan disait de garder tant que le feu n'était pas rouge.`);
+  if (!lost && t.durH >= 24) add('bien', 'tenu', `Gagnant tenu ${dureeFr(t.durH)} : ce sont ces trades-là qui paient les stops.`);
+  if (lost && -t.net <= 1.1 * maxLoss && !P.some(x => x.code === 'stop')) add('bien', 'coupe', `Perte coupée à ${fmtUsd(-t.net)}, dans ta limite.`);
+  const cost = t.fee - t.funding;
+  if (cost > 20 && cost > 0.3 * Math.abs(t.gross)) add('info', 'frais', `Frais et financement : ${fmtUsd(cost)}, une grosse part du résultat de ce trade.`);
+  const fautes = P.filter(x => x.kind === 'faute').map(x => x.code);
+  const head = !s ? `Je n'ai pas pu rejouer le marché de ce moment-là.`
+    : lost ? (fautes.length ? 'Ce qui a coûté ce trade :' : 'Rien à te reprocher : la perte est restée dans le plan. Trois trades sur quatre finissent ainsi.')
+    : fautes.includes('rouge') || fautes.includes('jour') ? 'Gagné, mais contre le plan : sur la durée, ces entrées-là ne rapportent rien.'
+    : fautes.length ? 'Gagné, avec un point à corriger :' : 'Bien joué : un trade dans le plan.';
+  return { light: s ? { score: s.score, verdict: s.verdict, title: s.title } : null, stopPct, points: P, fautes, head };
+}
+// Ce qui revient le plus, du plus coûteux au moins coûteux. list : [{ net, fautes: [codes] }]
+function debriefSummary(list) {
+  const by = {}, clean = { n: 0, net: 0 }; let net = 0, wins = 0;
+  for (const r of list) {
+    net += r.net; if (r.net > 0) wins++;
+    if (!r.fautes.length) { clean.n++; clean.net += r.net; }
+    for (const c of r.fautes) { const b = by[c] || (by[c] = { code: c, label: FAUTES[c] || c, n: 0, net: 0 }); b.n++; b.net += r.net; }
+  }
+  return { n: list.length, net, win: list.length ? wins / list.length : 0, clean, fautes: Object.keys(by).map(k => by[k]).sort((x, y) => x.net - y.net) };
+}
+
+const api = { ema, rsi, atr, adx, pivots, parseKlines, closedOnly, trendTF, trendSet, trendLabel, buildLevels, slippage, analyze, findStop, assessPosition, assessAccount, contractEvents, macroSoon, bilan, roundTrips, debrief, debriefSummary,
+  fmt: { fr, price: fmtPrice, pct: fmtPct, absPct: fmtAbsPct, usd: fmtUsd, vol: fmtVol, coin: coinName, heure: heureFr, jour: jourFr, dayKey, duree: dureeFr }, TF_NAME };
 if (typeof module !== 'undefined' && module.exports) module.exports = api;
 root.Vigie = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
