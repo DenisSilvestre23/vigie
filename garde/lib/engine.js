@@ -669,7 +669,7 @@ function roundTrips(fills, income) {
   }
   return out.sort((a, b) => a.entryT - b.entryT);
 }
-const FAUTES = { stop: 'Stop du plan dépassé', limite: 'Pertes au-delà de ta limite', rouge: 'Entrées au feu rouge', jour: 'Entrées contre la tendance du jour', orange: 'Feu orange en pleine taille',
+const FAUTES = { stop: 'Stop du plan dépassé', limite: 'Pertes au-delà de ta limite', rouge: 'Entrées au feu rouge', jour: 'Entrées contre la tendance du jour',
   taille: 'Positions trop grosses', renfort: 'Renforts sur une position perdante', court: `Allers-retours de moins d'une heure`, tot: 'Gagnants coupés trop tôt' };
 function dureeFr(h) { return h < 1 ? Math.max(1, Math.round(h * 60)) + NBSP + 'min' : h < 48 ? fr(h, h < 10 && Math.round(h * 10) % 10 ? 1 : 0) + NBSP + 'h' : fr(h / 24, 1) + NBSP + 'jours'; }
 // t : un aller-retour ; a : l'analyse rejouée au moment de l'entrée (ou null) ; path : { mae, mfe, after } en parts du prix
@@ -683,7 +683,7 @@ function debrief(t, a, path, opts) {
     const jr = a.coin.tfs['1d'];
     if (s.verdict === 'rouge') add('faute', 'rouge', `Entrée au feu rouge (${s.score} sur 100, ${s.title.toLowerCase()}).`);
     else if (jr && t.dir * jr.score <= -0.25) add('faute', 'jour', `Entrée contre la tendance du jour : au mieux un ${t.dir > 0 ? 'rebond' : 'repli'} passager.`);
-    else if (s.verdict === 'orange' && t.notional > 0.75 * usual) add('faute', 'orange', `Feu orange (${s.score} sur 100) : le plan disait d'attendre ou de diviser la taille par deux, tu as engagé ${fmtUsd(t.notional)}.`);
+    else if (s.verdict === 'orange' && t.notional > 0.75 * usual) add('info', 'orange', `Feu orange (${s.score} sur 100) : le plan conseillait d'attendre ou de diviser la taille par deux, tu as engagé ${fmtUsd(t.notional)}.`);      // une remarque, pas une faute : sur un an, l'orange ne gagne ni ne perd
     else if (s.verdict === 'vert') add('bien', 'vert', `Entrée au feu vert (${s.score} sur 100), dans le sens du marché.`);
   }
   const planLoss = stopPct != null ? t.notional * (stopPct + 0.001) : null;
