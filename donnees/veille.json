@@ -1,6 +1,6 @@
 {
- "maj": 1796761701638,
- "calMaj": 1796761701638,
+ "maj": 1796798781082,
+ "calMaj": 1796798781082,
  "calendrier": [
   {
    "t": 1796842800000,
@@ -16,6 +16,12 @@
   }
  ],
  "actus": [
+  {
+   "title": "Avis Coinhouse : Que vaut cette plateforme crypto française en 2026 ?",
+   "link": "https://cryptoast.fr/coinhouse-avis-tuto-exchange-crypto-francais-avant-gardiste/",
+   "date": 1796797240000,
+   "source": "Cryptoast"
+  },
   {
    "title": "Qivalis annonce le lancement de son stablecoin en euro EURqi sur Ethereum en 2027",
    "link": "https://cryptoast.fr/qivalis-lance-stablecoin-eurqi-ethereum-mica-euro/",
@@ -137,12 +143,6 @@
    "source": "Cryptoast"
   },
   {
-   "title": "OpenAI et Anthropic ont-ils révélé un secret de la NSA sur le trafic Internet chiffré ?",
-   "link": "https://cryptoast.fr/openai-anthropic-nsa-secret-trafic-internet-chiffre/",
-   "date": 1796578795000,
-   "source": "Cryptoast"
-  },
-  {
    "title": "Bitcoin sous les 50 000 dollars pour la première fois depuis 2024, puis sous 44 000 dans la nuit",
    "link": "https://journalducoin.com/actualites/bitcoin-sous-50000-dollars-premiere-depuis-2024-nuit-44000/",
    "date": 1796470200000,
@@ -199,10 +199,10 @@
  ],
  "marche": {
   "stables": {
-   "t": 1796761701638,
-   "total": 279400000000,
-   "chg7": -0.0013,
-   "chg30": -0.0373
+   "t": 1796798781082,
+   "total": 280100000000,
+   "chg7": -0.0018,
+   "chg30": -0.0341
   }
  }
 }
