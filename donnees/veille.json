@@ -1,6 +1,6 @@
 {
- "maj": 1796798781082,
- "calMaj": 1796798781082,
+ "maj": 1796858900975,
+ "calMaj": 1796858900975,
  "calendrier": [
   {
    "t": 1796842800000,
@@ -16,6 +16,66 @@
   }
  ],
  "actus": [
+  {
+   "title": "Après Binance, la DGCCRF sanctionne Chain of Events de 375 000 € pour publicité crypto non conforme",
+   "link": "https://cryptoast.fr/dgccrf-amende-375000-euros-chain-of-events-paris-blockchain-week-mica/",
+   "date": 1796841304000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "David Lisnard double Marine Le Pen sur Polymarket et Kalshi: que révèlent les gros paris ?",
+   "link": "https://cryptoast.fr/david-lisnard-marine-le-pen-polymarket-gros-paris/",
+   "date": 1796831415000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "OKX distribue 300 000 $ en tokens Saturn : comment en obtenir ?",
+   "link": "https://cryptoast.fr/okx-distribue-300-000-en-tokens-saturn-comment-en-obtenir/",
+   "date": 1796830247000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Comment protéger vos bitcoins contre la menace quantique ? Guide complet",
+   "link": "https://cryptoast.fr/comment-proteger-vos-bitcoins-contre-la-menace-quantique/",
+   "date": 1796826608000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Revolut X lance les contrats à terme crypto en Europe avec un levier jusqu’à x10",
+   "link": "https://cryptoast.fr/revolut-x-futures-crypto-effet-levier-europe/",
+   "date": 1796826343000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "GameStop a vendu tous ses bitcoins : 328,7 millions de dollars encaissés et des options dénouées",
+   "link": "https://journalducoin.com/actualites/gamestop-vend-tous-ses-bitcoins-328-millions/",
+   "date": 1796812200000,
+   "source": "Journal du Coin"
+  },
+  {
+   "title": "Cboe et Ondo Finance signent un accord pour explorer la tokenisation d’ETF et d’actions cotés",
+   "link": "https://cryptoast.fr/cboe-ondo-finance-tokenisation-etf-actions/",
+   "date": 1796811365000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Celui qui se prétend l’inventeur de Bitcoin s’en prend à Adam Back sur le risque quantique",
+   "link": "https://cryptoast.fr/celui-qui-se-pretend-linventeur-de-bitcoin-sen-prend-a-adam-back-sur-le-risque-quantique/",
+   "date": 1796806850000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Bitcoin à 40 800 $ : la capitulation finale a-t-elle eu lieu ? L'analyse de Vincent Ganne",
+   "link": "https://cryptoast.fr/bitcoin-a-40-800-la-capitulation-finale-a-t-elle-eu-lieu-lanalyse-de-vincent-ganne/",
+   "date": 1796805013000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "5 ans de prison pour l'utilisation de certaines cryptos ? La proposition choc du député Nicolas Sansu",
+   "link": "https://cryptoast.fr/nicolas-sansu-proposition-loi-monero-mixeurs-crypto-5-ans-prison/",
+   "date": 1796803207000,
+   "source": "Cryptoast"
+  },
   {
    "title": "Avis Coinhouse : Que vaut cette plateforme crypto française en 2026 ?",
    "link": "https://cryptoast.fr/coinhouse-avis-tuto-exchange-crypto-francais-avant-gardiste/",
@@ -83,64 +143,10 @@
    "source": "Cryptoast"
   },
   {
-   "title": "Projet d’enlèvement de Kylian Mbappé : un mode opératoire qui rappelle les cryptorapts",
-   "link": "https://cryptoast.fr/projet-enlevement-kylian-mbappe-cryptorapts/",
-   "date": 1796666808000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "Impôts : comment les ZKP permettent de prouver sa contribution sans révéler le montant exact",
-   "link": "https://cryptoast.fr/impotcible-zkp-prouver-impot-sans-reveler-montant/",
-   "date": 1796663545000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "Menace cryptographique : « Si la NSA pensait au Bitcoin, elle n’aurait pas fait d’alerte »",
-   "link": "https://cryptoast.fr/menace-cryptographique-si-nsa-pensait-bitcoin-pas-alerte/",
-   "date": 1796657524000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "Noël chez Ledger : jusqu'à 30 % de réduction et 10 $ en BTC offerts sur les signers",
-   "link": "https://cryptoast.fr/noel-chez-ledger-jusqua-30-de-reduction-et-10-en-btc-offerts-sur-les-signers/",
-   "date": 1796655648000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "La Fondation Ethereum alerte les utilisateurs de plusieurs protocoles et juge une courbe elliptique non sûre",
-   "link": "https://cryptoast.fr/fondation-ethereum-alerte-courbe-elliptique-bn254-tornado-cash-railgun/",
-   "date": 1796653094000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "« Bitcoin s'en sortira très bien » : Elon Musk rassurant face au risque quantique",
-   "link": "https://cryptoast.fr/bitcoin-risque-quantique-elon-musk/",
-   "date": 1796644363000,
-   "source": "Cryptoast"
-  },
-  {
    "title": "BN254 n’est plus sûre selon l’Ethereum Foundation, les utilisateurs de Tornado Cash invités à retirer leurs fonds",
    "link": "https://journalducoin.com/actualites/ethereum-foundation-bn254-non-sure-tornado-cash-retraits/",
    "date": 1796643000000,
    "source": "Journal du Coin"
-  },
-  {
-   "title": "Trade Republic vous offre jusqu'à 500 € en actions pour Noël – Comment en profiter ?",
-   "link": "https://cryptoast.fr/trade-republic-vous-offre-jusqua-500-e-en-actions-pour-noel-comment-en-profiter/",
-   "date": 1796632214000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "Bitcoin : de plus en plus de détenteurs de BTC se protègent du risque quantique",
-   "link": "https://cryptoast.fr/bitcoin-detenteurs-btc-se-protegent-risque-quantique/",
-   "date": 1796625029000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "Gel des bitcoins de Satoshi : Saylor fait marche arrière ?",
-   "link": "https://cryptoast.fr/bitcoin-quantique-michael-saylor-gel-btc-perdus/",
-   "date": 1796588769000,
-   "source": "Cryptoast"
   },
   {
    "title": "Bitcoin sous les 50 000 dollars pour la première fois depuis 2024, puis sous 44 000 dans la nuit",
@@ -189,20 +195,14 @@
    "link": "https://journalducoin.com/ethereum/ethereum-ia-menace-urgente-quantique/",
    "date": 1795539600000,
    "source": "Journal du Coin"
-  },
-  {
-   "title": "Faux placements en cryptos et diamants, jusqu’à 12 ans de prison requis à Nancy",
-   "link": "https://journalducoin.com/actualites/faux-placements-cryptos-diamants-prison-requis/",
-   "date": 1795536000000,
-   "source": "Journal du Coin"
   }
  ],
  "marche": {
   "stables": {
-   "t": 1796798781082,
-   "total": 280100000000,
-   "chg7": -0.0018,
-   "chg30": -0.0341
+   "t": 1796858900975,
+   "total": 280200000000,
+   "chg7": -0.0014,
+   "chg30": -0.0336
   }
  }
 }
