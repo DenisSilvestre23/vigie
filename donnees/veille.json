@@ -1,6 +1,6 @@
 {
- "maj": 1796858900975,
- "calMaj": 1796858900975,
+ "maj": 1796912978963,
+ "calMaj": 1796912978963,
  "calendrier": [
   {
    "t": 1796842800000,
@@ -16,6 +16,48 @@
   }
  ],
  "actus": [
+  {
+   "title": "Roy van Krimpen nommé COO d'OKX Europe : l'exchange vise la 1re place en Europe",
+   "link": "https://cryptoast.fr/roy-van-krimpen-nomme-coo-okx-europe-exchange-vise-la-1re-place-en-europe/",
+   "date": 1796905841000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Déclaré mort 556 fois, Bitcoin peut-il sortir renforcé de la menace quantique ?",
+   "link": "https://cryptoast.fr/bitcoin-mort-556-fois-menace-quantique/",
+   "date": 1796900414000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "De l'or dans votre PEA, c'est désormais possible avec ce nouvel ETF",
+   "link": "https://cryptoast.fr/or-dans-votre-pea-nouvel-etf/",
+   "date": 1796898602000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "21shares choisit Société Générale-FORGE comme dépositaire crypto de ses ETP Bitcoin européens",
+   "link": "https://cryptoast.fr/21shares-sg-forge-depositaire-crypto-etp-bitcoin/",
+   "date": 1796898309000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Choisir ses actions avec l'IA : InvestingPro passe à -62 % avec notre code",
+   "link": "https://cryptoast.fr/choisir-ses-actions-avec-lia-investingpro-passe-a-62-avec-notre-code/",
+   "date": 1796895017000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Polymarket : un soldat américain aurait parié 33 934 $ sur la chute de Maduro depuis un navire militaire",
+   "link": "https://cryptoast.fr/soldat-americain-pari-polymarket-chute-maduro/",
+   "date": 1796894714000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Euro numérique : les commerces auraient 18 mois pour l’accepter en magasin",
+   "link": "https://cryptoast.fr/euro-numerique-commerces-18-mois-accepter-paiements/",
+   "date": 1796890945000,
+   "source": "Cryptoast"
+  },
   {
    "title": "Après Binance, la DGCCRF sanctionne Chain of Events de 375 000 € pour publicité crypto non conforme",
    "link": "https://cryptoast.fr/dgccrf-amende-375000-euros-chain-of-events-paris-blockchain-week-mica/",
@@ -101,48 +143,6 @@
    "source": "Cryptoast"
   },
   {
-   "title": "Fed du 9 décembre : le scénario rêvé pour le Bitcoin ? L'analyse de Vincent Ganne",
-   "link": "https://cryptoast.fr/fed-du-9-decembre-le-scenario-reve-pour-le-bitcoin-lanalyse-de-vincent-ganne/",
-   "date": 1796737804000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "La communauté Bitcoin l'a rendu millionnaire pour le remercier",
-   "link": "https://cryptoast.fr/communaute-bitcoin-rendu-millionnaire-pour-remercier/",
-   "date": 1796727614000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "Les développeurs Bitcoin répondent à la menace IA avec un nouveau type d'adresse",
-   "link": "https://cryptoast.fr/10-developpeurs-bitcoin-repondent-menace-ia-nouveau-type-adresse/",
-   "date": 1796725815000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "Les validateurs de Bittensor et d’autre projets cryptos en danger après le hack de Latitude ?",
-   "link": "https://cryptoast.fr/hack-latitude-sh-validateurs-solana-bittensor-exposes/",
-   "date": 1796725435000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "Bitcoin : quelles perspectives pour le BTC en cette fin d'année ?",
-   "link": "https://cryptoast.fr/bitcoin-quelles-perspectives-pour-le-btc-en-cette-fin-dannee/",
-   "date": 1796724053000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "Épargne Bitcoin : StackinSat décroche l'agrément MiCA et lance sa V2",
-   "link": "https://cryptoast.fr/epargne-bitcoin-stackinsat-decroche-lagrement-mica-et-lance-sa-v2/",
-   "date": 1796720409000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "BlackRock s'engage pour la défense de Bitcoin",
-   "link": "https://cryptoast.fr/blackrock-engage-pour-defense-bitcoin/",
-   "date": 1796713253000,
-   "source": "Cryptoast"
-  },
-  {
    "title": "BN254 n’est plus sûre selon l’Ethereum Foundation, les utilisateurs de Tornado Cash invités à retirer leurs fonds",
    "link": "https://journalducoin.com/actualites/ethereum-foundation-bn254-non-sure-tornado-cash-retraits/",
    "date": 1796643000000,
@@ -199,10 +199,10 @@
  ],
  "marche": {
   "stables": {
-   "t": 1796858900975,
-   "total": 280200000000,
-   "chg7": -0.0014,
-   "chg30": -0.0336
+   "t": 1796912978963,
+   "total": 280800000000,
+   "chg7": 0.0018,
+   "chg30": -0.0288
   }
  }
 }
