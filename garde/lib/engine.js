@@ -372,7 +372,9 @@ function analyzeSide(d, ctx, opts) {
   const first = strong[0] || null;
   const roomR = first ? first.dist / risk : Infinity;
   // Pas d'objectif de prix : dans le même rejeu, sortir au premier obstacle coupait les gagnants et rendait le plan perdant ;
-  // garder la position tant que le feu de son sens n'est pas rouge le rendait gagnant. Le premier obstacle reste un simple repère.
+  // garder la position le rendait gagnant. Le premier obstacle reste un simple repère.
+  // Sortie (rejeu de trois ans, décembre 2026, net de frais, de financement et de glissement) : sortir au feu rouge coupait les gagnants (+0,12 R par trade) ;
+  // ne sortir que lorsque la tendance du jour passe contre la position donnait +0,71 R, mieux sur chacune des trois années et sur les 15 cryptos.
   const maxLoss = opts.maxLoss || 150, usual = opts.usualSize || 10000;
   const ideal = maxLoss / (stopPct + fee);
   const capped = ideal > usual;                         // jamais plus gros que sa taille habituelle
@@ -427,7 +429,7 @@ function analyzeSide(d, ctx, opts) {
   score = Math.round(clamp(score, 0, 100));
   const verdict = score >= 65 ? 'vert' : score >= 45 ? 'orange' : 'rouge';
   let title, advice;
-  if (verdict === 'vert') { title = 'Conditions favorables'; advice = `Les conditions sont réunies pour un${acheter ? ' achat' : 'e vente'}. Tiens-toi au plan, et laisse courir tant que le feu n'est pas rouge.`; }
+  if (verdict === 'vert') { title = 'Conditions favorables'; advice = `Les conditions sont réunies pour un${acheter ? ' achat' : 'e vente'}. Tiens-toi au plan, et garde la position tant que la tendance du jour tient.`; }
   else if (waitMacro) { title = 'Annonce imminente'; advice = `Laisse passer l'annonce avant d'ouvrir un${acheter ? ' achat' : 'e vente'}.`; }
   else if (verdict === 'orange') {
     title = bride ? 'Contre la tendance du jour' : pts.trend < 8 ? 'Pas de tendance nette' : pts.crowd <= -5 ? 'Camp surchargé' : pts.liq <= -9 ? 'Marché trop mince' : pts.liq <= -4 ? 'Volume moyen' : pts.timing <= -3 ? 'Bon sens, moment discutable' : 'Conditions moyennes';
@@ -436,7 +438,9 @@ function analyzeSide(d, ctx, opts) {
   } else { title = a <= -0.2 ? 'Contre la tendance' : 'Conditions défavorables'; advice = 'Rien ne presse : passe ton tour sur ce trade.'; }
   const all = [].concat(B.trend, B.timing, B.crowd, B.room, B.liq, B.profile);
   const reasons = all.filter(l => l.pts !== 0).sort((p, q) => Math.abs(q.pts) - Math.abs(p.pts)).slice(0, 3);
-  return { dir: d, score, verdict, title, advice, reasons, blocks: B, pts, plan, crowdRisk, align: a };
+  // Signal de sortie d'une position ouverte dans ce sens : la tendance du jour est passée contre elle. Sans historique journalier suffisant, on retombe sur le feu rouge.
+  const jourSens = jour ? d * jour.score : null, exit = jour ? contreJour : verdict === 'rouge';
+  return { dir: d, score, verdict, title, advice, reasons, blocks: B, pts, plan, crowdRisk, align: a, exit, jourSens };
 }
 
 // Le sens à afficher dans une liste : aucun quand rien n'est net (meilleur sens orange et faible).
@@ -609,7 +613,10 @@ function assessPosition(pos, orders, a, opts) {
   if (a && a.ok) {
     const s = buy ? a.long : a.short; verdict = { score: s.score, verdict: s.verdict, title: s.title };
     if (a.events && a.events.some(e => e.code === 'delist')) add('rouge', 'delist', `${sym} : ${a.events.find(e => e.code === 'delist').text}`);
-    if (s.verdict === 'rouge') add('orange', 'turn', `Le feu est rouge pour ${de} ${sym} (${s.title.toLowerCase()}) : c'est le signal de sortie du plan.`);
+    const sortir = s.exit != null ? s.exit : s.verdict === 'rouge';      // une analyse d'avant la version 4.7 n'a pas ce champ
+    if (sortir && s.jourSens != null) add('orange', 'turn', `La tendance du jour est passée contre ${de} ${sym} : c'est le signal de sortie du plan.`);
+    else if (sortir) add('orange', 'turn', `Le feu est rouge pour ${de} ${sym} (${s.title.toLowerCase()}) : c'est le signal de sortie du plan.`);
+    else if (s.verdict === 'rouge') add('info', 'weak', `Feu rouge pour ${de} ${sym}, mais la tendance du jour tient : ne renforce pas, garde ton stop. Ce n'est pas un signal de sortie.`);
     if (s.crowdRisk >= 60) add('orange', 'squeeze', `${sym} : risque élevé de retournement violent contre ${de}.`);
   }
   al.sort((x, y) => RANK[x.level] - RANK[y.level]);
@@ -694,7 +701,7 @@ function debrief(t, a, path, opts) {
   if (lost && t.adds >= 1) add('faute', 'renfort', `Tu as renforcé ${t.adds > 1 ? t.adds + ' fois ' : ''}une position qui perdait déjà.`);
   if (lost && t.durH < 1) add('faute', 'court', `Aller-retour de ${dureeFr(t.durH)} : trop court pour que la tendance joue. Ces trades-là coûtent surtout des frais.`);
   if (!lost && s && s.verdict !== 'rouge' && path && path.after != null && path.after >= 2 * stopPct && t.durH < 48)
-    add('faute', 'tot', `Gagnant coupé tôt : dans les 24 h après ta sortie, le prix a encore fait ${fmtAbsPct(path.after)} dans ton sens. Le plan disait de garder tant que le feu n'était pas rouge.`);
+    add('faute', 'tot', `Gagnant coupé tôt : dans les 24 h après ta sortie, le prix a encore fait ${fmtAbsPct(path.after)} dans ton sens. Le plan dit de garder tant que la tendance du jour tient.`);
   if (!lost && t.durH >= 24) add('bien', 'tenu', `Gagnant tenu ${dureeFr(t.durH)} : ce sont ces trades-là qui paient les stops.`);
   if (lost && -t.net <= 1.1 * maxLoss && !P.some(x => x.code === 'stop')) add('bien', 'coupe', `Perte coupée à ${fmtUsd(-t.net)}, dans ta limite.`);
   const cost = t.fee - t.funding;
