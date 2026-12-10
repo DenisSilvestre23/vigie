@@ -1,4 +1,4 @@
-// Suite « 3 ans » du banc d'essai (10 décembre 2026) : à coller dans la page de Vigie après banc.js et BT.load(BT.SYMS, 1245).
+// Suite « 3 ans » du banc d'essai (10 décembre 2026) : à coller dans la page de Vigie après banc.js (banc-suite.js n'est pas nécessaire).
 // Différences avec banc-suite.js : 200 bougies journalières comme l'appli (au lieu de 60), lignes allégées, résultats par année,
 // simulation de portefeuille (plafond de risque global), coût réel du financement.
 // Lancement (dans la console de la page de Vigie, après avoir collé banc.js puis ce fichier) :
@@ -7,6 +7,7 @@
 //   BT.rows = await BT.scan4(BT.SYMS, BT.from, BT.now); BT.prep()   // environ 2 minutes
 //   BT.until(r => r.score < 45, 'u45'); BT.until(r => r.dj != null && r.dj <= -0.25, 'udj')
 //   tr = BT.T2(r => r.v === 'vert', 'udj', 99999, 2); tr.reduce((a, x) => a + x.n, 0) / tr.length   // moyenne nette par trade, en R
+BT.SYMS = BT.SYMS || ['BTCUSDT', 'ETHUSDT', 'SOLUSDT', 'INJUSDT', 'NEARUSDT', 'HYPEUSDT', 'ARBUSDT', 'XRPUSDT', 'DOGEUSDT', 'SUIUSDT', 'AVAXUSDT', 'ADAUSDT', 'BNBUSDT', 'LINKUSDT', '1000PEPEUSDT'];
 BT.inputAt2 = (s, t) => {
   const D = BT.data[s], b = BT.data.BTCUSDT, ub = BT.ub, H = 3600000, Q = 900000; if (!D || !b) return null;
   const cut = (K, e, n) => { const st = Math.max(0, e - n), o = {}; for (const k in K) o[k] = K[k].slice(st, e); return o; };
