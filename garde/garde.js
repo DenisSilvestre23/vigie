@@ -118,7 +118,7 @@ function createGarde(o) {
   const favLine = a => { const b = a.clear && a[a.clear]; return `• ${a.sym} : ${b ? `${sens(a.clear)} ${b.score} ${ICON[b.verdict] || ''}` : 'rien de net'}`.trim(); };
   function planLine(a, k) {
     const p = a[k].plan; if (!p) return '';
-    return `Plan : entrée vers ${F.price(p.entry)}, stop ${F.price(p.stop)} (${F.absPct(p.stopPct)}), sortie quand le feu passe au rouge. Taille ${F.usd(p.size)} pour risquer ${F.usd(p.lossAtStop != null ? p.lossAtStop : p.maxLoss)} au stop.`;
+    return `Plan : entrée vers ${F.price(p.entry)}, stop ${F.price(p.stop)} (${F.absPct(p.stopPct)}), sortie quand la tendance du jour se retourne. Taille ${F.usd(p.size)} pour risquer ${F.usd(p.lossAtStop != null ? p.lossAtStop : p.maxLoss)} au stop.`;
   }
   function analyseText(a) {
     const L = [`${a.sym} à ${F.price(a.price)} $.${a.backdrop ? ' Bitcoin sur 4 h et 1 jour : ' + a.backdrop.label + '.' : ''}`];
