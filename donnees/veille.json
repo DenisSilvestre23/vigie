@@ -1,6 +1,6 @@
 {
- "maj": 1796912978963,
- "calMaj": 1796912978963,
+ "maj": 1796976300561,
+ "calMaj": 1796976300561,
  "calendrier": [
   {
    "t": 1796842800000,
@@ -16,6 +16,24 @@
   }
  ],
  "actus": [
+  {
+   "title": "Le Bitcoin retombe sous les 50 000 dollars après la hausse des taux de la Fed",
+   "link": "https://cryptoast.fr/bitcoin-sous-50000-dollars-hausse-taux-fed/",
+   "date": 1796936233000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Coinbase prévoit de rendre les bitcoins qu’elle conserve résistants au quantique d’ici le 19 janvier 2027",
+   "link": "https://cryptoast.fr/coinbase-migration-post-quantique-bitcoin-janvier-2027/",
+   "date": 1796913910000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Société Générale-FORGE ouvre l’achat et la vente de Bitcoin, Solana et Ethereum aux institutionnels",
+   "link": "https://cryptoast.fr/sg-forge-achat-vente-cryptomonnaies-sg-markets/",
+   "date": 1796913308000,
+   "source": "Cryptoast"
+  },
   {
    "title": "Roy van Krimpen nommé COO d'OKX Europe : l'exchange vise la 1re place en Europe",
    "link": "https://cryptoast.fr/roy-van-krimpen-nomme-coo-okx-europe-exchange-vise-la-1re-place-en-europe/",
@@ -125,24 +143,6 @@
    "source": "Cryptoast"
   },
   {
-   "title": "Qivalis annonce le lancement de son stablecoin en euro EURqi sur Ethereum en 2027",
-   "link": "https://cryptoast.fr/qivalis-lance-stablecoin-eurqi-ethereum-mica-euro/",
-   "date": 1796747216000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "« La tokenisation pourrait être la principale transformation des marchés depuis leur dématérialisation »",
-   "link": "https://cryptoast.fr/rapport-franco-allemand-tokenisation-finance-numerique/",
-   "date": 1796743657000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "Investissements : 34% des Français prévoient l’achat d’actions, 12% détiennent déjà des cryptos (AMF)",
-   "link": "https://cryptoast.fr/amf-francais-actions-cryptos-arnaques-2026/",
-   "date": 1796740356000,
-   "source": "Cryptoast"
-  },
-  {
    "title": "BN254 n’est plus sûre selon l’Ethereum Foundation, les utilisateurs de Tornado Cash invités à retirer leurs fonds",
    "link": "https://journalducoin.com/actualites/ethereum-foundation-bn254-non-sure-tornado-cash-retraits/",
    "date": 1796643000000,
@@ -199,10 +199,10 @@
  ],
  "marche": {
   "stables": {
-   "t": 1796912978963,
-   "total": 280800000000,
-   "chg7": 0.0018,
-   "chg30": -0.0288
+   "t": 1796976300561,
+   "total": 280500000000,
+   "chg7": 0.0036,
+   "chg30": -0.0266
   }
  }
 }
