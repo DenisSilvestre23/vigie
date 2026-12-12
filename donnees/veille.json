@@ -1,6 +1,6 @@
 {
- "maj": 1796976300561,
- "calMaj": 1796976300561,
+ "maj": 1797039120151,
+ "calMaj": 1797039120151,
  "calendrier": [
   {
    "t": 1796842800000,
@@ -16,6 +16,42 @@
   }
  ],
  "actus": [
+  {
+   "title": "Crypto-rapt à Nancy : de 10 à 14 ans de prison pour les trois ravisseurs",
+   "link": "https://cryptoast.fr/crypto-rapt-nancy-belle-mere-influenceur-condamnation/",
+   "date": 1797019960000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Cryptos non déclarées : Bercy prépare-t-il un guichet de régularisation pour 2027 ?",
+   "link": "https://cryptoast.fr/cryptos-non-declarees-bercy-guichet-regularisation-2027/",
+   "date": 1796992618000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Faille Ledger : vos Bitcoin sont-ils concernés par la faille des adresses Taproot ?",
+   "link": "https://cryptoast.fr/faille-ledger-bitcoin-concernes-faille-adresses-taproot/",
+   "date": 1796987722000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Société Générale-FORGE ouvre l’achat et la vente de bitcoin, d’ether et de solana à ses clients institutionnels",
+   "link": "https://journalducoin.com/actualites/sg-forge-achat-vente-bitcoin-ether-solana-institutionnels/",
+   "date": 1796985000000,
+   "source": "Journal du Coin"
+  },
+  {
+   "title": "Bitcoin : 3 raisons d’y croire encore après la panique quantique",
+   "link": "https://cryptoast.fr/bitcoin-3-raisons-croire-encore-panique-quantique/",
+   "date": 1796983576000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "« Je n’ai jamais vu un fonds surperformer la simple détention de Bitcoin », affirme le PDG d’OKX",
+   "link": "https://cryptoast.fr/bitcoin-star-xu-okx-fonds-investissement-performance/",
+   "date": 1796979279000,
+   "source": "Cryptoast"
+  },
   {
    "title": "Le Bitcoin retombe sous les 50 000 dollars après la hausse des taux de la Fed",
    "link": "https://cryptoast.fr/bitcoin-sous-50000-dollars-hausse-taux-fed/",
@@ -113,36 +149,6 @@
    "source": "Journal du Coin"
   },
   {
-   "title": "Cboe et Ondo Finance signent un accord pour explorer la tokenisation d’ETF et d’actions cotés",
-   "link": "https://cryptoast.fr/cboe-ondo-finance-tokenisation-etf-actions/",
-   "date": 1796811365000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "Celui qui se prétend l’inventeur de Bitcoin s’en prend à Adam Back sur le risque quantique",
-   "link": "https://cryptoast.fr/celui-qui-se-pretend-linventeur-de-bitcoin-sen-prend-a-adam-back-sur-le-risque-quantique/",
-   "date": 1796806850000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "Bitcoin à 40 800 $ : la capitulation finale a-t-elle eu lieu ? L'analyse de Vincent Ganne",
-   "link": "https://cryptoast.fr/bitcoin-a-40-800-la-capitulation-finale-a-t-elle-eu-lieu-lanalyse-de-vincent-ganne/",
-   "date": 1796805013000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "5 ans de prison pour l'utilisation de certaines cryptos ? La proposition choc du député Nicolas Sansu",
-   "link": "https://cryptoast.fr/nicolas-sansu-proposition-loi-monero-mixeurs-crypto-5-ans-prison/",
-   "date": 1796803207000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "Avis Coinhouse : Que vaut cette plateforme crypto française en 2026 ?",
-   "link": "https://cryptoast.fr/coinhouse-avis-tuto-exchange-crypto-francais-avant-gardiste/",
-   "date": 1796797240000,
-   "source": "Cryptoast"
-  },
-  {
    "title": "BN254 n’est plus sûre selon l’Ethereum Foundation, les utilisateurs de Tornado Cash invités à retirer leurs fonds",
    "link": "https://journalducoin.com/actualites/ethereum-foundation-bn254-non-sure-tornado-cash-retraits/",
    "date": 1796643000000,
@@ -189,20 +195,14 @@
    "link": "https://journalducoin.com/bitcoin/10-000-adresses-bitcoin-presumees-perdues-deplace/",
    "date": 1795582800000,
    "source": "Journal du Coin"
-  },
-  {
-   "title": "Ethereum : l’IA devient une menace plus urgente que le quantique",
-   "link": "https://journalducoin.com/ethereum/ethereum-ia-menace-urgente-quantique/",
-   "date": 1795539600000,
-   "source": "Journal du Coin"
   }
  ],
  "marche": {
   "stables": {
-   "t": 1796976300561,
-   "total": 280500000000,
-   "chg7": 0.0036,
-   "chg30": -0.0266
+   "t": 1797039120151,
+   "total": 280800000000,
+   "chg7": 0.0068,
+   "chg30": -0.0242
   }
  }
 }
