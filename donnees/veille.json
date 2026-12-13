@@ -1,6 +1,6 @@
 {
- "maj": 1797187468770,
- "calMaj": 1797187468770,
+ "maj": 1797201756629,
+ "calMaj": 1797201756629,
  "calendrier": [
   {
    "t": 1797341400000,
@@ -12,6 +12,12 @@
   }
  ],
  "actus": [
+  {
+   "title": "Bitcoin : des agents IA évaluent une solution contre la menace quantique",
+   "link": "https://cryptoast.fr/bitcoin-agents-ia-shrincs-menace-quantique/",
+   "date": 1797196054000,
+   "source": "Cryptoast"
+  },
   {
    "title": "« Si Ethereum s’effondre je perds 90% de ma fortune », déclare Vitalik Buterin",
    "link": "https://cryptoast.fr/vitalik-buterin-ethereum-90-fortune-cyberattaque-ia/",
@@ -133,12 +139,6 @@
    "source": "Cryptoast"
   },
   {
-   "title": "Polymarket : un soldat américain aurait parié 33 934 $ sur la chute de Maduro depuis un navire militaire",
-   "link": "https://cryptoast.fr/soldat-americain-pari-polymarket-chute-maduro/",
-   "date": 1796894714000,
-   "source": "Cryptoast"
-  },
-  {
    "title": "GameStop a vendu tous ses bitcoins : 328,7 millions de dollars encaissés et des options dénouées",
    "link": "https://journalducoin.com/actualites/gamestop-vend-tous-ses-bitcoins-328-millions/",
    "date": 1796812200000,
@@ -195,7 +195,7 @@
  ],
  "marche": {
   "stables": {
-   "t": 1797187468770,
+   "t": 1797201756629,
    "total": 281100000000,
    "chg7": 0.0106,
    "chg30": -0.0203
