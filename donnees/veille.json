@@ -1,6 +1,6 @@
 {
- "maj": 1797147272608,
- "calMaj": 1797147272608,
+ "maj": 1797187468770,
+ "calMaj": 1797187468770,
  "calendrier": [
   {
    "t": 1797341400000,
@@ -12,6 +12,18 @@
   }
  ],
  "actus": [
+  {
+   "title": "« Si Ethereum s’effondre je perds 90% de ma fortune », déclare Vitalik Buterin",
+   "link": "https://cryptoast.fr/vitalik-buterin-ethereum-90-fortune-cyberattaque-ia/",
+   "date": 1797185491000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Chute du Bitcoin : peut-on vraiment la comparer à la bulle des tulipes de 1637 ?",
+   "link": "https://cryptoast.fr/chute-bitcoin-bulle-tulipes-1637/",
+   "date": 1797164897000,
+   "source": "Cryptoast"
+  },
   {
    "title": "Pourquoi Stellar (XLM) gagne plus de 20% sur une semaine alors que le marché crypto s’effondre ?",
    "link": "https://cryptoast.fr/stellar-xlm-rebond-20-pourcent-quantique/",
@@ -127,18 +139,6 @@
    "source": "Cryptoast"
   },
   {
-   "title": "Euro numérique : les commerces auraient 18 mois pour l’accepter en magasin",
-   "link": "https://cryptoast.fr/euro-numerique-commerces-18-mois-accepter-paiements/",
-   "date": 1796890945000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "Après Binance, la DGCCRF sanctionne Chain of Events de 375 000 € pour publicité crypto non conforme",
-   "link": "https://cryptoast.fr/dgccrf-amende-375000-euros-chain-of-events-paris-blockchain-week-mica/",
-   "date": 1796841304000,
-   "source": "Cryptoast"
-  },
-  {
    "title": "GameStop a vendu tous ses bitcoins : 328,7 millions de dollars encaissés et des options dénouées",
    "link": "https://journalducoin.com/actualites/gamestop-vend-tous-ses-bitcoins-328-millions/",
    "date": 1796812200000,
@@ -195,9 +195,9 @@
  ],
  "marche": {
   "stables": {
-   "t": 1797147272608,
+   "t": 1797187468770,
    "total": 281100000000,
-   "chg7": 0.0107,
+   "chg7": 0.0106,
    "chg30": -0.0203
   }
  }
