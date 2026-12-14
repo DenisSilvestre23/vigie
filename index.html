@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-F9cv1d7hFaI9BVJ6AmI89ft0yz+nBpyemxm5GBagQ24=' 'sha256-tXcfyFK1RImpgfpUfBqtChYxzfUPRhcwxlivNGGUXYk=' 'sha256-YyyJdT7aEHoV5EMxAEq8iSNJTHHRSXmfrUKYUPBq85I=' 'sha256-R/nkeR6WIj1WPyKNRSjhkC1vpW8x0fPDwyKcIx/fWUM='; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src https://fapi.binance.com wss://fstream.binance.com https://data-api.binance.vision https://www.binance.com/bapi/composite/v1/public/cms/ https://raw.githubusercontent.com/DenisSilvestre23/vigie/ https://api.bybit.com https://www.okx.com/api/v5/public/ https://api.hyperliquid.xyz https://www.deribit.com/api/v2/public/ https://api.exchange.coinbase.com https://api.alternative.me https://api.coingecko.com https://api.rss2json.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xz/pS51HrGJzaJhRkP+1j+YZ1bT+lwDszOGp9OCW644=' 'sha256-tXcfyFK1RImpgfpUfBqtChYxzfUPRhcwxlivNGGUXYk=' 'sha256-ALnMxEikjBLMHBm1IhTivzek0EmyGkEsBIbE8on6jFk=' 'sha256-/0u4EPCerZZAscH0+z4HdkZ0oQt9GR4EyRanrzityrY='; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src https://fapi.binance.com wss://fstream.binance.com https://data-api.binance.vision https://www.binance.com/bapi/composite/v1/public/cms/ https://raw.githubusercontent.com/DenisSilvestre23/vigie/ https://api.bybit.com https://www.okx.com/api/v5/public/ https://api.hyperliquid.xyz https://www.deribit.com/api/v2/public/ https://api.exchange.coinbase.com https://api.alternative.me https://api.coingecko.com https://api.rss2json.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://fapi.binance.com" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -864,14 +864,21 @@ function contractEvents(inp, now) {
 // pos   : { symbol, amt (positif = achat, négatif = vente), entry, mark, pnl, liq, notional }
 // ordres: [{ symbol, side 'BUY'|'SELL', type, trigger, close, reduce }]
 const RANK = { rouge: 0, orange: 1, info: 2 };
+// Le stop d'une position : un ordre stop dans le sens opposé, du même côté en mode « couverture », placé du côté de la perte.
+// Un stop suiveur compte aussi, même si son prix d'activation n'est pas encore atteint : son prix n'est alors pas connu (price null).
 function findStop(pos, orders) {
-  const want = pos.amt > 0 ? 'SELL' : 'BUY';
-  const c = (orders || []).filter(o => o.symbol === pos.symbol && o.side === want && /STOP/.test(o.type || '') && !/TAKE_PROFIT/.test(o.type || '') &&
-    isFinite(o.trigger) && o.trigger > 0 && (pos.amt > 0 ? o.trigger < pos.mark : o.trigger > pos.mark));
-  if (!c.length) return null;
-  c.sort((a, b) => Math.abs(a.trigger - pos.mark) - Math.abs(b.trigger - pos.mark));     // le stop le plus proche du prix
-  return { price: c[0].trigger, loss: (c[0].trigger - pos.entry) * pos.amt, type: c[0].type };
+  const want = pos.amt > 0 ? 'SELL' : 'BUY', cote = pos.pside || 'BOTH';
+  const mine = (orders || []).filter(o => o.symbol === pos.symbol && o.side === want && /STOP/.test(o.type || '') && !/TAKE_PROFIT/.test(o.type || '') &&
+    (cote === 'BOTH' || !o.pside || o.pside === 'BOTH' || o.pside === cote));
+  const c = mine.filter(o => isFinite(o.trigger) && o.trigger > 0 && (pos.amt > 0 ? o.trigger < pos.mark : o.trigger > pos.mark));
+  if (c.length) {
+    c.sort((a, b) => Math.abs(a.trigger - pos.mark) - Math.abs(b.trigger - pos.mark));     // le stop le plus proche du prix
+    return { price: c[0].trigger, loss: (c[0].trigger - pos.entry) * pos.amt, type: c[0].type };
+  }
+  const suiveur = mine.find(o => /TRAILING/.test(o.type || ''));
+  return suiveur ? { price: null, loss: null, type: suiveur.type, trailing: true, callback: suiveur.callback || null } : null;
 }
+const stopTexte = p => (p.stop ? (p.stop.price ? fmtPrice(p.stop.price) : 'suiveur') : p.stopUnknown ? 'non vérifié' : 'aucun');
 function assessPosition(pos, orders, a, opts) {
   opts = opts || {};
   const maxLoss = opts.maxLoss || 150, usual = opts.usualSize || 10000;
@@ -879,10 +886,11 @@ function assessPosition(pos, orders, a, opts) {
   const notional = Math.abs(pos.notional || pos.amt * pos.mark);
   const pnlPct = pos.entry > 0 ? (pos.mark - pos.entry) / pos.entry * (buy ? 1 : -1) : 0;
   const stop = findStop(pos, orders);
+  const stopUnknown = !stop && opts.stopsKnown === false;      // Binance n'a pas renvoyé toute la liste des ordres : impossible d'affirmer qu'il n'y a pas de stop
   const liqDist = pos.liq > 0 ? Math.abs(pos.liq - pos.mark) / pos.mark : null;
   const al = [], add = (level, code, text) => al.push({ level, code, text, symbol: pos.symbol });
-  if (!stop) add('rouge', 'nostop', `Pas de stop sur ${de} ${sym} (${fmtUsd(notional)} engagés).`);
-  else if (stop.loss < -2 * maxLoss) add('orange', 'farstop', `Ton stop sur ${sym} te coûterait ${fmtUsd(Math.abs(stop.loss))}, plus du double de ta limite de ${fmtUsd(maxLoss)}.`);
+  if (!stop) { if (!stopUnknown) add('rouge', 'nostop', `Pas de stop sur ${de} ${sym} (${fmtUsd(notional)} engagés).`); }
+  else if (stop.loss != null && stop.loss < -2 * maxLoss) add('orange', 'farstop', `Ton stop sur ${sym} te coûterait ${fmtUsd(Math.abs(stop.loss))}, plus du double de ta limite de ${fmtUsd(maxLoss)}.`);
   if (pos.pnl <= -2 * maxLoss) add('rouge', 'loss2', `${sym} : perte en cours de ${fmtUsd(Math.abs(pos.pnl))}, le double de ta limite de ${fmtUsd(maxLoss)}.`);
   else if (pos.pnl <= -maxLoss) add('orange', 'loss1', `${sym} : perte en cours de ${fmtUsd(Math.abs(pos.pnl))}. Ta limite par trade (${fmtUsd(maxLoss)}) est dépassée.`);
   // Prix parti contre lui : jamais avant le stop du plan (2 fois le mouvement horaire), et jamais avant 2 %.
@@ -906,13 +914,14 @@ function assessPosition(pos, orders, a, opts) {
     if (s.crowdRisk >= 60) add('orange', 'squeeze', `${sym} : risque élevé de retournement violent contre ${de}.`);
   }
   al.sort((x, y) => RANK[x.level] - RANK[y.level]);
-  return { symbol: pos.symbol, sym, dir: buy ? 1 : -1, mot, notional, entry: pos.entry, mark: pos.mark, pnl: pos.pnl, pnlPct, stop, liqDist, verdict, alerts: al,
+  return { symbol: pos.symbol, sym, dir: buy ? 1 : -1, mot, notional, entry: pos.entry, mark: pos.mark, pnl: pos.pnl, pnlPct, stop, stopUnknown, liqDist, verdict, alerts: al,
     level: al.length ? al[0].level : 'ok' };
 }
 function assessAccount(snap, analyses, opts) {
   opts = opts || {};
   const usual = opts.usualSize || 10000;
-  const ps = (snap.positions || []).map(p => assessPosition(p, snap.orders, analyses && analyses[p.symbol], opts));
+  const stopsKnown = snap.stopsKnown !== false, po = stopsKnown ? opts : Object.assign({}, opts, { stopsKnown: false });
+  const ps = (snap.positions || []).map(p => assessPosition(p, snap.orders, analyses && analyses[p.symbol], po));
   ps.sort((x, y) => (RANK[x.level] == null ? 3 : RANK[x.level]) - (RANK[y.level] == null ? 3 : RANK[y.level]) || y.notional - x.notional);
   const exposure = ps.reduce((s, p) => s + p.notional, 0), pnl = ps.reduce((s, p) => s + p.pnl, 0);
   const alerts = [];
@@ -921,7 +930,7 @@ function assessAccount(snap, analyses, opts) {
   if (ps.length >= 2 && (sells === ps.length || buys === ps.length)) alerts.push({ level: 'info', code: 'samebet', text: `Tes ${ps.length} ${sells ? 'ventes' : 'achats'} sont un seul et même pari : si le marché ${sells ? 'rebondit' : 'chute'}, ${sells ? 'elles' : 'ils'} perdent ensemble.` });
   for (const p of ps) for (const x of p.alerts) alerts.push(x);
   alerts.sort((x, y) => RANK[x.level] - RANK[y.level]);
-  return { positions: ps, alerts, totals: { n: ps.length, exposure, pnl, nostop: ps.filter(p => !p.stop).length },
+  return { positions: ps, alerts, stopsKnown, totals: { n: ps.length, exposure, pnl, nostop: ps.filter(p => !p.stop && !p.stopUnknown).length, inconnu: ps.filter(p => p.stopUnknown).length },
     level: alerts.length ? alerts[0].level : 'ok' };
 }
 
@@ -1010,7 +1019,7 @@ function debriefSummary(list) {
   return { n: list.length, net, win: list.length ? wins / list.length : 0, clean, fautes: Object.keys(by).map(k => by[k]).sort((x, y) => x.net - y.net) };
 }
 
-const api = { ema, rsi, atr, adx, pivots, parseKlines, closedOnly, trendTF, trendSet, trendLabel, buildLevels, slippage, analyze, findStop, assessPosition, assessAccount, contractEvents, macroSoon, bilan, roundTrips, debrief, debriefSummary,
+const api = { ema, rsi, atr, adx, pivots, parseKlines, closedOnly, trendTF, trendSet, trendLabel, buildLevels, slippage, analyze, findStop, stopTexte, assessPosition, assessAccount, contractEvents, macroSoon, bilan, roundTrips, debrief, debriefSummary,
   fmt: { fr, price: fmtPrice, pct: fmtPct, absPct: fmtAbsPct, usd: fmtUsd, vol: fmtVol, coin: coinName, heure: heureFr, jour: jourFr, dayKey, duree: dureeFr }, TF_NAME };
 if (typeof module !== 'undefined' && module.exports) module.exports = api;
 root.Vigie = api;
@@ -1382,17 +1391,29 @@ async function serverOffset() {
   try { const r = await fetch(base() + '/fapi/v1/time'); const j = await r.json(); offset = +j.serverTime - Date.now(); } catch (e) { return 0; }
   return offset;
 }
+// Une demande à Binance. Une coupure de réseau d'une seconde ne doit ni faire échouer une lecture ni faire croire
+// qu'il n'y a pas de stop : une lecture (GET) est donc retentée deux fois, après une courte pause, et aucune demande
+// n'attend plus de 15 secondes. L'essai à blanc de canTrade (POST) n'est jamais retenté.
+const pause = ms => new Promise(res => setTimeout(res, ms));
+const delai = ms => (typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function' ? AbortSignal.timeout(ms) : undefined);
+const PAUSES = [0, 400, 1500];
 async function raw(host, path, creds, params, method) {
-  const qs = (params ? params + '&' : '') + 'recvWindow=10000&timestamp=' + (Date.now() + await serverOffset());
-  const sig = await creds.sign(qs);
-  let r;
-  try { r = await fetch(host + path + '?' + qs + '&signature=' + sig, { method: method || 'GET', headers: { 'X-MBX-APIKEY': creds.key }, cache: 'no-store' }); }
-  catch (e) { throw fail('net', 'Pas de connexion à Binance.'); }
-  let j = null; try { j = await r.json(); } catch (e) { /* réponse illisible */ }
-  return { r, j };
+  const essais = !method || method === 'GET' ? PAUSES.length : 1;
+  for (let i = 0; ; i++) {
+    if (PAUSES[i]) await pause(root.VIGIE_SANS_PAUSE ? 0 : PAUSES[i]);
+    const qs = (params ? params + '&' : '') + 'recvWindow=10000&timestamp=' + (Date.now() + await serverOffset());
+    const sig = await creds.sign(qs);
+    let r;
+    try { r = await fetch(host + path + '?' + qs + '&signature=' + sig, { method: method || 'GET', headers: { 'X-MBX-APIKEY': creds.key }, cache: 'no-store', signal: delai(15000) }); }
+    catch (e) { if (i + 1 < essais) continue; throw fail('net', essais > 1 ? 'Binance ne répond pas (' + essais + ' essais). Réessaie dans une minute.' : 'Pas de connexion à Binance.'); }
+    if (r.status >= 500 && r.status <= 504 && i + 1 < essais) continue;       // panne passagère du côté de Binance
+    let j = null; try { j = await r.json(); } catch (e) { /* réponse illisible */ }
+    return { r, j };
+  }
 }
 async function signed(path, creds, params) {
-  const { r, j } = await raw(base(), path, creds, params);
+  let { r, j } = await raw(base(), path, creds, params);
+  if (!(r.ok && j != null) && j && j.code === -1021) { offset = null; ({ r, j } = await raw(base(), path, creds, params)); }      // horloge décalée : on se recale et on redemande une fois
   if (r.ok && j != null) return j;
   const c = j && j.code;
   if (c === -1021) { offset = null; throw fail('time', 'Horloge décalée par rapport à Binance. Réessaie.'); }
@@ -1407,26 +1428,31 @@ const soft = p => p.then(v => v, () => null);
 const num = v => { const n = +v; return isFinite(n) ? n : 0; };
 
 // Photo du compte : positions ouvertes, ordres stop en attente, solde.
+// stopsKnown : vrai seulement si les DEUX listes d'ordres ont été lues. Sinon on ne peut pas affirmer qu'une position
+// n'a pas de stop, et personne ne doit le dire à sa place : warn donne la raison, pour le journal.
 async function snapshot(creds) {
+  const warn = [], note = (p, quoi) => p.then(v => v, e => { warn.push(quoi + ' : ' + (e && e.message || 'erreur')); return null; });
   const [pr, algo, open, acc] = await Promise.all([
     signed('/fapi/v3/positionRisk', creds),
-    soft(signed('/fapi/v1/openAlgoOrders', creds)),      // ordres conditionnels (stop, take-profit, stop suiveur)
-    soft(signed('/fapi/v1/openOrders', creds)),
+    note(signed('/fapi/v1/openAlgoOrders', creds), 'ordres stop'),      // ordres conditionnels (stop, take-profit, stop suiveur)
+    note(signed('/fapi/v1/openOrders', creds), 'ordres en attente'),
     soft(signed('/fapi/v3/account', creds))
   ]);
   const positions = list(pr).filter(p => Math.abs(num(p.positionAmt)) > 0).map(p => {
     const amt = num(p.positionAmt), mark = num(p.markPrice);
-    return { symbol: p.symbol, amt, entry: num(p.entryPrice), mark, pnl: num(p.unRealizedProfit != null ? p.unRealizedProfit : p.unrealizedProfit),
+    return { symbol: p.symbol, pside: p.positionSide || 'BOTH', amt, entry: num(p.entryPrice), mark, pnl: num(p.unRealizedProfit != null ? p.unRealizedProfit : p.unrealizedProfit),
       liq: num(p.liquidationPrice), notional: num(p.notional) || amt * mark, updated: num(p.updateTime) };
   });
   const orders = [];
   for (const o of list(algo)) {
     if (o.algoStatus && !/^(NEW|WORKING|ACTIVE)$/i.test(o.algoStatus)) continue;
-    orders.push({ symbol: o.symbol, side: o.side, type: o.orderType || o.type || '', trigger: num(o.triggerPrice != null ? o.triggerPrice : o.stopPrice), close: !!o.closePosition, reduce: !!o.reduceOnly });
+    orders.push({ symbol: o.symbol, side: o.side, pside: o.positionSide || 'BOTH', type: o.orderType || o.type || '', trigger: num(o.triggerPrice != null ? o.triggerPrice : o.stopPrice),
+      activate: num(o.activatePrice), callback: num(o.callbackRate != null ? o.callbackRate : o.priceRate), close: !!o.closePosition, reduce: !!o.reduceOnly });
   }
-  for (const o of list(open)) orders.push({ symbol: o.symbol, side: o.side, type: o.origType || o.type || '', trigger: num(o.stopPrice), close: !!o.closePosition, reduce: !!o.reduceOnly });
+  for (const o of list(open)) orders.push({ symbol: o.symbol, side: o.side, pside: o.positionSide || 'BOTH', type: o.origType || o.type || '', trigger: num(o.stopPrice),
+    activate: num(o.activatePrice), callback: num(o.priceRate), close: !!o.closePosition, reduce: !!o.reduceOnly });
   const balance = acc ? { wallet: num(acc.totalWalletBalance), unrealized: num(acc.totalUnrealizedProfit), margin: num(acc.totalMarginBalance), available: num(acc.availableBalance) } : null;
-  return { positions, orders, balance, stopsKnown: algo != null || open != null, time: Date.now() };
+  return { positions, orders, balance, stopsKnown: algo != null && open != null, warn, time: Date.now() };
 }
 
 // Historique des gains, frais et financements sur les derniers jours (Binance garde environ trois mois).
@@ -1559,7 +1585,7 @@ const store = {
   set(k, v) { try { localStorage.setItem('vigie.' + k, JSON.stringify(v)); } catch (e) { /* stockage indisponible : on continue sans */ } },
   del(k) { try { localStorage.removeItem('vigie.' + k); } catch (e) { /* idem */ } }
 };
-const VERSION = 'Version 4.8, du 13 décembre 2026';
+const VERSION = 'Version 4.9, du 14 décembre 2026';
 const FAVS = ['INJUSDT', 'NEARUSDT', 'SOLUSDT', 'HYPEUSDT', 'ARBUSDT', 'BTCUSDT', 'ETHUSDT'];
 // Ce qui revient de la mémoire du téléphone ou d'un fichier importé est contrôlé avant d'être utilisé ou affiché.
 const SYM = /^[A-Z0-9]{2,20}USDT$/;
@@ -1801,17 +1827,17 @@ function viewGarde() {
   if (!r) return h + (g.err ? `<div class="msg" role="alert"><p>${esc(g.err)}</p><div class="actions"><button class="btn main" data-act="g-refresh">Réessayer</button>${g.mode === 'live' ? '<button class="btn" data-act="g-off">Déconnecter mon compte</button>' : ''}</div></div>`
     : `<div class="verdict wait ${g.mode === 'demo' ? '' : 'first'}"><div class="feu"></div><div><h2>Lecture du compte</h2><p class="advice">Positions et ordres en attente…</p></div><div></div></div>`);
   const t = r.totals, reds = r.alerts.filter(x => x.level === 'rouge').length, oranges = r.alerts.filter(x => x.level === 'orange').length, v = r.level === 'rouge' ? 'rouge' : r.level === 'orange' ? 'orange' : 'vert';
-  const title = !t.n ? 'Aucune position ouverte' : reds ? `${reds} point${reds > 1 ? 's' : ''} à régler tout de suite` : oranges ? `${oranges} point${oranges > 1 ? 's' : ''} à surveiller` : 'Tout est sous contrôle';
+  const title = !t.n ? 'Aucune position ouverte' : reds ? `${reds} point${reds > 1 ? 's' : ''} à régler tout de suite` : oranges ? `${oranges} point${oranges > 1 ? 's' : ''} à surveiller` : !g.stopsKnown ? 'Stops à vérifier' : 'Tout est sous contrôle';
   h += `<section class="verdict v-${v} ${g.mode === 'demo' ? '' : 'first'}" aria-live="polite"><div class="feu" role="img" aria-label="Feu ${v}"></div>
     <div><h2>${title}</h2><p class="advice">${t.n ? `${t.n} position${t.n > 1 ? 's' : ''}, ${F.usd(t.exposure)} engagés.` : 'Rien à surveiller pour le moment.'}</p></div>
     <div class="note" style="font-size:22px">${t.n ? (t.pnl > 0 ? '+' : '') + F.usd(t.pnl) : ''}<small>${t.n ? 'en cours' : ''}</small></div></section>`;
-  if (!g.stopsKnown && t.n) h += `<p class="flag f-wait">Binance n'a pas renvoyé la liste des ordres stop : l'absence de stop ne peut pas être vérifiée pour l'instant.</p>`;
+  if (!g.stopsKnown && t.n) h += `<p class="flag f-wait">Binance n'a pas renvoyé la liste de tes ordres stop : Vigie ne peut pas vérifier tes stops pour l'instant. Regarde-les dans Binance, ou touche « Actualiser ».</p>`;
   if (r.alerts.length) h += `<ul class="reasons">${r.alerts.map(x => `<li class="${x.level === 'rouge' ? 'con' : x.level === 'orange' ? 'warn' : ''}">${esc(x.text)}</li>`).join('')}</ul>`;
   if (t.n) h += `<section class="block"><h3>Tes positions</h3>${r.positions.map(p => `<div class="pos">
       <div class="ph"><span class="dot" style="--c:var(--${lvl(p.level)}${p.level === 'ok' ? '-l' : ''})"></span><b>${esc(p.sym)}</b><span class="pm">${p.dir > 0 ? 'Achat' : 'Vente'}, ${F.usd(p.notional)}</span>
         <span class="pp ${p.pnl >= 0 ? 'up-t' : 'dn-t'}">${p.pnl > 0 ? '+' : ''}${F.usd(p.pnl)}<small>${F.pct(p.pnlPct)}</small></span></div>
       <dl class="facts"><dt>Prix d'entrée</dt><dd>${F.price(p.entry)}</dd><dt>Prix actuel</dt><dd>${F.price(p.mark)}</dd>
-        <dt>Stop</dt><dd class="${p.stop ? '' : 'dn-t'}">${p.stop ? `${F.price(p.stop.price)} (${p.stop.loss >= 0 ? 'gain garanti +' : 'perte '}${F.usd(Math.abs(p.stop.loss))})` : 'aucun'}</dd>
+        <dt>Stop</dt><dd class="${p.stop || p.stopUnknown ? '' : 'dn-t'}">${p.stop ? (p.stop.price ? `${F.price(p.stop.price)} (${p.stop.loss >= 0 ? 'gain garanti +' : 'perte '}${F.usd(Math.abs(p.stop.loss))})` : 'stop suiveur') : p.stopUnknown ? 'non vérifié' : 'aucun'}</dd>
         ${p.liqDist != null ? `<dt>Liquidation</dt><dd>à ${F.absPct(p.liqDist)} du prix</dd>` : ''}
         ${p.verdict ? `<dt>Feu actuel pour ${p.dir > 0 ? 'un achat' : 'une vente'}</dt><dd>${p.verdict.verdict}, ${p.verdict.score} sur 100</dd>` : ''}</dl>
       <button class="btn quiet" data-act="open" data-sym="${esc(p.symbol)}" data-dir="${p.dir}">Voir l'analyse de ${esc(p.sym)}</button></div>`).join('')}</section>`;
