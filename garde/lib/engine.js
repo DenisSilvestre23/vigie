@@ -578,14 +578,21 @@ function contractEvents(inp, now) {
 // pos   : { symbol, amt (positif = achat, négatif = vente), entry, mark, pnl, liq, notional }
 // ordres: [{ symbol, side 'BUY'|'SELL', type, trigger, close, reduce }]
 const RANK = { rouge: 0, orange: 1, info: 2 };
+// Le stop d'une position : un ordre stop dans le sens opposé, du même côté en mode « couverture », placé du côté de la perte.
+// Un stop suiveur compte aussi, même si son prix d'activation n'est pas encore atteint : son prix n'est alors pas connu (price null).
 function findStop(pos, orders) {
-  const want = pos.amt > 0 ? 'SELL' : 'BUY';
-  const c = (orders || []).filter(o => o.symbol === pos.symbol && o.side === want && /STOP/.test(o.type || '') && !/TAKE_PROFIT/.test(o.type || '') &&
-    isFinite(o.trigger) && o.trigger > 0 && (pos.amt > 0 ? o.trigger < pos.mark : o.trigger > pos.mark));
-  if (!c.length) return null;
-  c.sort((a, b) => Math.abs(a.trigger - pos.mark) - Math.abs(b.trigger - pos.mark));     // le stop le plus proche du prix
-  return { price: c[0].trigger, loss: (c[0].trigger - pos.entry) * pos.amt, type: c[0].type };
+  const want = pos.amt > 0 ? 'SELL' : 'BUY', cote = pos.pside || 'BOTH';
+  const mine = (orders || []).filter(o => o.symbol === pos.symbol && o.side === want && /STOP/.test(o.type || '') && !/TAKE_PROFIT/.test(o.type || '') &&
+    (cote === 'BOTH' || !o.pside || o.pside === 'BOTH' || o.pside === cote));
+  const c = mine.filter(o => isFinite(o.trigger) && o.trigger > 0 && (pos.amt > 0 ? o.trigger < pos.mark : o.trigger > pos.mark));
+  if (c.length) {
+    c.sort((a, b) => Math.abs(a.trigger - pos.mark) - Math.abs(b.trigger - pos.mark));     // le stop le plus proche du prix
+    return { price: c[0].trigger, loss: (c[0].trigger - pos.entry) * pos.amt, type: c[0].type };
+  }
+  const suiveur = mine.find(o => /TRAILING/.test(o.type || ''));
+  return suiveur ? { price: null, loss: null, type: suiveur.type, trailing: true, callback: suiveur.callback || null } : null;
 }
+const stopTexte = p => (p.stop ? (p.stop.price ? fmtPrice(p.stop.price) : 'suiveur') : p.stopUnknown ? 'non vérifié' : 'aucun');
 function assessPosition(pos, orders, a, opts) {
   opts = opts || {};
   const maxLoss = opts.maxLoss || 150, usual = opts.usualSize || 10000;
@@ -593,10 +600,11 @@ function assessPosition(pos, orders, a, opts) {
   const notional = Math.abs(pos.notional || pos.amt * pos.mark);
   const pnlPct = pos.entry > 0 ? (pos.mark - pos.entry) / pos.entry * (buy ? 1 : -1) : 0;
   const stop = findStop(pos, orders);
+  const stopUnknown = !stop && opts.stopsKnown === false;      // Binance n'a pas renvoyé toute la liste des ordres : impossible d'affirmer qu'il n'y a pas de stop
   const liqDist = pos.liq > 0 ? Math.abs(pos.liq - pos.mark) / pos.mark : null;
   const al = [], add = (level, code, text) => al.push({ level, code, text, symbol: pos.symbol });
-  if (!stop) add('rouge', 'nostop', `Pas de stop sur ${de} ${sym} (${fmtUsd(notional)} engagés).`);
-  else if (stop.loss < -2 * maxLoss) add('orange', 'farstop', `Ton stop sur ${sym} te coûterait ${fmtUsd(Math.abs(stop.loss))}, plus du double de ta limite de ${fmtUsd(maxLoss)}.`);
+  if (!stop) { if (!stopUnknown) add('rouge', 'nostop', `Pas de stop sur ${de} ${sym} (${fmtUsd(notional)} engagés).`); }
+  else if (stop.loss != null && stop.loss < -2 * maxLoss) add('orange', 'farstop', `Ton stop sur ${sym} te coûterait ${fmtUsd(Math.abs(stop.loss))}, plus du double de ta limite de ${fmtUsd(maxLoss)}.`);
   if (pos.pnl <= -2 * maxLoss) add('rouge', 'loss2', `${sym} : perte en cours de ${fmtUsd(Math.abs(pos.pnl))}, le double de ta limite de ${fmtUsd(maxLoss)}.`);
   else if (pos.pnl <= -maxLoss) add('orange', 'loss1', `${sym} : perte en cours de ${fmtUsd(Math.abs(pos.pnl))}. Ta limite par trade (${fmtUsd(maxLoss)}) est dépassée.`);
   // Prix parti contre lui : jamais avant le stop du plan (2 fois le mouvement horaire), et jamais avant 2 %.
@@ -620,13 +628,14 @@ function assessPosition(pos, orders, a, opts) {
     if (s.crowdRisk >= 60) add('orange', 'squeeze', `${sym} : risque élevé de retournement violent contre ${de}.`);
   }
   al.sort((x, y) => RANK[x.level] - RANK[y.level]);
-  return { symbol: pos.symbol, sym, dir: buy ? 1 : -1, mot, notional, entry: pos.entry, mark: pos.mark, pnl: pos.pnl, pnlPct, stop, liqDist, verdict, alerts: al,
+  return { symbol: pos.symbol, sym, dir: buy ? 1 : -1, mot, notional, entry: pos.entry, mark: pos.mark, pnl: pos.pnl, pnlPct, stop, stopUnknown, liqDist, verdict, alerts: al,
     level: al.length ? al[0].level : 'ok' };
 }
 function assessAccount(snap, analyses, opts) {
   opts = opts || {};
   const usual = opts.usualSize || 10000;
-  const ps = (snap.positions || []).map(p => assessPosition(p, snap.orders, analyses && analyses[p.symbol], opts));
+  const stopsKnown = snap.stopsKnown !== false, po = stopsKnown ? opts : Object.assign({}, opts, { stopsKnown: false });
+  const ps = (snap.positions || []).map(p => assessPosition(p, snap.orders, analyses && analyses[p.symbol], po));
   ps.sort((x, y) => (RANK[x.level] == null ? 3 : RANK[x.level]) - (RANK[y.level] == null ? 3 : RANK[y.level]) || y.notional - x.notional);
   const exposure = ps.reduce((s, p) => s + p.notional, 0), pnl = ps.reduce((s, p) => s + p.pnl, 0);
   const alerts = [];
@@ -635,7 +644,7 @@ function assessAccount(snap, analyses, opts) {
   if (ps.length >= 2 && (sells === ps.length || buys === ps.length)) alerts.push({ level: 'info', code: 'samebet', text: `Tes ${ps.length} ${sells ? 'ventes' : 'achats'} sont un seul et même pari : si le marché ${sells ? 'rebondit' : 'chute'}, ${sells ? 'elles' : 'ils'} perdent ensemble.` });
   for (const p of ps) for (const x of p.alerts) alerts.push(x);
   alerts.sort((x, y) => RANK[x.level] - RANK[y.level]);
-  return { positions: ps, alerts, totals: { n: ps.length, exposure, pnl, nostop: ps.filter(p => !p.stop).length },
+  return { positions: ps, alerts, stopsKnown, totals: { n: ps.length, exposure, pnl, nostop: ps.filter(p => !p.stop && !p.stopUnknown).length, inconnu: ps.filter(p => p.stopUnknown).length },
     level: alerts.length ? alerts[0].level : 'ok' };
 }
 
@@ -724,7 +733,7 @@ function debriefSummary(list) {
   return { n: list.length, net, win: list.length ? wins / list.length : 0, clean, fautes: Object.keys(by).map(k => by[k]).sort((x, y) => x.net - y.net) };
 }
 
-const api = { ema, rsi, atr, adx, pivots, parseKlines, closedOnly, trendTF, trendSet, trendLabel, buildLevels, slippage, analyze, findStop, assessPosition, assessAccount, contractEvents, macroSoon, bilan, roundTrips, debrief, debriefSummary,
+const api = { ema, rsi, atr, adx, pivots, parseKlines, closedOnly, trendTF, trendSet, trendLabel, buildLevels, slippage, analyze, findStop, stopTexte, assessPosition, assessAccount, contractEvents, macroSoon, bilan, roundTrips, debrief, debriefSummary,
   fmt: { fr, price: fmtPrice, pct: fmtPct, absPct: fmtAbsPct, usd: fmtUsd, vol: fmtVol, coin: coinName, heure: heureFr, jour: jourFr, dayKey, duree: dureeFr }, TF_NAME };
 if (typeof module !== 'undefined' && module.exports) module.exports = api;
 root.Vigie = api;

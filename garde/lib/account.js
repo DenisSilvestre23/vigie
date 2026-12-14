@@ -15,17 +15,29 @@ async function serverOffset() {
   try { const r = await fetch(base() + '/fapi/v1/time'); const j = await r.json(); offset = +j.serverTime - Date.now(); } catch (e) { return 0; }
   return offset;
 }
+// Une demande à Binance. Une coupure de réseau d'une seconde ne doit ni faire échouer une lecture ni faire croire
+// qu'il n'y a pas de stop : une lecture (GET) est donc retentée deux fois, après une courte pause, et aucune demande
+// n'attend plus de 15 secondes. L'essai à blanc de canTrade (POST) n'est jamais retenté.
+const pause = ms => new Promise(res => setTimeout(res, ms));
+const delai = ms => (typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function' ? AbortSignal.timeout(ms) : undefined);
+const PAUSES = [0, 400, 1500];
 async function raw(host, path, creds, params, method) {
-  const qs = (params ? params + '&' : '') + 'recvWindow=10000&timestamp=' + (Date.now() + await serverOffset());
-  const sig = await creds.sign(qs);
-  let r;
-  try { r = await fetch(host + path + '?' + qs + '&signature=' + sig, { method: method || 'GET', headers: { 'X-MBX-APIKEY': creds.key }, cache: 'no-store' }); }
-  catch (e) { throw fail('net', 'Pas de connexion à Binance.'); }
-  let j = null; try { j = await r.json(); } catch (e) { /* réponse illisible */ }
-  return { r, j };
+  const essais = !method || method === 'GET' ? PAUSES.length : 1;
+  for (let i = 0; ; i++) {
+    if (PAUSES[i]) await pause(root.VIGIE_SANS_PAUSE ? 0 : PAUSES[i]);
+    const qs = (params ? params + '&' : '') + 'recvWindow=10000&timestamp=' + (Date.now() + await serverOffset());
+    const sig = await creds.sign(qs);
+    let r;
+    try { r = await fetch(host + path + '?' + qs + '&signature=' + sig, { method: method || 'GET', headers: { 'X-MBX-APIKEY': creds.key }, cache: 'no-store', signal: delai(15000) }); }
+    catch (e) { if (i + 1 < essais) continue; throw fail('net', essais > 1 ? 'Binance ne répond pas (' + essais + ' essais). Réessaie dans une minute.' : 'Pas de connexion à Binance.'); }
+    if (r.status >= 500 && r.status <= 504 && i + 1 < essais) continue;       // panne passagère du côté de Binance
+    let j = null; try { j = await r.json(); } catch (e) { /* réponse illisible */ }
+    return { r, j };
+  }
 }
 async function signed(path, creds, params) {
-  const { r, j } = await raw(base(), path, creds, params);
+  let { r, j } = await raw(base(), path, creds, params);
+  if (!(r.ok && j != null) && j && j.code === -1021) { offset = null; ({ r, j } = await raw(base(), path, creds, params)); }      // horloge décalée : on se recale et on redemande une fois
   if (r.ok && j != null) return j;
   const c = j && j.code;
   if (c === -1021) { offset = null; throw fail('time', 'Horloge décalée par rapport à Binance. Réessaie.'); }
@@ -40,26 +52,31 @@ const soft = p => p.then(v => v, () => null);
 const num = v => { const n = +v; return isFinite(n) ? n : 0; };
 
 // Photo du compte : positions ouvertes, ordres stop en attente, solde.
+// stopsKnown : vrai seulement si les DEUX listes d'ordres ont été lues. Sinon on ne peut pas affirmer qu'une position
+// n'a pas de stop, et personne ne doit le dire à sa place : warn donne la raison, pour le journal.
 async function snapshot(creds) {
+  const warn = [], note = (p, quoi) => p.then(v => v, e => { warn.push(quoi + ' : ' + (e && e.message || 'erreur')); return null; });
   const [pr, algo, open, acc] = await Promise.all([
     signed('/fapi/v3/positionRisk', creds),
-    soft(signed('/fapi/v1/openAlgoOrders', creds)),      // ordres conditionnels (stop, take-profit, stop suiveur)
-    soft(signed('/fapi/v1/openOrders', creds)),
+    note(signed('/fapi/v1/openAlgoOrders', creds), 'ordres stop'),      // ordres conditionnels (stop, take-profit, stop suiveur)
+    note(signed('/fapi/v1/openOrders', creds), 'ordres en attente'),
     soft(signed('/fapi/v3/account', creds))
   ]);
   const positions = list(pr).filter(p => Math.abs(num(p.positionAmt)) > 0).map(p => {
     const amt = num(p.positionAmt), mark = num(p.markPrice);
-    return { symbol: p.symbol, amt, entry: num(p.entryPrice), mark, pnl: num(p.unRealizedProfit != null ? p.unRealizedProfit : p.unrealizedProfit),
+    return { symbol: p.symbol, pside: p.positionSide || 'BOTH', amt, entry: num(p.entryPrice), mark, pnl: num(p.unRealizedProfit != null ? p.unRealizedProfit : p.unrealizedProfit),
       liq: num(p.liquidationPrice), notional: num(p.notional) || amt * mark, updated: num(p.updateTime) };
   });
   const orders = [];
   for (const o of list(algo)) {
     if (o.algoStatus && !/^(NEW|WORKING|ACTIVE)$/i.test(o.algoStatus)) continue;
-    orders.push({ symbol: o.symbol, side: o.side, type: o.orderType || o.type || '', trigger: num(o.triggerPrice != null ? o.triggerPrice : o.stopPrice), close: !!o.closePosition, reduce: !!o.reduceOnly });
+    orders.push({ symbol: o.symbol, side: o.side, pside: o.positionSide || 'BOTH', type: o.orderType || o.type || '', trigger: num(o.triggerPrice != null ? o.triggerPrice : o.stopPrice),
+      activate: num(o.activatePrice), callback: num(o.callbackRate != null ? o.callbackRate : o.priceRate), close: !!o.closePosition, reduce: !!o.reduceOnly });
   }
-  for (const o of list(open)) orders.push({ symbol: o.symbol, side: o.side, type: o.origType || o.type || '', trigger: num(o.stopPrice), close: !!o.closePosition, reduce: !!o.reduceOnly });
+  for (const o of list(open)) orders.push({ symbol: o.symbol, side: o.side, pside: o.positionSide || 'BOTH', type: o.origType || o.type || '', trigger: num(o.stopPrice),
+    activate: num(o.activatePrice), callback: num(o.priceRate), close: !!o.closePosition, reduce: !!o.reduceOnly });
   const balance = acc ? { wallet: num(acc.totalWalletBalance), unrealized: num(acc.totalUnrealizedProfit), margin: num(acc.totalMarginBalance), available: num(acc.availableBalance) } : null;
-  return { positions, orders, balance, stopsKnown: algo != null || open != null, time: Date.now() };
+  return { positions, orders, balance, stopsKnown: algo != null && open != null, warn, time: Date.now() };
 }
 
 // Historique des gains, frais et financements sur les derniers jours (Binance garde environ trois mois).
@@ -145,7 +162,34 @@ async function sealed(secret) {
 }
 async function unseal() { try { const k = await vault('readonly', s => s.get('secret')); return k ? signerOf(k) : null; } catch (e) { return null; } }
 async function forget() { try { await vault('readwrite', s => s.delete('secret')); } catch (e) { /* rien à effacer */ } }
-const api = { snapshot, income, canTrade, rights, sealed, unseal, forget, resetClock: () => { offset = null; } };
+// ---------- exécutions (achats et ventes réellement passés), pour la revue des trades ----------
+// Binance ne répond que par fenêtres de 7 jours et crypto par crypto. Lecture seule.
+const STABLE = /^(USDT|USDC|FDUSD|BUSD|BFUSD|USD1|TUSD)$/;
+async function fills(creds, symbols, days, until) {
+  const end = until || Date.now() + await serverOffset(), start = end - (days || 30) * 86400000, out = [];
+  let calls = 0;
+  for (const sym of symbols || []) {
+    const seen = new Set();
+    for (let from = start; from < end; from += 7 * 86400000) {
+      let a = from; const b = Math.min(from + 7 * 86400000 - 1, end);
+      while (a <= b && calls++ < 400) {
+        const page = list(await signed('/fapi/v1/userTrades', creds, 'symbol=' + sym + '&startTime=' + Math.floor(a) + '&endTime=' + Math.floor(b) + '&limit=1000'));
+        let tmax = -Infinity;
+        for (const r of page) {
+          const t = num(r.time); tmax = Math.max(tmax, t);
+          const id = r.id + '|' + r.orderId + '|' + t; if (seen.has(id)) continue; seen.add(id);
+          out.push({ symbol: sym, time: t, side: r.side, pside: r.positionSide || 'BOTH', price: num(r.price), qty: num(r.qty), pnl: num(r.realizedPnl),
+            fee: STABLE.test(r.commissionAsset || 'USDT') ? num(r.commission) : 0, order: r.orderId });
+        }
+        if (page.length < 1000) break;
+        a = tmax > a ? tmax : a + 1;                      // page pleine : on repart de la dernière exécution lue
+      }
+    }
+  }
+  return out.sort((x, y) => x.time - y.time);
+}
+
+const api = { snapshot, income, fills, canTrade, rights, sealed, unseal, forget, resetClock: () => { offset = null; } };
 if (typeof module !== 'undefined' && module.exports) module.exports = api;
 root.VigieAccount = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
