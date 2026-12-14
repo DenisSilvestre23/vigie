@@ -1,6 +1,6 @@
 {
- "maj": 1797244700532,
- "calMaj": 1797244700532,
+ "maj": 1797251868720,
+ "calMaj": 1797251868720,
  "calendrier": [
   {
    "t": 1797341400000,
@@ -12,6 +12,18 @@
   }
  ],
  "actus": [
+  {
+   "title": "Booster le rendement de vos stablecoins : l'outil français utilisé par Coinbase et PayPal",
+   "link": "https://cryptoast.fr/booster-le-rendement-de-vos-stablecoins-loutil-francais-utilise-par-coinbase-et-paypal/",
+   "date": 1797250815000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Crypto-rapt en Île-de-France : un étudiant de 18 ans séquestré et torturé toute une nuit pour des cryptomonnaies",
+   "link": "https://cryptoast.fr/crypto-rapt-ile-de-france-etudiant-sequestre-brule-torture-nuit-cryptomonnaies/",
+   "date": 1797247553000,
+   "source": "Cryptoast"
+  },
   {
    "title": "Un mineur a empoché 23 bitcoins, environ 1,1 million de dollars, après une erreur de transfert",
    "link": "https://cryptoast.fr/bitcoin-mineur-empoche-23-btc-erreur-taproot/",
@@ -127,18 +139,6 @@
    "source": "Cryptoast"
   },
   {
-   "title": "Roy van Krimpen nommé COO d'OKX Europe : l'exchange vise la 1re place en Europe",
-   "link": "https://cryptoast.fr/roy-van-krimpen-nomme-coo-okx-europe-exchange-vise-la-1re-place-en-europe/",
-   "date": 1796905841000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "Déclaré mort 556 fois, Bitcoin peut-il sortir renforcé de la menace quantique ?",
-   "link": "https://cryptoast.fr/bitcoin-mort-556-fois-menace-quantique/",
-   "date": 1796900414000,
-   "source": "Cryptoast"
-  },
-  {
    "title": "GameStop a vendu tous ses bitcoins : 328,7 millions de dollars encaissés et des options dénouées",
    "link": "https://journalducoin.com/actualites/gamestop-vend-tous-ses-bitcoins-328-millions/",
    "date": 1796812200000,
@@ -195,7 +195,7 @@
  ],
  "marche": {
   "stables": {
-   "t": 1797244700532,
+   "t": 1797251868720,
    "total": 281100000000,
    "chg7": 0.0089,
    "chg30": -0.0179
