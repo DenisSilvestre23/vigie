@@ -1,6 +1,6 @@
 {
- "maj": 1797266148528,
- "calMaj": 1797266148528,
+ "maj": 1797273302671,
+ "calMaj": 1797273302671,
  "calendrier": [
   {
    "t": 1797341400000,
@@ -12,6 +12,24 @@
   }
  ],
  "actus": [
+  {
+   "title": "Vous avez des cryptos en Suisse ? Ce que le fisc français pourrait bientôt savoir",
+   "link": "https://cryptoast.fr/secret-bancaire-suisse-cryptos-carf-fisc-francais/",
+   "date": 1797269423000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Crypto : Grayscale recense l’avancée post-quantique des différents projets",
+   "link": "https://cryptoast.fr/grayscale-classement-blockchains-resistance-quantique-bitcoin-ethereum/",
+   "date": 1797268716000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Hack de Binance : Tether dit avoir gelé 1,7 milliard de dollars en USDT",
+   "link": "https://cryptoast.fr/piratage-binance-tether-gel-1-7-milliard-usdt/",
+   "date": 1797266522000,
+   "source": "Cryptoast"
+  },
   {
    "title": "Bitcoin : le MVRV Z-score repasse sous zéro, le point bas est-il fait ? L'analyse de Vincent Ganne",
    "link": "https://cryptoast.fr/bitcoin-le-mvrv-z-score-repasse-sous-zero-le-point-bas-est-il-fait-lanalyse-de-vincent-ganne/",
@@ -121,24 +139,6 @@
    "source": "Journal du Coin"
   },
   {
-   "title": "Bitcoin : 3 raisons d’y croire encore après la panique quantique",
-   "link": "https://cryptoast.fr/bitcoin-3-raisons-croire-encore-panique-quantique/",
-   "date": 1796983576000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "« Je n’ai jamais vu un fonds surperformer la simple détention de Bitcoin », affirme le PDG d’OKX",
-   "link": "https://cryptoast.fr/bitcoin-star-xu-okx-fonds-investissement-performance/",
-   "date": 1796979279000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "Le Bitcoin retombe sous les 50 000 dollars après la hausse des taux de la Fed",
-   "link": "https://cryptoast.fr/bitcoin-sous-50000-dollars-hausse-taux-fed/",
-   "date": 1796936233000,
-   "source": "Cryptoast"
-  },
-  {
    "title": "GameStop a vendu tous ses bitcoins : 328,7 millions de dollars encaissés et des options dénouées",
    "link": "https://journalducoin.com/actualites/gamestop-vend-tous-ses-bitcoins-328-millions/",
    "date": 1796812200000,
@@ -195,10 +195,10 @@
  ],
  "marche": {
   "stables": {
-   "t": 1797266148528,
+   "t": 1797273302671,
    "total": 281100000000,
-   "chg7": 0.009,
-   "chg30": -0.0178
+   "chg7": 0.0089,
+   "chg30": -0.0179
   }
  }
 }
