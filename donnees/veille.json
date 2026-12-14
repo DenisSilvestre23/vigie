@@ -1,6 +1,6 @@
 {
- "maj": 1797230375601,
- "calMaj": 1797230375601,
+ "maj": 1797244700532,
+ "calMaj": 1797244700532,
  "calendrier": [
   {
    "t": 1797341400000,
@@ -12,6 +12,24 @@
   }
  ],
  "actus": [
+  {
+   "title": "Un mineur a empoché 23 bitcoins, environ 1,1 million de dollars, après une erreur de transfert",
+   "link": "https://cryptoast.fr/bitcoin-mineur-empoche-23-btc-erreur-taproot/",
+   "date": 1797244011000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Un modèle d’IA open source gravé sur Bitcoin pour résister à la censure",
+   "link": "https://cryptoast.fr/modele-ia-open-source-bitcoin-censure/",
+   "date": 1797242282000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "L'équivalent d'un Bitcoin ou d'une Tesla à gagner : Bybit EU lance sa compétition de trading de Noël",
+   "link": "https://cryptoast.fr/bitcoin-ou-tesla-a-gagner-bybit-eu-lance-sa-competition-de-trading-de-noel/",
+   "date": 1797238859000,
+   "source": "Cryptoast"
+  },
   {
    "title": "Bitcoin : des agents IA évaluent une solution contre la menace quantique",
    "link": "https://cryptoast.fr/bitcoin-agents-ia-shrincs-menace-quantique/",
@@ -121,24 +139,6 @@
    "source": "Cryptoast"
   },
   {
-   "title": "De l'or dans votre PEA, c'est désormais possible avec ce nouvel ETF",
-   "link": "https://cryptoast.fr/or-dans-votre-pea-nouvel-etf/",
-   "date": 1796898602000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "21shares choisit Société Générale-FORGE comme dépositaire crypto de ses ETP Bitcoin européens",
-   "link": "https://cryptoast.fr/21shares-sg-forge-depositaire-crypto-etp-bitcoin/",
-   "date": 1796898309000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "Choisir ses actions avec l'IA : InvestingPro passe à -62 % avec notre code",
-   "link": "https://cryptoast.fr/choisir-ses-actions-avec-lia-investingpro-passe-a-62-avec-notre-code/",
-   "date": 1796895017000,
-   "source": "Cryptoast"
-  },
-  {
    "title": "GameStop a vendu tous ses bitcoins : 328,7 millions de dollars encaissés et des options dénouées",
    "link": "https://journalducoin.com/actualites/gamestop-vend-tous-ses-bitcoins-328-millions/",
    "date": 1796812200000,
@@ -195,7 +195,7 @@
  ],
  "marche": {
   "stables": {
-   "t": 1797230375601,
+   "t": 1797244700532,
    "total": 281100000000,
    "chg7": 0.0089,
    "chg30": -0.0179
