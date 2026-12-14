@@ -1,6 +1,6 @@
 {
- "maj": 1797251868720,
- "calMaj": 1797251868720,
+ "maj": 1797257194947,
+ "calMaj": 1797257194947,
  "calendrier": [
   {
    "t": 1797341400000,
@@ -12,6 +12,12 @@
   }
  ],
  "actus": [
+  {
+   "title": "Pays émergents dans votre PEA : ce nouvel ETF divise les frais par 2",
+   "link": "https://cryptoast.fr/pays-emergents-dans-votre-pea-ce-nouvel-etf-divise-les-frais-par-2/",
+   "date": 1797255053000,
+   "source": "Cryptoast"
+  },
   {
    "title": "Booster le rendement de vos stablecoins : l'outil français utilisé par Coinbase et PayPal",
    "link": "https://cryptoast.fr/booster-le-rendement-de-vos-stablecoins-loutil-francais-utilise-par-coinbase-et-paypal/",
@@ -133,12 +139,6 @@
    "source": "Cryptoast"
   },
   {
-   "title": "Société Générale-FORGE ouvre l’achat et la vente de Bitcoin, Solana et Ethereum aux institutionnels",
-   "link": "https://cryptoast.fr/sg-forge-achat-vente-cryptomonnaies-sg-markets/",
-   "date": 1796913308000,
-   "source": "Cryptoast"
-  },
-  {
    "title": "GameStop a vendu tous ses bitcoins : 328,7 millions de dollars encaissés et des options dénouées",
    "link": "https://journalducoin.com/actualites/gamestop-vend-tous-ses-bitcoins-328-millions/",
    "date": 1796812200000,
@@ -195,7 +195,7 @@
  ],
  "marche": {
   "stables": {
-   "t": 1797251868720,
+   "t": 1797257194947,
    "total": 281100000000,
    "chg7": 0.0089,
    "chg30": -0.0179
