@@ -1,6 +1,6 @@
 {
- "maj": 1797257194947,
- "calMaj": 1797257194947,
+ "maj": 1797266148528,
+ "calMaj": 1797266148528,
  "calendrier": [
   {
    "t": 1797341400000,
@@ -12,6 +12,12 @@
   }
  ],
  "actus": [
+  {
+   "title": "Bitcoin : le MVRV Z-score repasse sous zéro, le point bas est-il fait ? L'analyse de Vincent Ganne",
+   "link": "https://cryptoast.fr/bitcoin-le-mvrv-z-score-repasse-sous-zero-le-point-bas-est-il-fait-lanalyse-de-vincent-ganne/",
+   "date": 1797263716000,
+   "source": "Cryptoast"
+  },
   {
    "title": "Pays émergents dans votre PEA : ce nouvel ETF divise les frais par 2",
    "link": "https://cryptoast.fr/pays-emergents-dans-votre-pea-ce-nouvel-etf-divise-les-frais-par-2/",
@@ -133,12 +139,6 @@
    "source": "Cryptoast"
   },
   {
-   "title": "Coinbase prévoit de rendre les bitcoins qu’elle conserve résistants au quantique d’ici le 19 janvier 2027",
-   "link": "https://cryptoast.fr/coinbase-migration-post-quantique-bitcoin-janvier-2027/",
-   "date": 1796913910000,
-   "source": "Cryptoast"
-  },
-  {
    "title": "GameStop a vendu tous ses bitcoins : 328,7 millions de dollars encaissés et des options dénouées",
    "link": "https://journalducoin.com/actualites/gamestop-vend-tous-ses-bitcoins-328-millions/",
    "date": 1796812200000,
@@ -195,10 +195,10 @@
  ],
  "marche": {
   "stables": {
-   "t": 1797257194947,
+   "t": 1797266148528,
    "total": 281100000000,
-   "chg7": 0.0089,
-   "chg30": -0.0179
+   "chg7": 0.009,
+   "chg30": -0.0178
   }
  }
 }
