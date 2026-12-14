@@ -3,7 +3,7 @@
 Le Garde tourne jour et nuit sur une petite machine et écrit sur Telegram.
 
 - **Sans clé Binance**, il veille sur le marché : point du matin, cryptos suivies, rappel une demi-heure avant les grandes annonces américaines, analyse d'une crypto à la demande.
-- **Avec une clé Binance en lecture seule**, il surveille aussi le compte : position sans stop, perte au-delà de la limite, trop d'argent engagé, liquidation proche, marché qui se retourne, point du soir, bilan du dimanche.
+- **Avec une clé Binance en lecture seule**, il surveille aussi le compte : position restée sans stop plus de 3 minutes, perte au-delà de la limite, trop d'argent engagé, liquidation proche, marché qui se retourne, point du soir, bilan du dimanche.
 
 Il ne peut ni passer d'ordre ni déplacer d'argent : il n'appelle que des lectures. Il vérifie chaque jour que sa clé ne sait rien faire d'autre que lire ; si ce n'est plus le cas, il la retire de la machine et prévient sur Telegram.
 
@@ -36,6 +36,7 @@ Les secrets sont rangés dans `/var/lib/vigie-garde/config.json`, lisible par le
 |---|---|
 | `sudo vigie-garde` | Dit s'il tourne et montre ses dernières lignes de journal |
 | `sudo vigie-garde test` | Vérifie le marché, le compte et Telegram, envoie un message d'essai |
+| `sudo vigie-garde diag` | Relit plusieurs fois le réseau, le compte, les ordres stop et le bilan, et dit ce qui répond ou non. N'envoie rien sur Telegram |
 | `sudo vigie-garde journal 200` | Montre les 200 dernières lignes du journal |
 | `sudo vigie-garde maj` | Installe la dernière version publiée |
 
@@ -58,9 +59,12 @@ Tant que Telegram n'est pas réglé, le Garde écrit dans son journal ce qu'il a
 | `signaux`, `maxSignaux` | Prévenir quand une crypto suivie passe au vert, et combien de fois par jour au plus | oui, 4 |
 | `quiet` | Heures sans signal | 23:00 à 07:00 |
 | `remindHours` | Délai avant de rappeler une alerte rouge toujours active | 2 |
+| `stopGraceMinutes` | Minutes sans stop avant l'alerte « pas de stop » | 3 |
 
 Les alertes sur les positions passent toujours, même la nuit.
 
-## Limite connue
+## Lecture du compte et stops
 
-La lecture d'un vrai compte n'a pas encore été essayée : elle est écrite d'après la documentation de Binance et testée sur un faux compte. Le premier `sudo vigie-garde test` avec la vraie clé sert à le confirmer.
+La lecture d'un vrai compte est en service depuis le 10 décembre 2026.
+
+**Stops.** Le Garde ne dit « pas de stop » que si la position est restée sans stop pendant 3 minutes de lectures complètes : cela laisse le temps de poser le stop après l'entrée, ou de le déplacer. Si Binance ne renvoie pas la liste des ordres, il ne conclut rien (le stop est « non vérifié ») et il prévient au bout de 10 minutes. Chaque lecture est retentée deux fois en cas de coupure de réseau.

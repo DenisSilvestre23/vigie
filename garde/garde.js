@@ -9,6 +9,7 @@
    node garde.js             tourne en continu
    node garde.js --config    règle Telegram, la clé Binance et les cryptos suivies (questions à l'écran)
    node garde.js --test      vérifie tout ce qui est réglé et envoie un message d'essai
+   node garde.js --diag      relit plusieurs fois le réseau, le compte, les stops et le bilan, sans rien envoyer
    node garde.js --autotest  vérifie le programme lui-même, sans réseau                              */
 'use strict';
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
@@ -23,7 +24,7 @@ const clean = s => String(s).replace(/ /g, ' ');
 const HOUR = 3600000, MIN = 60000;
 const DEFAULTS = { binanceKey: '', binanceSecret: '', telegramToken: '', telegramChat: '', favoris: ['BTC', 'ETH', 'SOL'],
   maxLoss: 150, usualSize: 10000, briefAt: '07:30', eveningAt: '22:30', weeklyAt: '18:00', timezone: 'Europe/Zurich',
-  everySeconds: 60, watchMinutes: 5, remindHours: 2, signaux: true, maxSignaux: 4, quiet: ['23:00', '07:00'], mood: true, githubToken: '', githubRepo: 'DenisSilvestre23/vigie' };
+  everySeconds: 60, watchMinutes: 5, remindHours: 2, stopGraceMinutes: 3, signaux: true, maxSignaux: 4, quiet: ['23:00', '07:00'], mood: true, githubToken: '', githubRepo: 'DenisSilvestre23/vigie' };
 const symOf = s => { s = String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); return !s ? '' : /USDT$/.test(s) ? s : s + 'USDT'; };
 const signe = x => (Math.round(x) >= 0 ? '+' : '−') + F.fr(Math.abs(Math.round(x)), 0) + ' $';          // au dollar près, pour les bilans
 const plur = (n, mot) => `${n} ${mot}${n > 1 ? 's' : ''}`;
@@ -41,8 +42,9 @@ function createGarde(o) {
   let hasKey = !!(cfg.binanceKey && cfg.binanceSecret); const canTalk = !!(cfg.telegramToken && cfg.telegramChat);
   const favs = (Array.isArray(cfg.favoris) ? cfg.favoris : []).map(symOf).filter(Boolean).slice(0, 10);
   let st = { alerts: {}, positions: {}, briefDay: null, eveningDay: null, weekKey: null, downSince: null, downTold: false, keyTold: false, tgOffset: 0,
-    watch: {}, watchAt: 0, sigAt: {}, sigDay: null, sigN: 0, macro: {} };
+    watch: {}, watchAt: 0, sigAt: {}, sigDay: null, sigN: 0, macro: {}, stopsDownSince: null, stopsDownTold: false };
   try { st = Object.assign(st, JSON.parse(fs.readFileSync(statePath, 'utf8'))); } catch (e) { /* premier lancement */ }
+  const rare = {}; const logRare = (msg, t) => { if (!rare[msg] || t - rare[msg] >= 10 * MIN) { rare[msg] = t; log(msg); } };
   const save = () => { try { fs.writeFileSync(statePath, JSON.stringify(st)); } catch (e) { log('état non enregistré :', e.message); } };
 
   async function tg(method, body) {
@@ -100,7 +102,7 @@ function createGarde(o) {
     await Promise.all(snap.positions.slice(0, 8).map(p => analyse(p.symbol).then(a => { an[p.symbol] = a; }, () => {})));
     return { snap, res: V.assessAccount(snap, an, opts) };
   }
-  const posLine = p => `${p.sym} : ${p.mot} de ${F.usd(p.notional)}, ${p.pnl >= 0 ? '+' : ''}${F.usd(p.pnl)} (${F.pct(p.pnlPct)}). Stop : ${p.stop ? F.price(p.stop.price) : 'aucun'}.${p.verdict ? ` Feu ${p.verdict.verdict} (${p.verdict.score}).` : ''}`;
+  const posLine = p => `${p.sym} : ${p.mot} de ${F.usd(p.notional)}, ${p.pnl >= 0 ? '+' : ''}${F.usd(p.pnl)} (${F.pct(p.pnlPct)}). Stop : ${V.stopTexte(p)}.${p.verdict ? ` Feu ${p.verdict.verdict} (${p.verdict.score}).` : ''}`;
   function summary(res, title) {
     const t = res.totals, L = [title];
     if (!t.n) L.push('Aucune position ouverte.');
@@ -229,18 +231,40 @@ function createGarde(o) {
         if (st.downTold || st.keyTold) await say(`${ICON.ok} De nouveau connecté à ton compte. La surveillance reprend.`);
         st.downSince = null; st.downTold = false; st.keyTold = false;
         res = r.res;
-        const seenPos = {}, seenAl = {};
+        // La liste des ordres stop n'a pas pu être lue en entier : on ne conclut rien, on le note, et on le dit au bout de 10 minutes.
+        const connu = res.stopsKnown !== false, GRACE = cfg.stopGraceMinutes * MIN;
+        if (!connu) {
+          if (!st.stopsDownSince) st.stopsDownSince = t;
+          logRare('ordres stop non lus : ' + ((r.snap.warn || []).join(' ; ') || 'raison inconnue'), t);
+          if (!st.stopsDownTold && res.totals.n && t - st.stopsDownSince >= 10 * MIN) st.stopsDownTold = await say(`${ICON.orange} Binance ne me renvoie plus la liste de tes ordres stop depuis 10 minutes : je ne peux plus vérifier que tes positions sont protégées. Regarde-les dans Binance. Je réessaie chaque minute.`);
+        } else {
+          if (st.stopsDownTold) out.push(`${ICON.ok} Je relis de nouveau tes ordres stop.`);
+          st.stopsDownSince = null; st.stopsDownTold = false;
+        }
+        const seenPos = {}, seenAl = {}, attente = {}, nonConfirme = {};
         for (const p of res.positions) {
           const k = p.symbol + (p.dir > 0 ? '+' : '-'); seenPos[k] = true;
-          const old = st.positions[k];
-          if (!old) {                                        // nouvelle position : un seul message, avec ses alertes
-            out.push(`Nouvelle position. ${posLine(p)}` + p.alerts.filter(a => a.level !== 'info').map(a => `\n${ICON[a.level]} ${a.text}`).join(''));
-            p.alerts.forEach(a => { st.alerts[a.code + ':' + p.symbol] = { level: a.level, sent: t }; });
-          } else if (!old.stop && p.stop) out.push(`${ICON.ok} ${p.sym} : stop détecté à ${F.price(p.stop.price)}.`);
-          st.positions[k] = { stop: !!p.stop, since: old ? old.since : t };
+          const old = st.positions[k], since = old ? old.since : t;
+          // Depuis quand la position est vue SANS stop, sur des lectures complètes. Avant le délai (3 minutes), ce n'est pas une alerte :
+          // on laisse le temps de poser le stop après l'entrée, ou de le déplacer (annulation puis nouveau stop).
+          const noStop = p.stop ? null : connu ? (old && old.noStop) || t : (old && old.noStop) || null;
+          const confirme = !p.stop && connu && noStop != null && t - noStop >= GRACE;
+          if (!p.stop && !confirme) { nonConfirme[p.symbol] = true; p.alerts = p.alerts.filter(a => a.code !== 'nostop'); }
+          let told = old ? old.told !== false : false;
+          if (!told) {
+            // Nouvelle position : un seul message, dès que son stop est vu, ou à la fin du délai s'il n'y en a toujours pas.
+            if (p.stop || confirme || t - since >= GRACE) {
+              out.push(`Nouvelle position. ${posLine(p)}` + p.alerts.filter(a => a.level !== 'info').map(a => `\n${ICON[a.level]} ${a.text}`).join(''));
+              p.alerts.forEach(a => { st.alerts[a.code + ':' + p.symbol] = { level: a.level, sent: t }; });
+              told = true;
+            } else attente[p.symbol] = true;                 // on attend encore : ses alertes partiront avec ce message
+          } else if (p.stop && st.alerts['nostop:' + p.symbol]) out.push(`${ICON.ok} ${p.sym} : stop détecté${p.stop.price ? ' à ' + F.price(p.stop.price) : ' (stop suiveur)'}.`);
+          st.positions[k] = { stop: p.stop ? true : connu ? false : !!(old && old.stop), since, told, noStop };
         }
         for (const k of Object.keys(st.positions)) if (!seenPos[k]) delete st.positions[k];
+        res.alerts = res.alerts.filter(a => !(a.code === 'nostop' && nonConfirme[a.symbol]));
         for (const a of res.alerts) {
+          if (a.symbol && attente[a.symbol]) continue;
           const k = a.code + ':' + (a.symbol || 'compte'); seenAl[k] = true;
           if (a.level === 'info') continue;
           const old = st.alerts[k];
@@ -269,9 +293,9 @@ function createGarde(o) {
     }
     if (res && st.eveningDay !== lo.day && due(lo.hm, cfg.eveningAt)) {
       st.eveningDay = lo.day;
-      const n = res.totals.n, sans = res.positions.filter(p => !p.stop).length;
+      const n = res.totals.n, sans = res.positions.filter(p => !p.stop && !p.stopUnknown).length, inconnus = res.positions.filter(p => p.stopUnknown).length;
       if (n) await say(`Point du soir. Tu gardes ${plur(n, 'position')} pour la nuit, ${F.usd(res.totals.exposure)} engagés.\n` + res.positions.map(p => '• ' + posLine(p)).join('\n') +
-        (sans ? `\n${ICON.rouge} ${sans > 1 ? sans + ' positions n\'ont' : 'Une position n\'a'} pas de stop : pendant que tu dors, rien ne limite la perte.` : `\n${ICON.ok} Chaque position a son stop.`));
+        (sans ? `\n${ICON.rouge} ${sans > 1 ? sans + ' positions n\'ont' : 'Une position n\'a'} pas de stop : pendant que tu dors, rien ne limite la perte.` : inconnus ? `\n${ICON.orange} Je n'ai pas pu vérifier ${inconnus > 1 ? 'les stops de ' + inconnus + ' positions' : 'le stop d\'une position'} : regarde dans Binance avant de dormir.` : `\n${ICON.ok} Chaque position a son stop.`));
     }
     if (hasKey && res && lo.dimanche && st.weekKey !== lo.day && due(lo.hm, cfg.weeklyAt)) {
       try { if (await say('Bilan de la semaine.\n' + await bilanText(7))) st.weekKey = lo.day; } catch (e) { log('bilan de la semaine :', e.message); }
@@ -311,7 +335,40 @@ function createGarde(o) {
     }
     if (ups && ups.length) save();
   }
-  return { tick, listen, commands, read, say, summary, tg, cfg, favs, get hasKey() { return hasKey; }, canTalk, checkKey, hide, rights: () => A.rights(creds), analyse, analyseText, marketText, bilanText, state: () => st };
+  async function diag(print) {
+    const dort = ms => new Promise(res => setTimeout(res, globalThis.VIGIE_SANS_PAUSE ? 0 : ms)), hote = globalThis.VIGIE_BASE || 'https://fapi.binance.com', N = 10;
+    print('Diagnostic du Garde. Rien n\'est envoyé sur Telegram.');
+    let ko = 0, lent = 0;
+    for (let i = 0; i < N; i++) {
+      const t0 = Date.now();
+      try { const x = await fetch(hote + '/fapi/v1/time', { cache: 'no-store' }); await x.text(); if (!x.ok) { ko++; print(`   demande ${i + 1} : réponse ${x.status}`); } }
+      catch (e) { ko++; print(`   demande ${i + 1} : ${hide(String((e.cause && (e.cause.code || e.cause.message)) || e.message))}`); }
+      lent = Math.max(lent, Date.now() - t0); await dort(300);
+    }
+    print(`1. Réseau vers Binance : ${N - ko} réponses sur ${N}, la plus lente en ${lent} ms.`);
+    if (!hasKey) { print('2. Compte Binance : pas encore branché.'); return ko === 0; }
+    let ok = ko === 0;
+    for (let i = 1; i <= 3; i++) {
+      try {
+        const { snap, res } = await read();
+        if (!snap.stopsKnown) ok = false;
+        print(`2.${i} Compte : ${plur(res.totals.n, 'position')} ; liste des ordres stop ${snap.stopsKnown ? 'lue en entier' : 'NON LUE (' + hide((snap.warn || []).join(' ; ')) + ')'}.`);
+        for (const p of res.positions) {
+          print(`   ${p.sym}, ${p.mot} : stop ${V.stopTexte(p)}.`);
+          const os = snap.orders.filter(o => o.symbol === p.symbol);
+          if (!os.length) print('      aucun ordre en attente sur ce contrat');
+          os.forEach(o => print(`      ordre ${o.side} ${o.type}${o.pside && o.pside !== 'BOTH' ? ' ' + o.pside : ''}, déclenchement ${o.trigger ? F.price(o.trigger) + (o.trigger > p.mark ? ' (au-dessus du prix)' : ' (au-dessous du prix)') : 'non renseigné'}${o.close ? ', ferme la position' : ''}${o.reduce ? ', réduction seule' : ''}`));
+        }
+      } catch (e) { ok = false; print(`2.${i} Compte : lecture impossible. ${hide(e.message)}`); }
+      if (i < 3) await dort(3000);
+    }
+    for (const [n, jours] of [[3, 7], [4, 30]]) {
+      const t0 = Date.now();
+      try { await bilanText(jours); print(`${n}. Bilan sur ${jours} jours : lu en ${Date.now() - t0} ms.`); } catch (e) { ok = false; print(`${n}. Bilan sur ${jours} jours : lecture impossible. ${hide(e.message)}`); }
+    }
+    return ok;
+  }
+  return { tick, listen, commands, read, say, summary, diag, tg, cfg, favs, get hasKey() { return hasKey; }, canTalk, checkKey, hide, rights: () => A.rights(creds), analyse, analyseText, marketText, bilanText, state: () => st };
 }
 
 // ---------- réglage guidé ----------
@@ -432,6 +489,7 @@ async function main() {
   if (fs.existsSync(file)) config = JSON.parse(fs.readFileSync(file, 'utf8'));
   else console.log('Pas encore de réglages : le Garde veille sur le marché avec ses réglages de départ, sans rien envoyer.');
   const g = createGarde({ config, configPath: file, telegramBase: process.env.VIGIE_TELEGRAM_BASE, githubBase: process.env.VIGIE_GITHUB_BASE, statePath: process.env.VIGIE_STATE });
+  if (arg === '--diag') { if (!(await g.diag(x => console.log(x)))) process.exitCode = 1; return; }
   if (arg === '--test') {
     let ok = true;
     try { const L = await g.marketText(Date.now()); if (!L.some(x => x.startsWith('•'))) throw new Error('aucune crypto lue'); console.log('1. Marché : lecture réussie.\n' + clean(L.join('\n'))); }
