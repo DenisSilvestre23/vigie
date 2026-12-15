@@ -1,6 +1,6 @@
 {
- "maj": 1797330558452,
- "calMaj": 1797330558452,
+ "maj": 1797334058676,
+ "calMaj": 1797334058676,
  "calendrier": [
   {
    "t": 1797341400000,
@@ -12,6 +12,18 @@
   }
  ],
  "actus": [
+  {
+   "title": "Bitcoin, Ethereum, Solana, Cardano : comment des chercheurs ont retrouvé 410 000 clés privées sans rien pirater",
+   "link": "https://cryptoast.fr/410000-cles-privees-recuperees-bitcoin-ethereum-solana-cardano-faille-nonces/",
+   "date": 1797330907000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Les Bitcoins treasuries continuent de chuter, tout comme le cours du BTC",
+   "link": "https://cryptoast.fr/bitcoins-treasuries-continuent-chuter-tout-comme-cours-btc/",
+   "date": 1797330627000,
+   "source": "Cryptoast"
+  },
   {
    "title": "IA : Ce qu'il fallait retenir de l'interview de Dario Amodei",
    "link": "https://cryptoast.fr/dario-amodei-interview-cbs-ia-anthropic/",
@@ -121,18 +133,6 @@
    "source": "Cryptoast"
   },
   {
-   "title": "Opinion : La menace de l'IA et du quantique pourrait en réalité renforcer Bitcoin au lieu de l'affaiblir",
-   "link": "https://cryptoast.fr/menace-ia-quantique-pourrait-realite-renforcer-bitcoin-lieu-affaiblir/",
-   "date": 1797062455000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "Crypto-rapt à Nancy : de 10 à 14 ans de prison pour les trois ravisseurs",
-   "link": "https://cryptoast.fr/crypto-rapt-nancy-belle-mere-influenceur-condamnation/",
-   "date": 1797019960000,
-   "source": "Cryptoast"
-  },
-  {
    "title": "Société Générale-FORGE ouvre l’achat et la vente de bitcoin, d’ether et de solana à ses clients institutionnels",
    "link": "https://journalducoin.com/actualites/sg-forge-achat-vente-bitcoin-ether-solana-institutionnels/",
    "date": 1796985000000,
@@ -195,7 +195,7 @@
  ],
  "marche": {
   "stables": {
-   "t": 1797330558452,
+   "t": 1797334058676,
    "total": 280800000000,
    "chg7": 0.0051,
    "chg30": -0.019
