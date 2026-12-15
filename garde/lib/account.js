@@ -189,7 +189,19 @@ async function fills(creds, symbols, days, until) {
   return out.sort((x, y) => x.time - y.time);
 }
 
-const api = { snapshot, income, fills, canTrade, rights, sealed, unseal, forget, resetClock: () => { offset = null; } };
+// Réglages du compte pour une crypto : le levier choisi dans Binance, le type de marge, et les paliers de marge de maintien.
+// Lecture seule. Chaque partie est facultative : ce que Binance ne renvoie pas reste « inconnu », sans bloquer le reste.
+async function setup(creds, symbol) {
+  const q = 'symbol=' + encodeURIComponent(symbol);
+  const [c, b] = await Promise.all([soft(signed('/fapi/v1/symbolConfig', creds, q)), soft(signed('/fapi/v1/leverageBracket', creds, q))]);
+  const one = a => (Array.isArray(a) ? a.find(x => x && x.symbol === symbol) || null : a && a.symbol === symbol ? a : null);
+  const cfg = one(c), lb = one(b), lev = cfg ? Math.round(num(cfg.leverage)) : 0, mt = cfg ? String(cfg.marginType || '').toUpperCase() : '';
+  const brackets = (lb && Array.isArray(lb.brackets) ? lb.brackets : []).map(x => ({ cap: num(x.notionalCap), mmr: num(x.maintMarginRatio), cum: num(x.cum), lev: Math.round(num(x.initialLeverage)) }))
+    .filter(x => x.cap > 0 && x.mmr > 0 && x.mmr < 0.6 && x.lev >= 1).sort((x, y) => x.cap - y.cap);
+  return { symbol, leverage: lev >= 1 && lev <= 500 ? lev : null, isolated: /^ISOLATED$/.test(mt) ? true : /^CROSS(ED)?$/.test(mt) ? false : null, brackets: brackets.length ? brackets : null, time: Date.now() };
+}
+
+const api = { snapshot, setup, income, fills, canTrade, rights, sealed, unseal, forget, resetClock: () => { offset = null; } };
 if (typeof module !== 'undefined' && module.exports) module.exports = api;
 root.VigieAccount = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

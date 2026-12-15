@@ -733,8 +733,50 @@ function debriefSummary(list) {
   return { n: list.length, net, win: list.length ? wins / list.length : 0, clean, fautes: Object.keys(by).map(k => by[k]).sort((x, y) => x.net - y.net) };
 }
 
-const api = { ema, rsi, atr, adx, pivots, parseKlines, closedOnly, trendTF, trendSet, trendLabel, buildLevels, slippage, analyze, findStop, stopTexte, assessPosition, assessAccount, contractEvents, macroSoon, bilan, roundTrips, debrief, debriefSummary,
-  fmt: { fr, price: fmtPrice, pct: fmtPct, absPct: fmtAbsPct, usd: fmtUsd, vol: fmtVol, coin: coinName, heure: heureFr, jour: jourFr, dayKey, duree: dureeFr }, TF_NAME };
+// ---------- levier : ce que devient le plan avec un levier donné ----------
+// Le levier ne change ni la taille ni la perte en dollars : il change la mise à engager, et l'endroit où Binance liquide la position.
+// o.brackets : paliers de Binance pour cette crypto ([{ cap, mmr, cum, lev }], du plus petit au plus gros). Sans eux, 1 % de marge de maintien, par prudence.
+const LEVIERS = [1, 2, 3, 5, 7, 10, 12, 15, 20, 25, 30, 40, 50, 60, 75, 100, 125, 150];
+function levier(plan, lev, o) {
+  o = o || {};
+  const br = Array.isArray(o.brackets) && o.brackets.length ? o.brackets : null, top = br ? br[0].lev : 150;
+  const L = clamp(Math.round(+lev) || 1, 1, top);
+  const b = br ? (br.find(x => plan.size <= x.cap) || br[br.length - 1]) : null;
+  const mmr = b ? b.mmr : 0.01, cum = b && plan.size > 0 ? (b.cum || 0) / plan.size : 0;
+  const mise = plan.size / L;
+  const liqPct = Math.max(0, 1 / L - mmr + cum);          // distance entre l'entrée et la liquidation, en marge isolée
+  const GARDE = 1.2, den = GARDE * plan.stopPct + mmr - cum;    // la liquidation doit rester au moins 20 % plus loin que le stop
+  const maxLev = clamp(den > 0 ? Math.floor(1 / den + 1e-9) : top, 1, top);
+  return { lev: L, top, mise, perteMise: mise > 0 ? plan.lossAtStop / mise : 0, liqPct, exact: !!b, avantStop: liqPct <= plan.stopPct, juste: liqPct > plan.stopPct && L > maxLev, maxLev };
+}
+// Levier voisin dans l'échelle : pas = +1 ou −1. Une valeur hors échelle (x21 réglé dans Binance) rejoint le cran d'à côté.
+function levierPas(lev, pas, top) {
+  const max = top || 150, E = LEVIERS.filter(x => x <= max); if (E[E.length - 1] !== max) E.push(max);
+  const nx = pas > 0 ? E.find(x => x > lev) : E.slice().reverse().find(x => x < lev);
+  return nx == null ? clamp(lev, 1, max) : nx;
+}
+
+// ---------- chiffres des annonces économiques ----------
+// Tels que la source les écrit : « 0.3% » -> « 0.3 % », « -0.1% » -> « −0.1 % », « 195K » -> « 195 000 », « 7.44M » -> « 7.44 millions ».
+const CHIFFRE = /^([<>]?)(-?\d[\d.,]*)([%KMBT]?)$/;
+function fmtChiffre(s) {
+  const m = CHIFFRE.exec(String(s == null ? '' : s).trim()); if (!m) return '';
+  const n = parseFloat(m[2].replace(/,/g, '')); if (!isFinite(n)) return '';
+  const dec = (m[2].split('.')[1] || '').length, u = m[3], pre = m[1] === '<' ? 'moins de ' : m[1] === '>' ? 'plus de ' : '';
+  if (u === 'K') return pre + fr(n * 1000, 0);
+  if (u === 'M' || u === 'B' || u === 'T') return pre + fr(n, dec) + NBSP + { M: 'million', B: 'milliard', T: 'billion' }[u] + (Math.abs(n) >= 2 ? 's' : '');
+  return pre + fr(n, dec) + (u === '%' ? NBSP + '%' : '');
+}
+// Chiffre publié face au chiffre attendu : 1 au-dessus, −1 en dessous, 0 conforme, null si la comparaison n'a pas de sens.
+function cmpChiffre(reel, att) {
+  const a = CHIFFRE.exec(String(reel == null ? '' : reel).trim()), b = CHIFFRE.exec(String(att == null ? '' : att).trim());
+  if (!a || !b || a[1] || b[1] || a[3] !== b[3]) return null;
+  const x = parseFloat(a[2].replace(/,/g, '')), y = parseFloat(b[2].replace(/,/g, ''));
+  return !isFinite(x) || !isFinite(y) ? null : Math.abs(x - y) < 1e-9 ? 0 : x > y ? 1 : -1;
+}
+
+const api = { ema, rsi, atr, adx, pivots, parseKlines, closedOnly, trendTF, trendSet, trendLabel, buildLevels, slippage, analyze, findStop, stopTexte, assessPosition, assessAccount, contractEvents, macroSoon, bilan, roundTrips, debrief, debriefSummary, levier, levierPas, LEVIERS, cmpChiffre,
+  fmt: { fr, price: fmtPrice, pct: fmtPct, absPct: fmtAbsPct, usd: fmtUsd, vol: fmtVol, coin: coinName, heure: heureFr, jour: jourFr, dayKey, duree: dureeFr, chiffre: fmtChiffre }, TF_NAME };
 if (typeof module !== 'undefined' && module.exports) module.exports = api;
 root.Vigie = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

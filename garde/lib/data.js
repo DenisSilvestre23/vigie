@@ -174,10 +174,23 @@ function mood() {
 }
 // Veille préparée toutes les deux heures par le dépôt de Vigie : calendrier économique et actualités en français.
 const veilleUrl = () => txt(root.VIGIE_VEILLE) || 'https://raw.githubusercontent.com/DenisSilvestre23/vigie/main/donnees/veille.json';
-function veille() { return cached('veille', 15 * 60000, () => ext(veilleUrl(), 6000)); }
-async function calendar() {
-  const v = await veille();
-  return ((v && v.calendrier) || []).filter(e => e && isFinite(+e.t) && e.titre).map(e => ({ t: +e.t, titre: String(e.titre) })).sort((a, b) => a.t - b.t);
+function veille(age) {
+  // Copie fraîche demandée (on attend un chiffre publié) : une adresse qui change toutes les 30 secondes évite la copie gardée par le serveur de fichiers.
+  const frais = age > 0 && age < 5 * 60000, u = veilleUrl();
+  return cached('veille', age > 0 ? age : 15 * 60000, () => ext(frais ? u + (u.includes('?') ? '&' : '?') + 't=' + Math.floor(Date.now() / 30000) : u, 6000));
+}
+// age : ancienneté maximale de la copie en mémoire (15 minutes d'ordinaire, moins quand on attend un chiffre publié)
+async function calendar(age) {
+  const v = await veille(age);
+  // Chiffres de l'annonce (précédent, attendu, publié) : seuls de vrais chiffres passent, tout autre texte est écarté.
+  const num = x => (typeof x === 'string' && /^[<>]?-?\d[\d.,]{0,9}[%KMBT]?$/.test(x) ? x : null);
+  return ((v && v.calendrier) || []).filter(e => e && isFinite(+e.t) && e.titre).map(e => {
+    const o = { t: +e.t, titre: String(e.titre) };
+    const L = (Array.isArray(e.lignes) ? e.lignes : []).slice(0, 6).filter(l => l && typeof l.nom === 'string' && l.nom)
+      .map(l => ({ nom: l.nom.slice(0, 60), prec: num(l.prec), att: num(l.att), reel: num(l.reel), suivi: typeof l.s === 'string' && !!l.s, vu: isFinite(+l.vu) ? +l.vu : null })).filter(l => l.prec || l.att || l.reel);
+    if (L.length) o.lignes = L;
+    return o;
+  }).sort((a, b) => a.t - b.t);
 }
 // Le calendrier est-il à jour ? Faux s'il n'a pas été relu depuis plus de trois jours, ou si la veille ne répond pas.
 async function calendarState() {
