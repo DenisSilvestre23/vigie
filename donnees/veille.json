@@ -1,6 +1,6 @@
 {
- "maj": 1797301930707,
- "calMaj": 1797301930707,
+ "maj": 1797316245327,
+ "calMaj": 1797316245327,
  "calendrier": [
   {
    "t": 1797341400000,
@@ -12,6 +12,12 @@
   }
  ],
  "actus": [
+  {
+   "title": "Investir dans la robotique en 2026 : 6 actions et 2 ETF à suivre",
+   "link": "https://cryptoast.fr/investir-robotique/",
+   "date": 1797315004000,
+   "source": "Cryptoast"
+  },
   {
    "title": "Vous avez des cryptos en Suisse ? Ce que le fisc français pourrait bientôt savoir",
    "link": "https://cryptoast.fr/secret-bancaire-suisse-cryptos-carf-fisc-francais/",
@@ -127,12 +133,6 @@
    "source": "Cryptoast"
   },
   {
-   "title": "Faille Ledger : vos Bitcoin sont-ils concernés par la faille des adresses Taproot ?",
-   "link": "https://cryptoast.fr/faille-ledger-bitcoin-concernes-faille-adresses-taproot/",
-   "date": 1796987722000,
-   "source": "Cryptoast"
-  },
-  {
    "title": "Société Générale-FORGE ouvre l’achat et la vente de bitcoin, d’ether et de solana à ses clients institutionnels",
    "link": "https://journalducoin.com/actualites/sg-forge-achat-vente-bitcoin-ether-solana-institutionnels/",
    "date": 1796985000000,
@@ -195,10 +195,10 @@
  ],
  "marche": {
   "stables": {
-   "t": 1797301930707,
+   "t": 1797316245327,
    "total": 280800000000,
-   "chg7": 0.0052,
-   "chg30": -0.0189
+   "chg7": 0.0051,
+   "chg30": -0.019
   }
  }
 }
