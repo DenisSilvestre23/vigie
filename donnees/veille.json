@@ -1,6 +1,6 @@
 {
- "maj": 1797337754655,
- "calMaj": 1797337754655,
+ "maj": 1797344939821,
+ "calMaj": 1797344939821,
  "calendrier": [
   {
    "t": 1797341400000,
@@ -12,6 +12,12 @@
   }
  ],
  "actus": [
+  {
+   "title": "2 600 victimes en Europe et 48 millions d'euros de préjudice : un réseau de fausses plateformes crypto démantelé à Chypre",
+   "link": "https://cryptoast.fr/2600-victimes-europe-48-millions-euros-prejudice-reseau-fausses-plateformes-crypto-demantele-chypre/",
+   "date": 1797342315000,
+   "source": "Cryptoast"
+  },
   {
    "title": "La France lance la tokenisation de la dette à court terme sur un marché de 300 milliards d’euros",
    "link": "https://cryptoast.fr/france-tokenisation-dette-court-terme-neu-cp/",
@@ -127,12 +133,6 @@
    "source": "Cryptoast"
   },
   {
-   "title": "« Les cryptos deviendront la monnaie préférée des IA », selon le PDG de Coinbase",
-   "link": "https://cryptoast.fr/brian-armstrong-coinbase-cryptomonnaies-agents-ia/",
-   "date": 1797076835000,
-   "source": "Cryptoast"
-  },
-  {
    "title": "Société Générale-FORGE ouvre l’achat et la vente de bitcoin, d’ether et de solana à ses clients institutionnels",
    "link": "https://journalducoin.com/actualites/sg-forge-achat-vente-bitcoin-ether-solana-institutionnels/",
    "date": 1796985000000,
@@ -195,7 +195,7 @@
  ],
  "marche": {
   "stables": {
-   "t": 1797337754655,
+   "t": 1797344939821,
    "total": 280800000000,
    "chg7": 0.0051,
    "chg30": -0.019
