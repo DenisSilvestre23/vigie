@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xz/pS51HrGJzaJhRkP+1j+YZ1bT+lwDszOGp9OCW644=' 'sha256-tXcfyFK1RImpgfpUfBqtChYxzfUPRhcwxlivNGGUXYk=' 'sha256-ALnMxEikjBLMHBm1IhTivzek0EmyGkEsBIbE8on6jFk=' 'sha256-/0u4EPCerZZAscH0+z4HdkZ0oQt9GR4EyRanrzityrY='; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src https://fapi.binance.com wss://fstream.binance.com https://data-api.binance.vision https://www.binance.com/bapi/composite/v1/public/cms/ https://raw.githubusercontent.com/DenisSilvestre23/vigie/ https://api.bybit.com https://www.okx.com/api/v5/public/ https://api.hyperliquid.xyz https://www.deribit.com/api/v2/public/ https://api.exchange.coinbase.com https://api.alternative.me https://api.coingecko.com https://api.rss2json.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DUp/eiqxQla1NU2RyuDRjmKRVCYD8ryc04OG0icBoyk=' 'sha256-p7NFHhxGpuutF5VA5TGpDL7+y/8VQueG25iUMl4XG5Y=' 'sha256-m5GXaXM8PeB75jNmMN3Ilz74RAUDcfFOi/n3KWvWCP4=' 'sha256-DfJtIPSnsfWkJHYElmsqcVKvc8fKVE++poxE1pQAm50='; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src https://fapi.binance.com wss://fstream.binance.com https://data-api.binance.vision https://www.binance.com/bapi/composite/v1/public/cms/ https://raw.githubusercontent.com/DenisSilvestre23/vigie/ https://api.bybit.com https://www.okx.com/api/v5/public/ https://api.hyperliquid.xyz https://www.deribit.com/api/v2/public/ https://api.exchange.coinbase.com https://api.alternative.me https://api.coingecko.com https://api.rss2json.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://fapi.binance.com" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -275,6 +275,30 @@ button.chip.go { padding: 0 14px; color: var(--text); }
 .jt .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--muted); flex: none; }
 .dot.d-vert { background: var(--go); } .dot.d-orange { background: var(--wait); } .dot.d-rouge { background: var(--stop); }
 .jt .jhead { margin: 2px 0 0; } .jt .reasons { margin-top: 6px; } .jt .facts { margin: 12px 0 16px; }
+
+/* Levier dans le plan : deux touches autour de la valeur */
+.plan .v.lev { display: inline-flex; align-items: center; gap: 12px; }
+.step { width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); font: 600 22px/1 var(--display); color: var(--brass); }
+.step:disabled { color: var(--line); cursor: default; }
+.plan .row .flag { grid-column: 1 / -1; margin-top: 8px; }
+/* Chiffres d'une annonce : précédent, attendu, publié */
+.agenda .nums { grid-column: 1 / -1; display: grid; gap: 10px; margin-top: 2px; }
+.num .nl { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; font-size: 13.5px; color: var(--muted); }
+.num .cmp { font-weight: 600; color: var(--text); white-space: nowrap; }
+.num dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 5px 0 0; }
+.num dl > div { padding: 7px 10px 8px; border-radius: 10px; background: color-mix(in srgb, var(--surface) 70%, transparent); border: 1px solid var(--line); min-width: 0; }
+.num dt { font-size: 12.5px; color: var(--muted); }
+.num dd { margin: 1px 0 0; font: 600 16px/1.25 var(--display); font-variant-numeric: tabular-nums; }
+.num dd small { font: 400 13px/1.2 var(--body); color: var(--muted); }
+.num .pub { border-color: var(--brass); }
+.num .pub dd { color: var(--brass); }
+/* Dernières recherches, dans la liste de choix */
+.sep .lnk { float: right; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; font-size: 13px; min-height: 24px; }
+.recents { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 4px; }
+.rec { display: grid; grid-template-columns: 12px 1fr; gap: 2px 10px; align-items: center; text-align: left; min-height: 54px; padding: 8px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); }
+.rec .dot { width: 12px; height: 12px; box-shadow: none; grid-row: 1 / 3; }
+.rec b { font: 700 16px/1.1 var(--display); }
+.rec small { grid-column: 2; font-size: 12.5px; color: var(--muted); }
 
 </style>
 </head>
@@ -1019,8 +1043,50 @@ function debriefSummary(list) {
   return { n: list.length, net, win: list.length ? wins / list.length : 0, clean, fautes: Object.keys(by).map(k => by[k]).sort((x, y) => x.net - y.net) };
 }
 
-const api = { ema, rsi, atr, adx, pivots, parseKlines, closedOnly, trendTF, trendSet, trendLabel, buildLevels, slippage, analyze, findStop, stopTexte, assessPosition, assessAccount, contractEvents, macroSoon, bilan, roundTrips, debrief, debriefSummary,
-  fmt: { fr, price: fmtPrice, pct: fmtPct, absPct: fmtAbsPct, usd: fmtUsd, vol: fmtVol, coin: coinName, heure: heureFr, jour: jourFr, dayKey, duree: dureeFr }, TF_NAME };
+// ---------- levier : ce que devient le plan avec un levier donné ----------
+// Le levier ne change ni la taille ni la perte en dollars : il change la mise à engager, et l'endroit où Binance liquide la position.
+// o.brackets : paliers de Binance pour cette crypto ([{ cap, mmr, cum, lev }], du plus petit au plus gros). Sans eux, 1 % de marge de maintien, par prudence.
+const LEVIERS = [1, 2, 3, 5, 7, 10, 12, 15, 20, 25, 30, 40, 50, 60, 75, 100, 125, 150];
+function levier(plan, lev, o) {
+  o = o || {};
+  const br = Array.isArray(o.brackets) && o.brackets.length ? o.brackets : null, top = br ? br[0].lev : 150;
+  const L = clamp(Math.round(+lev) || 1, 1, top);
+  const b = br ? (br.find(x => plan.size <= x.cap) || br[br.length - 1]) : null;
+  const mmr = b ? b.mmr : 0.01, cum = b && plan.size > 0 ? (b.cum || 0) / plan.size : 0;
+  const mise = plan.size / L;
+  const liqPct = Math.max(0, 1 / L - mmr + cum);          // distance entre l'entrée et la liquidation, en marge isolée
+  const GARDE = 1.2, den = GARDE * plan.stopPct + mmr - cum;    // la liquidation doit rester au moins 20 % plus loin que le stop
+  const maxLev = clamp(den > 0 ? Math.floor(1 / den + 1e-9) : top, 1, top);
+  return { lev: L, top, mise, perteMise: mise > 0 ? plan.lossAtStop / mise : 0, liqPct, exact: !!b, avantStop: liqPct <= plan.stopPct, juste: liqPct > plan.stopPct && L > maxLev, maxLev };
+}
+// Levier voisin dans l'échelle : pas = +1 ou −1. Une valeur hors échelle (x21 réglé dans Binance) rejoint le cran d'à côté.
+function levierPas(lev, pas, top) {
+  const max = top || 150, E = LEVIERS.filter(x => x <= max); if (E[E.length - 1] !== max) E.push(max);
+  const nx = pas > 0 ? E.find(x => x > lev) : E.slice().reverse().find(x => x < lev);
+  return nx == null ? clamp(lev, 1, max) : nx;
+}
+
+// ---------- chiffres des annonces économiques ----------
+// Tels que la source les écrit : « 0.3% » -> « 0.3 % », « -0.1% » -> « −0.1 % », « 195K » -> « 195 000 », « 7.44M » -> « 7.44 millions ».
+const CHIFFRE = /^([<>]?)(-?\d[\d.,]*)([%KMBT]?)$/;
+function fmtChiffre(s) {
+  const m = CHIFFRE.exec(String(s == null ? '' : s).trim()); if (!m) return '';
+  const n = parseFloat(m[2].replace(/,/g, '')); if (!isFinite(n)) return '';
+  const dec = (m[2].split('.')[1] || '').length, u = m[3], pre = m[1] === '<' ? 'moins de ' : m[1] === '>' ? 'plus de ' : '';
+  if (u === 'K') return pre + fr(n * 1000, 0);
+  if (u === 'M' || u === 'B' || u === 'T') return pre + fr(n, dec) + NBSP + { M: 'million', B: 'milliard', T: 'billion' }[u] + (Math.abs(n) >= 2 ? 's' : '');
+  return pre + fr(n, dec) + (u === '%' ? NBSP + '%' : '');
+}
+// Chiffre publié face au chiffre attendu : 1 au-dessus, −1 en dessous, 0 conforme, null si la comparaison n'a pas de sens.
+function cmpChiffre(reel, att) {
+  const a = CHIFFRE.exec(String(reel == null ? '' : reel).trim()), b = CHIFFRE.exec(String(att == null ? '' : att).trim());
+  if (!a || !b || a[1] || b[1] || a[3] !== b[3]) return null;
+  const x = parseFloat(a[2].replace(/,/g, '')), y = parseFloat(b[2].replace(/,/g, ''));
+  return !isFinite(x) || !isFinite(y) ? null : Math.abs(x - y) < 1e-9 ? 0 : x > y ? 1 : -1;
+}
+
+const api = { ema, rsi, atr, adx, pivots, parseKlines, closedOnly, trendTF, trendSet, trendLabel, buildLevels, slippage, analyze, findStop, stopTexte, assessPosition, assessAccount, contractEvents, macroSoon, bilan, roundTrips, debrief, debriefSummary, levier, levierPas, LEVIERS, cmpChiffre,
+  fmt: { fr, price: fmtPrice, pct: fmtPct, absPct: fmtAbsPct, usd: fmtUsd, vol: fmtVol, coin: coinName, heure: heureFr, jour: jourFr, dayKey, duree: dureeFr, chiffre: fmtChiffre }, TF_NAME };
 if (typeof module !== 'undefined' && module.exports) module.exports = api;
 root.Vigie = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
@@ -1203,10 +1269,23 @@ function mood() {
 }
 // Veille préparée toutes les deux heures par le dépôt de Vigie : calendrier économique et actualités en français.
 const veilleUrl = () => txt(root.VIGIE_VEILLE) || 'https://raw.githubusercontent.com/DenisSilvestre23/vigie/main/donnees/veille.json';
-function veille() { return cached('veille', 15 * 60000, () => ext(veilleUrl(), 6000)); }
-async function calendar() {
-  const v = await veille();
-  return ((v && v.calendrier) || []).filter(e => e && isFinite(+e.t) && e.titre).map(e => ({ t: +e.t, titre: String(e.titre) })).sort((a, b) => a.t - b.t);
+function veille(age) {
+  // Copie fraîche demandée (on attend un chiffre publié) : une adresse qui change toutes les 30 secondes évite la copie gardée par le serveur de fichiers.
+  const frais = age > 0 && age < 5 * 60000, u = veilleUrl();
+  return cached('veille', age > 0 ? age : 15 * 60000, () => ext(frais ? u + (u.includes('?') ? '&' : '?') + 't=' + Math.floor(Date.now() / 30000) : u, 6000));
+}
+// age : ancienneté maximale de la copie en mémoire (15 minutes d'ordinaire, moins quand on attend un chiffre publié)
+async function calendar(age) {
+  const v = await veille(age);
+  // Chiffres de l'annonce (précédent, attendu, publié) : seuls de vrais chiffres passent, tout autre texte est écarté.
+  const num = x => (typeof x === 'string' && /^[<>]?-?\d[\d.,]{0,9}[%KMBT]?$/.test(x) ? x : null);
+  return ((v && v.calendrier) || []).filter(e => e && isFinite(+e.t) && e.titre).map(e => {
+    const o = { t: +e.t, titre: String(e.titre) };
+    const L = (Array.isArray(e.lignes) ? e.lignes : []).slice(0, 6).filter(l => l && typeof l.nom === 'string' && l.nom)
+      .map(l => ({ nom: l.nom.slice(0, 60), prec: num(l.prec), att: num(l.att), reel: num(l.reel), suivi: typeof l.s === 'string' && !!l.s, vu: isFinite(+l.vu) ? +l.vu : null })).filter(l => l.prec || l.att || l.reel);
+    if (L.length) o.lignes = L;
+    return o;
+  }).sort((a, b) => a.t - b.t);
 }
 // Le calendrier est-il à jour ? Faux s'il n'a pas été relu depuis plus de trois jours, ou si la veille ne répond pas.
 async function calendarState() {
@@ -1565,7 +1644,19 @@ async function fills(creds, symbols, days, until) {
   return out.sort((x, y) => x.time - y.time);
 }
 
-const api = { snapshot, income, fills, canTrade, rights, sealed, unseal, forget, resetClock: () => { offset = null; } };
+// Réglages du compte pour une crypto : le levier choisi dans Binance, le type de marge, et les paliers de marge de maintien.
+// Lecture seule. Chaque partie est facultative : ce que Binance ne renvoie pas reste « inconnu », sans bloquer le reste.
+async function setup(creds, symbol) {
+  const q = 'symbol=' + encodeURIComponent(symbol);
+  const [c, b] = await Promise.all([soft(signed('/fapi/v1/symbolConfig', creds, q)), soft(signed('/fapi/v1/leverageBracket', creds, q))]);
+  const one = a => (Array.isArray(a) ? a.find(x => x && x.symbol === symbol) || null : a && a.symbol === symbol ? a : null);
+  const cfg = one(c), lb = one(b), lev = cfg ? Math.round(num(cfg.leverage)) : 0, mt = cfg ? String(cfg.marginType || '').toUpperCase() : '';
+  const brackets = (lb && Array.isArray(lb.brackets) ? lb.brackets : []).map(x => ({ cap: num(x.notionalCap), mmr: num(x.maintMarginRatio), cum: num(x.cum), lev: Math.round(num(x.initialLeverage)) }))
+    .filter(x => x.cap > 0 && x.mmr > 0 && x.mmr < 0.6 && x.lev >= 1).sort((x, y) => x.cap - y.cap);
+  return { symbol, leverage: lev >= 1 && lev <= 500 ? lev : null, isolated: /^ISOLATED$/.test(mt) ? true : /^CROSS(ED)?$/.test(mt) ? false : null, brackets: brackets.length ? brackets : null, time: Date.now() };
+}
+
+const api = { snapshot, setup, income, fills, canTrade, rights, sealed, unseal, forget, resetClock: () => { offset = null; } };
 if (typeof module !== 'undefined' && module.exports) module.exports = api;
 root.VigieAccount = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
@@ -1585,7 +1676,7 @@ const store = {
   set(k, v) { try { localStorage.setItem('vigie.' + k, JSON.stringify(v)); } catch (e) { /* stockage indisponible : on continue sans */ } },
   del(k) { try { localStorage.removeItem('vigie.' + k); } catch (e) { /* idem */ } }
 };
-const VERSION = 'Version 4.9, du 14 décembre 2026';
+const VERSION = 'Version 4.10, du 15 décembre 2026';
 const FAVS = ['INJUSDT', 'NEARUSDT', 'SOLUSDT', 'HYPEUSDT', 'ARBUSDT', 'BTCUSDT', 'ETHUSDT'];
 // Ce qui revient de la mémoire du téléphone ou d'un fichier importé est contrôlé avant d'être utilisé ou affiché.
 const SYM = /^[A-Z0-9]{2,20}USDT$/;
@@ -1596,10 +1687,12 @@ function cleanProfile(p) {
   const t = okNum(p.tailleHabituelle, null); if (t) p.tailleHabituelle = t; else delete p.tailleHabituelle;
   return p;
 }
-const favs0 = store.get('favs', FAVS);
+const favs0 = store.get('favs', FAVS), rec0 = store.get('recents', []);
 const S = {
   tab: 'analyser', symbol: okSym(store.get('symbol', null)) ? store.get('symbol', null) : 'INJUSDT', dir: +store.get('dir', -1) > 0 ? 1 : -1,
   favs: (Array.isArray(favs0) ? favs0 : FAVS).filter(okSym).slice(0, 40), profile: cleanProfile(store.get('profile', null)),
+  recents: (Array.isArray(rec0) ? rec0 : []).filter(x => x && okSym(x.s) && isFinite(+x.t)).slice(0, 8),
+  lev: Math.min(150, Math.max(1, Math.round(okNum(store.get('lev', 10), 10)))), levTry: null, setup: null,
   maxLoss: okNum(store.get('maxLoss', 150), 150), usualSize: okNum(store.get('usualSize', null), null), hint: !store.get('hintSeen', false),
   a: null, loading: false, error: null, at: 0, tryAt: 0, live: null, liveOk: true, lastVerdict: null, fresh: false, coinNews: [],
   open: {}, radar: [], radarAt: 0, radarLoading: false, radarErr: null, mood: null, news: null, cal: null, calState: null, ctx: null,
@@ -1635,7 +1728,7 @@ function det(key, title, pts, body, label) {
 }
 const ago = t => { const s = Math.max(0, Math.round((Date.now() - t) / 1000)); return s < 5 ? 'à l\'instant' : s < 90 ? `il y a ${s} s` : s < 5400 ? `il y a ${Math.round(s / 60)} min` : s < 129600 ? `il y a ${Math.round(s / 3600)} h` : `il y a ${Math.round(s / 86400)} j`; };
 const jourCourt = t => { const d = new Date(t), n = new Date(), k = x => x.getFullYear() * 400 + x.getMonth() * 32 + x.getDate(), tm = new Date(n.getTime() + 86400000);
-  return k(d) === k(n) ? 'aujourd\'hui' : k(d) === k(tm) ? 'demain' : new Intl.DateTimeFormat('fr-FR', { weekday: 'short', day: 'numeric' }).format(d); };
+  return k(d) === k(n) ? 'aujourd\'hui' : k(d) === k(tm) ? 'demain' : k(d) === k(new Date(n.getTime() - 86400000)) ? 'hier' : new Intl.DateTimeFormat('fr-FR', { weekday: 'short', day: 'numeric' }).format(d); };
 const dans = ms => (ms < 90 * 60000 ? `dans ${Math.max(1, Math.round(ms / 60000))} min` : `dans ${Math.round(ms / 3600000)} h`);
 const money = x => { const r = Math.round(x); return (r > 0 ? '+' : r < 0 ? '−' : '') + F.fr(Math.abs(r), 0) + '&nbsp;$'; };
 const mcls = x => (Math.round(x) > 0 ? 'up-t' : Math.round(x) < 0 ? 'dn-t' : '');
@@ -1698,7 +1791,8 @@ function viewAnalyser() {
 
   h += `<section class="block"><h3>${s.verdict === 'rouge' ? 'Le plan, si tu y vas quand même' : 'Ton plan'}</h3><div class="plan">${chart(a, p, px)}
     <div class="row"><span class="k">Stop</span><span class="v">${F.price(p.stop)}&nbsp;$</span><span class="s">${F.absPct(p.stopPct)} ${buy ? 'sous le prix' : 'au-dessus du prix'}, ${esc(p.stopWhy)}.</span></div>
-    <div class="row"><span class="k">Taille</span><span class="v">${F.usd(p.size)}</span><span class="s">${p.capped ? `Ta taille habituelle, inutile de prendre plus. Si le stop saute, tu perds environ ${F.usd(p.lossAtStop)}, frais compris.` : `Si le stop saute, tu perds ${F.usd(p.maxLoss)}, frais compris. Pas plus.`}</span></div>
+    <div class="row"><span class="k">Taille</span><span class="v">${F.usd(p.size)}</span><span class="s">Valeur totale de la position, levier compris. ${p.capped ? `C'est ta taille habituelle, inutile de prendre plus. Si le stop saute, tu perds environ ${F.usd(p.lossAtStop)}, frais compris.` : `Si le stop saute, tu perds ${F.usd(p.maxLoss)}, frais compris. Pas plus.`}</span></div>
+    ${levRow(p)}
     <div class="row"><span class="k">Sortie</span><span class="v">Jour retourné</span><span class="s">${s.verdict === 'rouge'
       ? `Le feu est déjà rouge : rien ne justifie de tenir ce trade. Si tu y vas, sors à la première hésitation.`
       : `Pas d'objectif de prix : garde la position tant que la tendance du jour n'est pas passée contre ${buy ? 'ton achat' : 'ta vente'}. D'ici là, un feu rouge veut dire «&nbsp;ne renforce pas&nbsp;», pas «&nbsp;sors&nbsp;».`}${p.obst
@@ -1778,10 +1872,17 @@ function viewMarche() {
   if (g.length) h += `<section class="block ${h ? '' : 'first'}"><h3>Autour de la crypto</h3>
     <p class="lead">La crypto suit souvent la Bourse américaine. Quand tout baisse ici, un achat est plus risqué.</p>
     <dl class="facts">${g.map(x => `<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('')}</dl></section>`;
-  const now = Date.now(), ag = (S.cal || []).filter(e => e.t > now - 30 * 60000).slice(0, 6);
+  // Annonces à venir, et celles des dernières 24 heures quand elles portent des chiffres (pour voir le chiffre publié).
+  const now = Date.now(), cal = S.cal || [],
+    ag = cal.filter(e => e.t <= now && (e.t > now - 30 * 60000 || (e.lignes && e.t > now - 86400000))).slice(-3).concat(cal.filter(e => e.t > now).slice(0, 6));
+  const nums = e => (!e.lignes ? '' : `<div class="nums">${e.lignes.map(l => { const c = l.reel && l.att ? V.cmpChiffre(l.reel, l.att) : null;
+    return `<div class="num"><span class="nl">${esc(l.nom)}${c != null ? `<span class="cmp">${c > 0 ? 'plus haut que prévu' : c < 0 ? 'plus bas que prévu' : 'comme prévu'}</span>` : ''}</span>
+      <dl><div><dt>Précédent</dt><dd>${F.chiffre(l.prec) || '–'}</dd></div><div><dt>Attendu</dt><dd>${F.chiffre(l.att) || '–'}</dd></div>
+      <div class="${l.reel ? 'pub' : ''}"><dt>Publié</dt><dd>${l.reel ? F.chiffre(l.reel) : e.t <= now && l.suivi ? '<small>en attente</small>' : '–'}</dd></div></dl></div>`; }).join('')}</div>`);
   if (ag.length) h += `<section class="block ${h ? '' : 'first'}"><h3>Annonces américaines de la semaine</h3>
-    <p class="lead">Elles font bouger tout le marché d'un coup. Évite d'ouvrir une position dans l'heure qui précède.</p>
-    <ul class="agenda">${ag.map(e => `<li><span class="when">${esc(jourCourt(e.t))}<b>${F.heure(e.t)}</b></span><span>${esc(e.titre)}${e.t > now && e.t - now < 12 * 3600000 ? `<span class="soon">${dans(e.t - now)}</span>` : e.t <= now ? '<span class="soon">vient de tomber</span>' : ''}</span></li>`).join('')}</ul></section>`;
+    <p class="lead">Elles font bouger tout le marché d'un coup. Évite d'ouvrir une position juste avant : dans les 45 minutes qui précèdent, Vigie retire le feu vert.</p>
+    <ul class="agenda">${ag.map(e => `<li><span class="when">${esc(jourCourt(e.t))}<b>${F.heure(e.t)}</b></span><span>${esc(e.titre)}${e.t > now && e.t - now < 12 * 3600000 ? `<span class="soon">${dans(e.t - now)}</span>` : e.t <= now ? `<span class="soon">${now - e.t < 30 * 60000 ? 'vient de tomber' : 'publiée'}</span>` : ''}</span>${nums(e)}</li>`).join('')}</ul>
+    ${ag.some(e => e.lignes) ? '<p class="aside">Le chiffre publié s\'affiche quand la source officielle américaine le met en ligne, pas à la seconde de l\'annonce. Toutes les annonces n\'en ont pas.</p>' : ''}</section>`;
   if (S.calState && !S.calState.ok) h += `<section class="block ${h ? '' : 'first'}">${ag.length ? '' : '<h3>Annonces américaines de la semaine</h3>'}
     <p class="flag f-wait" role="alert">Le calendrier des annonces n'a pas pu être mis à jour${S.calState.since ? ' depuis le ' + esc(F.jour(S.calState.since).split(' ').slice(1).join(' ')) : ''}. Vigie ne peut pas te prévenir avant une annonce : vérifie-les toi-même avant de trader.</p></section>`;
   h += `<section class="block ${h ? '' : 'first'}"><h3>Tes cryptos, de la plus nette à la moins nette</h3>
@@ -1802,6 +1903,37 @@ function viewMarche() {
   }
   if (S.news && S.news.length) h += `<section class="block"><h3>À la une</h3>${newsList(S.news.slice(0, 6))}</section>`;
   return h;
+}
+
+// ---------- le levier dans le plan ----------
+// Levier affiché : celui qu'on essaie à la main, sinon celui réglé dans Binance pour cette crypto (compte connecté), sinon le dernier choisi.
+function levNow() {
+  const su = S.setup && S.setup.symbol === S.symbol ? S.setup : null;
+  return { su, n: S.levTry && S.levTry.sym === S.symbol ? S.levTry.n : su && su.leverage ? su.leverage : S.lev };
+}
+function levRow(p) {
+  const lv = levNow(), su = lv.su, X = V.levier(p, lv.n, { brackets: su && su.brackets }), bin = su && su.leverage, cross = !!su && su.isolated === false, coin = F.coin(S.symbol);
+  const pct = x => F.fr(x * 100, 0) + '&nbsp;%', liq = F.absPct(X.liqPct), st = F.absPct(p.stopPct);
+  let s = bin ? (X.lev === bin ? `C'est le levier réglé dans Binance pour ${esc(coin)}. ` : `Essai : dans Binance, tu es à x${bin} sur ${esc(coin)}. `) : '';
+  s += `Mise à engager : ${F.usd(X.mise)}.`;
+  let flag = '';
+  if (cross) s += ` Si le stop saute, tu perds ${pct(X.perteMise)} de cette mise. Tu es en marge croisée : c'est tout ton compte qui garantit la position, pas seulement cette mise.`;
+  else if (X.avantStop) flag = `<p class="flag f-stop" role="alert">À x${X.lev}, Binance te liquide ${X.liqPct < 0.002 ? 'presque tout de suite' : `vers ${liq} du prix d'entrée`}, avant ton stop (${st}) : le stop ne te protégerait pas, tu perdrais toute la mise. Pour ce stop, reste à x${X.maxLev} ou moins.</p>`;
+  else {
+    s += ` Si le stop saute, tu perds ${pct(X.perteMise)} de cette mise.`;
+    if (X.juste) flag = `<p class="flag f-wait" role="alert">À x${X.lev}, la liquidation (vers ${liq}) est tout près de ton stop (${st}) : une mèche peut te liquider avant lui. Plus sûr : x${X.maxLev} ou moins.</p>`;
+    else s += ` Liquidation vers ${liq} du prix${su && su.isolated ? '' : ', en marge isolée'}${X.exact ? '' : ' (estimation)'} : derrière ton stop.`;
+  }
+  return `<div class="row"><span class="k">Levier</span><span class="v lev"><button class="step" data-act="lev" data-pas="-1" aria-label="Baisser le levier" ${X.lev <= 1 ? 'disabled' : ''}>−</button><span id="lev" aria-live="polite">x${X.lev}</span><button class="step" data-act="lev" data-pas="1" aria-label="Monter le levier" ${X.lev >= X.top ? 'disabled' : ''}>+</button></span>
+    <span class="s">${s}</span>${flag}</div>`;
+}
+// Compte connecté : on lit dans Binance le levier et le type de marge de cette crypto. Une lecture toutes les cinq minutes au plus ; un échec ne gêne rien.
+let setupSeq = 0;
+function loadSetup(sym) {
+  if (S.g.mode !== 'live' || !store.get('key', null)) return;
+  if (S.setup && S.setup.symbol === sym && Date.now() - S.setup.time < 300000) return;
+  const my = ++setupSeq;
+  creds().then(c => A.setup(c, sym)).then(su => { if (my !== setupSeq || S.symbol !== sym) return; S.setup = su; if (S.tab === 'analyser' && !S.sheet && S.a) render(); }, () => {});
 }
 
 // ---------- vue Garde ----------
@@ -1923,7 +2055,9 @@ function viewSheet() {
       <button class="fav" data-act="fav" data-sym="${esc(x.symbol)}" aria-pressed="${S.favs.includes(x.symbol)}" aria-label="Suivre ${esc(F.coin(x.symbol))}">${I.star}</button></div>`;
     const all = q ? S.list.filter(x => x.symbol.includes(q)) : S.list;
     const favs = all.filter(x => S.favs.includes(x.symbol)), rest = all.filter(x => !S.favs.includes(x.symbol)).slice(0, q ? 60 : 40);
-    body = (favs.length ? `<p class="sep">Tes cryptos suivies</p>${favs.map(row).join('')}` : '') + (rest.length ? `<p class="sep">${q ? 'Résultats' : 'Les plus échangées'}</p>${rest.map(row).join('')}` : '') + (!favs.length && !rest.length ? '<p class="empty" style="margin-top:16px">Aucune crypto ne correspond.</p>' : '');
+    const rec = !q && S.recents.length ? `<p class="sep">Tes dernières recherches<button class="lnk" data-act="norecents">Effacer</button></p><div class="recents">${S.recents.map(x =>
+      `<button class="rec" data-act="open" data-sym="${esc(x.s)}" data-dir="${x.d > 0 ? 1 : -1}"><span class="dot d-${x.v === 'vert' ? 'vert' : x.v === 'orange' ? 'orange' : 'rouge'}"></span><b>${esc(F.coin(x.s))}</b><small>${x.d > 0 ? 'Achat' : 'Vente'} ${Math.round(+x.n) || 0}, ${ago(+x.t)}</small></button>`).join('')}</div>` : '';
+    body = rec + (favs.length ? `<p class="sep">Tes cryptos suivies</p>${favs.map(row).join('')}` : '') + (rest.length ? `<p class="sep">${q ? 'Résultats' : 'Les plus échangées'}</p>${rest.map(row).join('')}` : '') + (!favs.length && !rest.length ? '<p class="empty" style="margin-top:16px">Aucune crypto ne correspond.</p>' : '');
   }
   return `<div class="sheet" role="dialog" aria-modal="true" aria-label="Choisir une crypto"><header><h3 style="margin:0">Choisir une crypto</h3><button class="btn" data-act="close">Fermer</button></header>
     <input type="search" id="q" placeholder="Chercher : INJ, NEAR, SOL…" value="${esc(S.q)}" autocomplete="off" autocapitalize="characters" aria-label="Chercher une crypto">
@@ -1964,6 +2098,8 @@ async function analyse(quiet) {
     if (!a.ok) throw new Error(a.error);
     S.a = a; S.at = Date.now(); S.error = null; S.live = a.price; S.liveOk = true;
     const v = sym + S.dir + side(a).verdict; S.fresh = v !== S.lastVerdict; S.lastVerdict = v;
+    if (!quiet) { const sd = side(a); S.recents = [{ s: sym, t: Date.now(), d: S.dir, n: sd.score, v: sd.verdict }].concat(S.recents.filter(x => x.s !== sym)).slice(0, 8); store.set('recents', S.recents); }
+    loadSetup(sym);
     if (inp.later) inp.later.then(x => {
       if (my !== seq || S.a !== a) return;
       extra = { sym, ann: x.ann, venues: x.venues };
@@ -2000,7 +2136,9 @@ async function radar() {
 function extras() {
   D.mood().then(m => { S.mood = m; if (S.tab === 'marche') render(); }, () => {});
   D.news().then(n => { S.news = n; if (S.tab === 'marche') render(); }, () => {});
-  D.calendar().then(c => { S.cal = c; if (S.tab === 'marche') render(); }, () => {});
+  // Une annonce suivie est tombée depuis moins de 3 heures et son chiffre n'est pas encore là : on relit la veille à chaque fois (une minute au moins entre deux lectures).
+  const tN = Date.now(), guette = (S.cal || []).some(e => e.t <= tN && tN - e.t < 3 * 3600000 && (e.lignes || []).some(l => l.suivi && !l.reel));
+  D.calendar(guette ? 60000 : 0).then(c => { S.cal = c; if (S.tab === 'marche') render(); }, () => {});
   D.calendarState().then(c => { S.calState = c; if (S.tab === 'marche') render(); });
   D.context().then(c => { S.ctx = c; if (S.tab === 'marche') render(); }, () => {});
   if (!S.list) D.symbols().then(l => { S.list = l; if (S.tab === 'marche') render(); }, () => {});
@@ -2193,13 +2331,14 @@ function setTab(t) {
   S.tab = t; S.note = null; render(); window.scrollTo(0, 0);
   if (t === 'marche') { extras(); if (!S.radarLoading && Date.now() - S.radarAt > 120000) radar(); }
   if (t === 'analyser' && !S.a && !S.loading) analyse();
+  if (t === 'analyser' && S.a) loadSetup(S.symbol);                     // le compte vient peut-être d'être connecté : on lit son levier
   if (t === 'garde' && S.g.mode !== 'none' && !S.g.loading && Date.now() - S.g.at > 15000) garde();
 }
 function pick(sym, dir) {
   if (!okSym(sym)) return;
   dir = dir > 0 ? 1 : dir < 0 ? -1 : 0;
   S.symbol = sym; store.set('symbol', sym); if (dir) { S.dir = dir; store.set('dir', dir); }
-  S.sheet = false; S.q = ''; S.tab = 'analyser'; window.scrollTo(0, 0); analyse();
+  S.levTry = null; S.sheet = false; S.q = ''; S.tab = 'analyser'; window.scrollTo(0, 0); analyse();
 }
 function toggleFav(sym) {
   if (!okSym(sym)) return;
@@ -2231,6 +2370,9 @@ document.addEventListener('click', e => {
   else if (act === 'close') { S.sheet = false; S.q = ''; render(); }
   else if (act === 'list') loadList();
   else if (act === 'pick') pick(b.dataset.sym);
+  else if (act === 'norecents') { S.recents = []; store.del('recents'); render(); }
+  else if (act === 'lev') { const lv = levNow(), top = lv.su && lv.su.brackets ? lv.su.brackets[0].lev : 150, n = V.levierPas(Math.min(lv.n, top), +b.dataset.pas > 0 ? 1 : -1, top);
+    if (lv.su && lv.su.leverage) S.levTry = n === lv.su.leverage ? null : { sym: S.symbol, n }; else { S.lev = n; store.set('lev', n); } render(); }
   else if (act === 'open') pick(b.dataset.sym, +b.dataset.dir || 0);
   else if (act === 'fav' || act === 'unfav') toggleFav(b.dataset.sym);
   else if (act === 'radar') { radar(); extras(); }
