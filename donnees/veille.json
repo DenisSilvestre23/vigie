@@ -1,6 +1,6 @@
 {
- "maj": 1797323417218,
- "calMaj": 1797323417218,
+ "maj": 1797330558452,
+ "calMaj": 1797330558452,
  "calendrier": [
   {
    "t": 1797341400000,
@@ -12,6 +12,12 @@
   }
  ],
  "actus": [
+  {
+   "title": "IA : Ce qu'il fallait retenir de l'interview de Dario Amodei",
+   "link": "https://cryptoast.fr/dario-amodei-interview-cbs-ia-anthropic/",
+   "date": 1797329439000,
+   "source": "Cryptoast"
+  },
   {
    "title": "Investir dans la robotique en 2026 : 6 actions et 2 ETF à suivre",
    "link": "https://cryptoast.fr/investir-robotique/",
@@ -127,12 +133,6 @@
    "source": "Cryptoast"
   },
   {
-   "title": "Cryptos non déclarées : Bercy prépare-t-il un guichet de régularisation pour 2027 ?",
-   "link": "https://cryptoast.fr/cryptos-non-declarees-bercy-guichet-regularisation-2027/",
-   "date": 1796992618000,
-   "source": "Cryptoast"
-  },
-  {
    "title": "Société Générale-FORGE ouvre l’achat et la vente de bitcoin, d’ether et de solana à ses clients institutionnels",
    "link": "https://journalducoin.com/actualites/sg-forge-achat-vente-bitcoin-ether-solana-institutionnels/",
    "date": 1796985000000,
@@ -195,10 +195,10 @@
  ],
  "marche": {
   "stables": {
-   "t": 1797323417218,
+   "t": 1797330558452,
    "total": 280800000000,
-   "chg7": 0.0052,
-   "chg30": -0.0189
+   "chg7": 0.0051,
+   "chg30": -0.019
   }
  }
 }
