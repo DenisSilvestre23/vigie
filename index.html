@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DUp/eiqxQla1NU2RyuDRjmKRVCYD8ryc04OG0icBoyk=' 'sha256-aZzVN7eLo+YsBqLoX54D62+yvDYkD30F5ZmdwkSBCV0=' 'sha256-m5GXaXM8PeB75jNmMN3Ilz74RAUDcfFOi/n3KWvWCP4=' 'sha256-DfJtIPSnsfWkJHYElmsqcVKvc8fKVE++poxE1pQAm50='; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src https://fapi.binance.com wss://fstream.binance.com https://data-api.binance.vision https://www.binance.com/bapi/composite/v1/public/cms/ https://raw.githubusercontent.com/DenisSilvestre23/vigie/ https://api.bybit.com https://www.okx.com/api/v5/public/ https://api.hyperliquid.xyz https://www.deribit.com/api/v2/public/ https://api.exchange.coinbase.com https://api.alternative.me https://api.coingecko.com https://api.rss2json.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-LKMPBkrTahrBGOqeVSOp/peUjVKnC7tJjjEbTrdNs3A=' 'sha256-aZzVN7eLo+YsBqLoX54D62+yvDYkD30F5ZmdwkSBCV0=' 'sha256-m5GXaXM8PeB75jNmMN3Ilz74RAUDcfFOi/n3KWvWCP4=' 'sha256-xUci8tPRibBt8y5KWof3Msuw/2ZHB6FGt8IxukIgE6g='; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src https://fapi.binance.com wss://fstream.binance.com https://data-api.binance.vision https://www.binance.com/bapi/composite/v1/public/cms/ https://raw.githubusercontent.com/DenisSilvestre23/vigie/ https://api.bybit.com https://www.okx.com/api/v5/public/ https://api.hyperliquid.xyz https://www.deribit.com/api/v2/public/ https://api.exchange.coinbase.com https://api.alternative.me https://api.coingecko.com https://api.rss2json.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://fapi.binance.com" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -685,6 +685,9 @@ function analyzeSide(d, ctx, opts) {
   // garder la position le rendait gagnant. Le premier obstacle reste un simple repère.
   // Sortie (rejeu de trois ans, décembre 2026, net de frais, de financement et de glissement) : sortir au feu rouge coupait les gagnants (+0,12 R par trade) ;
   // ne sortir que lorsque la tendance du jour passe contre la position donnait +0,71 R, mieux sur chacune des trois années et sur les 15 cryptos.
+  // Feu vert et trade fermé dans la journée (rejeu de trois ans, 15 décembre 2026, outils/banc-jour.js) : le feu vert ne donne aucun avantage à un trade fermé en 24 h
+  // (−0,01 R net), ni en 8 h, ni en 4 h, quel que soit le stop. L'avantage vient de la durée : +0,05 R gardé 3 jours au plus, +0,11 R une semaine, +0,25 R deux semaines, +0,74 R sans limite.
+  // Entrer plus tôt (départ de la tendance 1 h, 15 min et 1 h alignés, note à 55 ou 60) ne change rien : entre +0,64 et +0,75 R avec la même sortie. Le seuil du feu vert n'a donc pas été touché.
   const maxLoss = opts.maxLoss || 150, usual = opts.usualSize || 10000;
   const ideal = maxLoss / (stopPct + fee);
   const capped = ideal > usual;                         // jamais plus gros que sa taille habituelle
@@ -1795,7 +1798,7 @@ function viewAnalyser() {
     ${levRow(p)}
     <div class="row"><span class="k">Sortie</span><span class="v">Jour retourné</span><span class="s">${s.verdict === 'rouge'
       ? `Le feu est déjà rouge : rien ne justifie de tenir ce trade. Si tu y vas, sors à la première hésitation.`
-      : `Pas d'objectif de prix : garde la position tant que la tendance du jour n'est pas passée contre ${buy ? 'ton achat' : 'ta vente'}. D'ici là, un feu rouge veut dire «&nbsp;ne renforce pas&nbsp;», pas «&nbsp;sors&nbsp;».`}${p.obst
+      : `Pas d'objectif de prix : garde la position tant que la tendance du jour n'est pas passée contre ${buy ? 'ton achat' : 'ta vente'}. D'ici là, un feu rouge veut dire «&nbsp;ne renforce pas&nbsp;», pas «&nbsp;sors&nbsp;».${s.verdict === 'vert' ? ` Rejoué sur trois ans : fermé dans la journée, un trade pris au feu vert ne rapporte rien en moyenne. C'est en le gardant plusieurs jours qu'il paie.` : ''}`}${p.obst
       ? ` Premier obstacle vers ${F.price(p.obst.p)}&nbsp;$ : le prix peut y hésiter, sans plus.` : ''}</span></div>
   </div>${p.capped ? '' : `<p class="aside">Avec ta taille habituelle (${F.usd(p.usualSize)}), ce stop te coûterait ${F.usd(p.usualLoss)}.</p>`}</section>`;
 
