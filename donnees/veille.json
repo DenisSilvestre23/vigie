@@ -1,6 +1,6 @@
 {
- "maj": 1797352093244,
- "calMaj": 1797352093244,
+ "maj": 1797359232929,
+ "calMaj": 1797359232929,
  "calendrier": [
   {
    "t": 1797341400000,
@@ -12,6 +12,12 @@
   }
  ],
  "actus": [
+  {
+   "title": "Strategy de Michael Saylor admet avoir « émis trop d’actions STRC »",
+   "link": "https://cryptoast.fr/strategy-saylor-admet-sur-emission-strc-mstr-plus-bas/",
+   "date": 1797355510000,
+   "source": "Cryptoast"
+  },
   {
    "title": "Les vieux bitcoins n’ont jamais autant bougé : 23 100 BTC sortent de 15 ans de sommeil",
    "link": "https://cryptoast.fr/vieux-bitcoins-record-23100-btc-15-ans/",
@@ -133,12 +139,6 @@
    "source": "Cryptoast"
   },
   {
-   "title": "Chute du Bitcoin : peut-on vraiment la comparer à la bulle des tulipes de 1637 ?",
-   "link": "https://cryptoast.fr/chute-bitcoin-bulle-tulipes-1637/",
-   "date": 1797164897000,
-   "source": "Cryptoast"
-  },
-  {
    "title": "Société Générale-FORGE ouvre l’achat et la vente de bitcoin, d’ether et de solana à ses clients institutionnels",
    "link": "https://journalducoin.com/actualites/sg-forge-achat-vente-bitcoin-ether-solana-institutionnels/",
    "date": 1796985000000,
@@ -195,7 +195,7 @@
  ],
  "marche": {
   "stables": {
-   "t": 1797352093244,
+   "t": 1797359232929,
    "total": 280700000000,
    "chg7": 0.0048,
    "chg30": -0.0192
