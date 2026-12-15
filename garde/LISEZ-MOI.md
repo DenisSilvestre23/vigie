@@ -2,7 +2,7 @@
 
 Le Garde tourne jour et nuit sur une petite machine et écrit sur Telegram.
 
-- **Sans clé Binance**, il veille sur le marché : point du matin, cryptos suivies, rappel une demi-heure avant les grandes annonces américaines, analyse d'une crypto à la demande.
+- **Sans clé Binance**, il veille sur le marché : point du matin, cryptos suivies, rappel une demi-heure avant les grandes annonces américaines (avec le chiffre attendu et le précédent), puis le chiffre publié dès que la source officielle le met en ligne, analyse d'une crypto à la demande.
 - **Avec une clé Binance en lecture seule**, il surveille aussi le compte : position restée sans stop plus de 3 minutes, perte au-delà de la limite, trop d'argent engagé, liquidation proche, marché qui se retourne, point du soir, bilan du dimanche.
 
 Il ne peut ni passer d'ordre ni déplacer d'argent : il n'appelle que des lectures. Il vérifie chaque jour que sa clé ne sait rien faire d'autre que lire ; si ce n'est plus le cas, il la retire de la machine et prévient sur Telegram.
@@ -26,7 +26,7 @@ Il pose les questions une par une. Entrée sans rien taper garde le réglage en 
 2. **Binance.** Créer une clé rien que pour le Garde (pas celle du téléphone), avec la seule permission « Activer la lecture ». Jamais « Trading », jamais « Retraits ». Le mieux : dans Binance, choisir « Restreindre l'accès aux adresses IP de confiance » et coller l'adresse de la machine, que le réglage affiche ; une clé ainsi limitée ne sert à rien si elle est volée. Coller la clé API puis la clé secrète : le Garde lit le compte, demande à Binance la liste des droits de la clé et refuse de l'enregistrer si elle peut faire autre chose que lire.
 3. **Cryptos suivies**, perte maximale par trade, taille habituelle.
 
-4. **Lancement de la veille, facultatif.** Si la tâche programmée de GitHub ne part pas toute seule, le Garde peut la lancer toutes les deux heures. Il lui faut un jeton GitHub « fine-grained » limité au seul dépôt vigie, avec la permission « Actions : lecture et écriture ». Ce jeton ne peut rien faire d'autre.
+4. **Lancement de la veille, facultatif.** Si la tâche programmée de GitHub ne part pas toute seule, le Garde peut la lancer toutes les deux heures. Il lui faut un jeton GitHub « fine-grained » limité au seul dépôt vigie, avec la permission « Actions : lecture et écriture ». Ce jeton ne peut rien faire d'autre. Après une annonce dont on attend le chiffre publié, il la relance plus souvent (2 minutes après, puis toutes les 6 minutes pendant une demi-heure, puis tous les quarts d'heure, 3 heures au plus) : sans ce jeton, le chiffre publié peut arriver avec plusieurs heures de retard.
 
 Les secrets sont rangés dans `/var/lib/vigie-garde/config.json`, lisible par le seul compte `vigie`. Ils sont masqués dans le journal et dans les messages, et la saisie reste cachée à l'écran. Le service tourne sans aucun droit d'administration, avec pour seul dossier inscriptible celui de ses réglages.
 
@@ -44,7 +44,7 @@ Les secrets sont rangés dans `/var/lib/vigie-garde/config.json`, lisible par le
 |---|---|
 | `SOL` (le nom d'une crypto) | Son analyse : note à l'achat et à la vente, raisons, plan |
 | `/marche` | Humeur du marché et cryptos suivies |
-| `/agenda` | Grandes annonces américaines de la semaine |
+| `/agenda` | Grandes annonces américaines de la semaine, avec le chiffre attendu quand il existe |
 | `/etat` | Positions ouvertes et alertes |
 | `/bilan` | Résultat net sur 7 et 30 jours |
 

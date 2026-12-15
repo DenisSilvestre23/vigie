@@ -42,7 +42,7 @@ function createGarde(o) {
   let hasKey = !!(cfg.binanceKey && cfg.binanceSecret); const canTalk = !!(cfg.telegramToken && cfg.telegramChat);
   const favs = (Array.isArray(cfg.favoris) ? cfg.favoris : []).map(symOf).filter(Boolean).slice(0, 10);
   let st = { alerts: {}, positions: {}, briefDay: null, eveningDay: null, weekKey: null, downSince: null, downTold: false, keyTold: false, tgOffset: 0,
-    watch: {}, watchAt: 0, sigAt: {}, sigDay: null, sigN: 0, macro: {}, stopsDownSince: null, stopsDownTold: false };
+    watch: {}, watchAt: 0, sigAt: {}, sigDay: null, sigN: 0, macro: {}, pub: {}, stopsDownSince: null, stopsDownTold: false };
   try { st = Object.assign(st, JSON.parse(fs.readFileSync(statePath, 'utf8'))); } catch (e) { /* premier lancement */ }
   const rare = {}; const logRare = (msg, t) => { if (!rare[msg] || t - rare[msg] >= 10 * MIN) { rare[msg] = t; log(msg); } };
   const save = () => { try { fs.writeFileSync(statePath, JSON.stringify(st)); } catch (e) { log('état non enregistré :', e.message); } };
@@ -156,15 +156,28 @@ function createGarde(o) {
     if (!canTalk && Object.keys(seen).length) log('veille :', favs.filter(s => seen[s]).map(s => `${F.coin(s)} ${st.watch[s].key.split('|')[1] ? sens(st.watch[s].key.split('|')[1]) + ' ' + st.watch[s].score : 'rien de net'}`).join(', '));
     return out;
   }
-  // Grandes annonces américaines : un rappel une demi-heure avant.
+  // Grandes annonces américaines : un rappel une demi-heure avant, avec le chiffre attendu ; puis le chiffre publié dès que la veille l'a trouvé.
+  const surprise = l => { const c = l.reel && l.att ? V.cmpChiffre(l.reel, l.att) : null; return c == null ? '' : c > 0 ? ' : plus haut que prévu' : c < 0 ? ' : plus bas que prévu' : ' : comme prévu'; };
+  const prevus = e => (e.lignes || []).filter(l => l.att || l.prec).slice(0, 3).map(l => `• ${l.nom} : ${l.att ? 'attendu ' + F.chiffre(l.att) : 'pas de prévision'}${l.prec ? ', précédent ' + F.chiffre(l.prec) : ''}`);
   async function macro(t) {
-    const cal = await D.calendar().catch(() => []), out = [];
+    if (!st.pub) st.pub = {};
+    // Une annonce suivie vient de tomber et son chiffre n'est pas encore là : on relit la veille à chaque passage au lieu de tous les quarts d'heure.
+    const cal = await D.calendar(st.guette ? 1 : 0).catch(() => []), out = []; let attente = null;
     for (const e of cal) {
       const k = e.t + '|' + e.titre, dt = e.t - t;
-      if (dt > 0 && dt <= 30 * MIN && !st.macro[k]) { st.macro[k] = t; out.push(`⏰ Dans ${Math.max(1, Math.round(dt / MIN))} min, à ${F.heure(e.t, cfg.timezone)} : ${e.titre}.\nLe marché peut bouger fort, dans un sens comme dans l'autre. Évite d'ouvrir une position juste avant et vérifie tes stops.`); }
+      if (dt > 0 && dt <= 30 * MIN && !st.macro[k]) { st.macro[k] = t; const pv = prevus(e);
+        out.push(`⏰ Dans ${Math.max(1, Math.round(dt / MIN))} min, à ${F.heure(e.t, cfg.timezone)} : ${e.titre}.${pv.length ? '\n' + pv.join('\n') : ''}\nLe marché peut bouger fort, dans un sens comme dans l'autre. Évite d'ouvrir une position juste avant et vérifie tes stops.`); }
+      const suivies = (e.lignes || []).filter(l => l.suivi || l.reel), pub = suivies.filter(l => l.reel);
+      if (dt <= 0 && -dt <= 3 * HOUR && suivies.length && !st.pub[k]) {
+        if (pub.length) { st.pub[k] = t;
+          out.push(`📊 ${e.titre}, publié à ${F.heure(e.t, cfg.timezone)} :\n` + pub.map(l => `• ${l.nom} : ${F.chiffre(l.reel)}${l.att || l.prec ? ` (${[l.att ? 'attendu ' + F.chiffre(l.att) : '', l.prec ? 'précédent ' + F.chiffre(l.prec) : ''].filter(Boolean).join(', ')})` : ''}${surprise(l)}`).join('\n')); }
+        else if (attente == null || -dt < attente) attente = -dt;
+      }
     }
+    st.guette = attente != null;
     for (const k of Object.keys(st.macro)) if (t - st.macro[k] > 48 * HOUR) delete st.macro[k];
-    return { cal, out };
+    for (const k of Object.keys(st.pub)) if (t - st.pub[k] > 48 * HOUR) delete st.pub[k];
+    return { cal, out, attente };
   }
   async function marketText(t) {
     const L = [];
@@ -180,7 +193,8 @@ function createGarde(o) {
     return L;
   }
   function agendaLines(cal, t, horizon) {
-    return cal.filter(e => e.t > t - 15 * MIN && e.t - t < horizon).map(e => `• ${V.fmt.dayKey(e.t, cfg.timezone) === V.fmt.dayKey(t, cfg.timezone) ? '' : F.jour(e.t, cfg.timezone) + ', '}${F.heure(e.t, cfg.timezone)} : ${e.titre}`);
+    const att = e => { const l = (e.lignes || []).find(x => x.att); return l ? ` (attendu ${F.chiffre(l.att)}${l.prec ? ', précédent ' + F.chiffre(l.prec) : ''})` : ''; };
+    return cal.filter(e => e.t > t - 15 * MIN && e.t - t < horizon).map(e => `• ${V.fmt.dayKey(e.t, cfg.timezone) === V.fmt.dayKey(t, cfg.timezone) ? '' : F.jour(e.t, cfg.timezone) + ', '}${F.heure(e.t, cfg.timezone)} : ${e.titre}${att(e)}`);
   }
   async function bilanText(days) {
     const b = V.bilan(await A.income(creds, days, now()), now(), cfg.timezone), d = days <= 7 ? b.d7 : b.d30;
@@ -197,8 +211,17 @@ function createGarde(o) {
 
   // Avec un jeton GitHub limité au dépôt de Vigie, le Garde lance lui-même la veille (calendrier, actualités) toutes les deux heures,
   // sans dépendre de l'horloge de GitHub. Le jeton ne sert qu'à cela.
-  async function declencher(t) {
-    if (!cfg.githubToken || t - (st.veilleAt || 0) < 2 * HOUR - MIN) return;
+  // attente : âge de la dernière annonce dont on attend le chiffre publié (null s'il n'y en a pas). Dans ce cas la veille est relancée plus souvent :
+  // 2 minutes après l'annonce, puis toutes les 6 minutes pendant une demi-heure, puis tous les quarts d'heure (3 heures au plus).
+  async function declencher(t, attente) {
+    if (!cfg.githubToken) return;
+    const depuis = t - (st.veilleAt || 0); let du = depuis >= 2 * HOUR - MIN;                     // le rythme ordinaire
+    if (!du && attente != null && attente >= 2 * MIN) {
+      const dejaApres = (st.veilleAt || 0) >= t - attente + 2 * MIN - 5000;                        // déjà lancée depuis « annonce + 2 minutes » ?
+      du = !dejaApres || depuis >= (attente < 30 * MIN ? 6 : 15) * MIN - 5000;
+    }
+    if (!du) return;
+    st.veilleAt = t;
     st.veilleAt = t;
     try {
       const r = await fetch(`${ghBase}/repos/${cfg.githubRepo}/actions/workflows/veille.yml/dispatches`, { method: 'POST', headers: { authorization: 'Bearer ' + cfg.githubToken, accept: 'application/vnd.github+json', 'content-type': 'application/json', 'user-agent': 'vigie-garde' }, body: JSON.stringify({ ref: 'main' }) });
@@ -276,8 +299,8 @@ function createGarde(o) {
     }
 
     // 2. Le marché : grandes annonces, puis les cryptos suivies toutes les quelques minutes
-    await declencher(t);
-    const m = await macro(t).catch(e => { log('calendrier :', e.message); return { cal: [], out: [] }; });
+    const m = await macro(t).catch(e => { log('calendrier :', e.message); return { cal: [], out: [], attente: null }; });
+    await declencher(t, m.attente);
     m.out.forEach(x => out.push(x));
     if (favs.length && t - st.watchAt >= cfg.watchMinutes * MIN - 5000) (await watch(t, lo.hm, lo.day).catch(e => { log('veille :', e.message); return []; })).forEach(x => out.push(x));
     if (out.length) await say(out.join('\n\n'));
