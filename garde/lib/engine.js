@@ -375,6 +375,9 @@ function analyzeSide(d, ctx, opts) {
   // garder la position le rendait gagnant. Le premier obstacle reste un simple repère.
   // Sortie (rejeu de trois ans, décembre 2026, net de frais, de financement et de glissement) : sortir au feu rouge coupait les gagnants (+0,12 R par trade) ;
   // ne sortir que lorsque la tendance du jour passe contre la position donnait +0,71 R, mieux sur chacune des trois années et sur les 15 cryptos.
+  // Feu vert et trade fermé dans la journée (rejeu de trois ans, 15 décembre 2026, outils/banc-jour.js) : le feu vert ne donne aucun avantage à un trade fermé en 24 h
+  // (−0,01 R net), ni en 8 h, ni en 4 h, quel que soit le stop. L'avantage vient de la durée : +0,05 R gardé 3 jours au plus, +0,11 R une semaine, +0,25 R deux semaines, +0,74 R sans limite.
+  // Entrer plus tôt (départ de la tendance 1 h, 15 min et 1 h alignés, note à 55 ou 60) ne change rien : entre +0,64 et +0,75 R avec la même sortie. Le seuil du feu vert n'a donc pas été touché.
   const maxLoss = opts.maxLoss || 150, usual = opts.usualSize || 10000;
   const ideal = maxLoss / (stopPct + fee);
   const capped = ideal > usual;                         // jamais plus gros que sa taille habituelle
