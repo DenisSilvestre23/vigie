@@ -1,6 +1,6 @@
 {
- "maj": 1797334058676,
- "calMaj": 1797334058676,
+ "maj": 1797337754655,
+ "calMaj": 1797337754655,
  "calendrier": [
   {
    "t": 1797341400000,
@@ -12,6 +12,12 @@
   }
  ],
  "actus": [
+  {
+   "title": "La France lance la tokenisation de la dette à court terme sur un marché de 300 milliards d’euros",
+   "link": "https://cryptoast.fr/france-tokenisation-dette-court-terme-neu-cp/",
+   "date": 1797334242000,
+   "source": "Cryptoast"
+  },
   {
    "title": "Bitcoin, Ethereum, Solana, Cardano : comment des chercheurs ont retrouvé 410 000 clés privées sans rien pirater",
    "link": "https://cryptoast.fr/410000-cles-privees-recuperees-bitcoin-ethereum-solana-cardano-faille-nonces/",
@@ -127,12 +133,6 @@
    "source": "Cryptoast"
   },
   {
-   "title": "Arnaque au faux conseiller et applications crypto : pourquoi BNP Paribas ne remboursera pas 49 950 euros",
-   "link": "https://cryptoast.fr/bnp-paribas-arnaque-faux-conseiller-crypto-remboursement-49950-euros/",
-   "date": 1797074176000,
-   "source": "Cryptoast"
-  },
-  {
    "title": "Société Générale-FORGE ouvre l’achat et la vente de bitcoin, d’ether et de solana à ses clients institutionnels",
    "link": "https://journalducoin.com/actualites/sg-forge-achat-vente-bitcoin-ether-solana-institutionnels/",
    "date": 1796985000000,
@@ -195,7 +195,7 @@
  ],
  "marche": {
   "stables": {
-   "t": 1797334058676,
+   "t": 1797337754655,
    "total": 280800000000,
    "chg7": 0.0051,
    "chg30": -0.019
