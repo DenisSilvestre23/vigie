@@ -1,14 +1,48 @@
 {
- "maj": 1797366383292,
- "calMaj": 1797366383292,
+ "maj": 1797367261226,
+ "calMaj": 1797367261226,
  "calendrier": [
   {
    "t": 1797341400000,
-   "titre": "Prix à la production américains (PPI)"
+   "titre": "Prix à la production américains (PPI)",
+   "lignes": [
+    {
+     "nom": "Sur un mois",
+     "prec": "0.3%",
+     "att": "-0.1%",
+     "s": "PPIFIS",
+     "m": "mm"
+    },
+    {
+     "nom": "Hors alimentation et énergie, sur un mois",
+     "prec": "0.3%",
+     "att": "0.2%",
+     "s": "PPIFES",
+     "m": "mm"
+    }
+   ]
   },
   {
    "t": 1797427800000,
-   "titre": "Ventes au détail américaines"
+   "titre": "Ventes au détail américaines",
+   "lignes": [
+    {
+     "nom": "Sur un mois",
+     "prec": "0.2%",
+     "att": "0.0%",
+     "s": "RSAFS",
+     "m": "mm",
+     "ref": "2026-10-01"
+    },
+    {
+     "nom": "Hors automobile, sur un mois",
+     "prec": "0.6%",
+     "att": "-0.1%",
+     "s": "RSFSXMV",
+     "m": "mm",
+     "ref": "2026-10-01"
+    }
+   ]
   }
  ],
  "actus": [
@@ -195,7 +229,7 @@
  ],
  "marche": {
   "stables": {
-   "t": 1797366383292,
+   "t": 1797367261226,
    "total": 280700000000,
    "chg7": 0.0048,
    "chg30": -0.0193
