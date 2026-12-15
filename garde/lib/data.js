@@ -187,7 +187,7 @@ async function calendar(age) {
   return ((v && v.calendrier) || []).filter(e => e && isFinite(+e.t) && e.titre).map(e => {
     const o = { t: +e.t, titre: String(e.titre) };
     const L = (Array.isArray(e.lignes) ? e.lignes : []).slice(0, 6).filter(l => l && typeof l.nom === 'string' && l.nom)
-      .map(l => ({ nom: l.nom.slice(0, 60), prec: num(l.prec), att: num(l.att), reel: num(l.reel), suivi: typeof l.s === 'string' && !!l.s, vu: isFinite(+l.vu) ? +l.vu : null })).filter(l => l.prec || l.att || l.reel);
+      .map(l => ({ nom: l.nom.slice(0, 60), prec: num(l.prec), att: num(l.att), reel: num(l.reel), suivi: typeof l.s === 'string' && !!l.s && l.ok !== 0 && !!l.ref, vu: isFinite(+l.vu) ? +l.vu : null })).filter(l => l.prec || l.att || l.reel);
     if (L.length) o.lignes = L;
     return o;
   }).sort((a, b) => a.t - b.t);
