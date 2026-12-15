@@ -59,7 +59,7 @@ const FRED = [
   [/^Retail Sales m\/m/i, 'RSAFS', 'mm'], [/^Core Retail Sales m\/m/i, 'RSFSXMV', 'mm'], [/^Non-Farm Employment Change/i, 'PAYEMS', 'dk'], [/^Unemployment Rate/i, 'UNRATE', 'n1'],
   [/^Average Hourly Earnings m\/m/i, 'CES0500000003', 'mm'], [/^Core PCE Price Index m\/m/i, 'PCEPILFE', 'mm'], [/^Advance GDP q\/q/i, 'A191RL1Q225SBEA', 'n1'], [/^JOLTS Job Openings/i, 'JTSJOL', 'M2']
 ];
-const TOL = { mm: 0.1, yy: 0.1, dk: 75, n1: 0.1, M2: 0.15 };      // écart toléré entre le « précédent » annoncé et celui qu'on recalcule (révisions)
+const EXACT = { mm: 0.051, yy: 0.051, dk: 2, n1: 0.051, M2: 0.011 };  // avant l'annonce, la série doit redonner le « précédent » annoncé, à l'arrondi près
 const serieUrl = id => 'https://fred.stlouisfed.org/graph/fredgraph.csv?id=' + id + '&cosd=' + new Date(Date.now() - 900 * 86400000).toISOString().slice(0, 10);
 
 // Calendrier : seulement les annonces américaines à fort impact, regroupées quand elles tombent à la même minute.
@@ -85,7 +85,7 @@ export function reprendre(cal, avant) {
   const vieux = new Map();
   for (const e of (avant && avant.calendrier) || []) for (const l of e.lignes || []) vieux.set(e.t + '|' + e.titre + '|' + l.nom, l);
   return (cal || []).map(e => (e.lignes ? Object.assign({}, e, { lignes: e.lignes.map(l => { const v = vieux.get(e.t + '|' + e.titre + '|' + l.nom);
-    return v && v.s === l.s ? Object.assign({}, l, v.ref ? { ref: v.ref } : null, v.reel ? { reel: v.reel, vu: v.vu } : null) : l; }) }) : e));
+    return v && v.s === l.s ? Object.assign({}, l, v.ref ? { ref: v.ref } : null, v.ok != null ? { ok: v.ok } : null, v.reel ? { reel: v.reel, vu: v.vu } : null) : l; }) }) : e));
 }
 // Série FRED (texte CSV : une date et une valeur par ligne) -> les chiffres « titre » de chaque période, dans le format de l'annonce.
 export function lireSerie(csv, mode) {
@@ -104,27 +104,27 @@ export function lireSerie(csv, mode) {
   }
   return out;
 }
-// Décide, pour une ligne, si le chiffre publié est connu. Avant l'heure de l'annonce, on note la dernière période présente dans la série (le repère).
-// Après, une période plus récente que le repère est le chiffre publié — à condition que la période d'avant redonne bien le « précédent » annoncé :
-// sinon la série ne mesure pas la même chose que l'annonce, et on n'affiche rien plutôt qu'un chiffre douteux.
+// Décide, pour une ligne, si le chiffre publié est connu.
+// Avant l'heure de l'annonce : on note la dernière période présente dans la série (le repère), et on vérifie qu'elle redonne bien le « précédent » annoncé.
+// Si ce n'est pas le cas, la série ne mesure pas la même chose que l'annonce : la ligne n'aura pas de chiffre publié (ok = 0), plutôt qu'un chiffre douteux.
+// Après l'annonce : une période plus récente que le repère est le chiffre publié. Le mois d'avant peut avoir été révisé entre-temps, c'est pourquoi le contrôle se fait avant.
 export function publie(ligne, obs, t, maintenant) {
   if (!ligne.s || !obs || !obs.length || ligne.reel) return ligne;
-  const last = obs[obs.length - 1], prev = obs[obs.length - 2], out = Object.assign({}, ligne);
-  if (maintenant < t) { out.ref = last.d; return out; }
-  const p = nombre(ligne.prec), colle = x => !!x && p != null && Math.abs(x.v - p) <= TOL[ligne.m] + 1e-9;
-  if (out.ref ? last.d > out.ref && colle(prev) : colle(prev) && !colle(last)) { out.reel = last.txt; out.vu = maintenant; }
+  const last = obs[obs.length - 1], out = Object.assign({}, ligne);
+  if (maintenant < t) { const p = nombre(ligne.prec); out.ref = last.d; out.ok = p != null && Math.abs(last.v - p) <= EXACT[ligne.m] ? 1 : 0; return out; }
+  if (out.ref && out.ok && last.d > out.ref) { out.reel = last.txt; out.vu = maintenant; }
   return out;
 }
 // Pour chaque ligne qui a une série : note le repère avant l'annonce, cherche le chiffre publié après (pendant 4 jours).
 export async function chiffresPublies(cal, maintenant, lireTexte, dire) {
-  const besoin = (e, l) => l.s && !l.reel && (maintenant < e.t ? !l.ref : maintenant - e.t < 4 * 86400000);
+  const besoin = (e, l) => l.s && !l.reel && (maintenant < e.t ? !l.ref || l.ok == null : !!l.ref && !!l.ok && maintenant - e.t < 4 * 86400000);
   const ids = [...new Set(cal.flatMap(e => (e.lignes || []).filter(l => besoin(e, l)).map(l => l.s)))], series = {};
   await Promise.all(ids.map(id => lireTexte(serieUrl(id)).then(x => { series[id] = x; }, err => { if (dire) dire('série ' + id + ' indisponible (' + err.message + ')'); })));
   return cal.map(e => (e.lignes ? Object.assign({}, e, { lignes: e.lignes.map(l => {
     if (!besoin(e, l) || series[l.s] == null) return l;
     const obs = lireSerie(series[l.s], l.m), n = publie(l, obs, e.t, maintenant);
     if (dire) { const d = obs[obs.length - 1], a = obs[obs.length - 2];
-      dire(`${e.titre}, ${l.nom} (${l.s}) : série ${a ? a.d + ' ' + a.txt + ', ' : ''}${d ? d.d + ' ' + d.txt : 'vide'} ; annoncé précédent ${l.prec}${l.att ? ', attendu ' + l.att : ''} ; ${n.reel ? 'publié ' + n.reel : maintenant < e.t ? 'repère ' + (n.ref || 'aucun') : 'pas encore de chiffre publié sûr'}`); }
+      dire(`${e.titre}, ${l.nom} (${l.s}) : série ${a ? a.d + ' ' + a.txt + ', ' : ''}${d ? d.d + ' ' + d.txt : 'vide'} ; annoncé précédent ${l.prec}${l.att ? ', attendu ' + l.att : ''} ; ${n.reel ? 'publié ' + n.reel : maintenant < e.t ? 'repère ' + (n.ref || 'aucun') + (n.ok ? ', série conforme au précédent annoncé' : ', série NON conforme : pas de chiffre publié pour cette ligne') : 'pas encore publié dans la série'}`); }
     return n; }) }) : e));
 }
 
