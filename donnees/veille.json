@@ -1,6 +1,6 @@
 {
- "maj": 1797441282012,
- "calMaj": 1797441282012,
+ "maj": 1797443006917,
+ "calMaj": 1797443006917,
  "calendrier": [
   {
    "t": 1797341400000,
@@ -52,6 +52,18 @@
   }
  ],
  "actus": [
+  {
+   "title": "Annuler un transfert sur Ethereum : « Ces techniques sont très peu coûteuses »",
+   "link": "https://cryptoast.fr/ethereum-vitalik-buterin-48-heures-annuler-transferts-crypto/",
+   "date": 1797441741000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Les plus-values crypto latentes seront taxées en 2029 aux Pays-Bas, même sur les cryptos en self custody",
+   "link": "https://cryptoast.fr/pays-bas-taxe-plus-values-crypto-latentes-2029/",
+   "date": 1797441393000,
+   "source": "Cryptoast"
+  },
   {
    "title": "Coinbase et BlackRock tokenisent 11 ETF iShares sur Base, négociables 24h/24 et 7j/7",
    "link": "https://cryptoast.fr/coinbase-tokenisation-11-etf-ishares-blackrock-base/",
@@ -167,18 +179,6 @@
    "source": "Cryptoast"
   },
   {
-   "title": "Vous avez des cryptos en Suisse ? Ce que le fisc français pourrait bientôt savoir",
-   "link": "https://cryptoast.fr/secret-bancaire-suisse-cryptos-carf-fisc-francais/",
-   "date": 1797269423000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "Crypto : Grayscale recense l’avancée post-quantique des différents projets",
-   "link": "https://cryptoast.fr/grayscale-classement-blockchains-resistance-quantique-bitcoin-ethereum/",
-   "date": 1797268716000,
-   "source": "Cryptoast"
-  },
-  {
    "title": "Société Générale-FORGE ouvre l’achat et la vente de bitcoin, d’ether et de solana à ses clients institutionnels",
    "link": "https://journalducoin.com/actualites/sg-forge-achat-vente-bitcoin-ether-solana-institutionnels/",
    "date": 1796985000000,
@@ -235,7 +235,7 @@
  ],
  "marche": {
   "stables": {
-   "t": 1797441282012,
+   "t": 1797443006917,
    "total": 280500000000,
    "chg7": 0.001,
    "chg30": -0.0199
