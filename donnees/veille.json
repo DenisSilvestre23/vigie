@@ -1,6 +1,6 @@
 {
- "maj": 1797423684238,
- "calMaj": 1797423684238,
+ "maj": 1797427976105,
+ "calMaj": 1797427976105,
  "calendrier": [
   {
    "t": 1797341400000,
@@ -48,6 +48,12 @@
   }
  ],
  "actus": [
+  {
+   "title": "19 géants de la tech placés sous haute surveillance pour éviter une panne générale de la finance européenne",
+   "link": "https://cryptoast.fr/dora-ue-19-prestataires-tech-critiques-finance-2027/",
+   "date": 1797427604000,
+   "source": "Cryptoast"
+  },
   {
    "title": "Et si le retrait de Binance de l'Union européenne expliquait en partie la chute du Bitcoin ?",
    "link": "https://cryptoast.fr/et-si-le-retrait-de-binance-de-lunion-europeenne-expliquait-en-partie-la-chute-du-bitcoin/",
@@ -169,12 +175,6 @@
    "source": "Cryptoast"
   },
   {
-   "title": "Crypto-rapt en Île-de-France : un étudiant de 18 ans séquestré et torturé toute une nuit pour des cryptomonnaies",
-   "link": "https://cryptoast.fr/crypto-rapt-ile-de-france-etudiant-sequestre-brule-torture-nuit-cryptomonnaies/",
-   "date": 1797247553000,
-   "source": "Cryptoast"
-  },
-  {
    "title": "Société Générale-FORGE ouvre l’achat et la vente de bitcoin, d’ether et de solana à ses clients institutionnels",
    "link": "https://journalducoin.com/actualites/sg-forge-achat-vente-bitcoin-ether-solana-institutionnels/",
    "date": 1796985000000,
@@ -231,7 +231,7 @@
  ],
  "marche": {
   "stables": {
-   "t": 1797423684238,
+   "t": 1797427976105,
    "total": 280500000000,
    "chg7": 0.0011,
    "chg30": -0.0198
