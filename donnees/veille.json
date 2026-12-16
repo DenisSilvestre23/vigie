@@ -1,6 +1,6 @@
 {
- "maj": 1797409347912,
- "calMaj": 1797409347912,
+ "maj": 1797416551742,
+ "calMaj": 1797416551742,
  "calendrier": [
   {
    "t": 1797341400000,
@@ -48,6 +48,12 @@
   }
  ],
  "actus": [
+  {
+   "title": "Avis Finary (2026) : suivi gratuit, compte-titres et bientôt un PEA",
+   "link": "https://cryptoast.fr/avis-finary/",
+   "date": 1797416109000,
+   "source": "Cryptoast"
+  },
   {
    "title": "Bitcoin : 2027 sera-t-elle l'année de la reprise ? L'analyse de Vincent Ganne",
    "link": "https://cryptoast.fr/bitcoin-2027-sera-t-elle-annee-de-la-reprise-analyse-de-vincent-ganne/",
@@ -169,12 +175,6 @@
    "source": "Cryptoast"
   },
   {
-   "title": "Bitcoin : des agents IA évaluent une solution contre la menace quantique",
-   "link": "https://cryptoast.fr/bitcoin-agents-ia-shrincs-menace-quantique/",
-   "date": 1797196054000,
-   "source": "Cryptoast"
-  },
-  {
    "title": "Société Générale-FORGE ouvre l’achat et la vente de bitcoin, d’ether et de solana à ses clients institutionnels",
    "link": "https://journalducoin.com/actualites/sg-forge-achat-vente-bitcoin-ether-solana-institutionnels/",
    "date": 1796985000000,
@@ -231,10 +231,10 @@
  ],
  "marche": {
   "stables": {
-   "t": 1797409347912,
+   "t": 1797416551742,
    "total": 280500000000,
-   "chg7": 0.001,
-   "chg30": -0.0199
+   "chg7": 0.0011,
+   "chg30": -0.0198
   }
  }
 }
