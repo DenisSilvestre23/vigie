@@ -1,6 +1,6 @@
 {
- "maj": 1797428703345,
- "calMaj": 1797427976105,
+ "maj": 1797435861706,
+ "calMaj": 1797435861706,
  "calendrier": [
   {
    "t": 1797341400000,
@@ -52,6 +52,30 @@
   }
  ],
  "actus": [
+  {
+   "title": "Coinbase et BlackRock tokenisent 11 ETF iShares sur Base, négociables 24h/24 et 7j/7",
+   "link": "https://cryptoast.fr/coinbase-tokenisation-11-etf-ishares-blackrock-base/",
+   "date": 1797435233000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Votre épargne salariale pourrait être plus facilement déblocable",
+   "link": "https://cryptoast.fr/epargne-salariale-deblocage-7500-euros-bitcoin/",
+   "date": 1797434850000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Si un ordinateur quantique vole vos Bitcoins, pourrez-vous prouver qu'ils étaient à vous ?",
+   "link": "https://cryptoast.fr/ordinateur-quantique-vole-bitcoins-pourrez-prouver-etaient-vous/",
+   "date": 1797433609000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Gagner 1 Bitcoin pour Noël dès 100 € de trading ? OKX met 1 million d'euros en jeu",
+   "link": "https://cryptoast.fr/gagner-1-bitcoin-pour-noel-des-100-e-de-trading-okx-met-1-million-euros-en-jeu/",
+   "date": 1797433066000,
+   "source": "Cryptoast"
+  },
   {
    "title": "19 géants de la tech placés sous haute surveillance pour éviter une panne générale de la finance européenne",
    "link": "https://cryptoast.fr/dora-ue-19-prestataires-tech-critiques-finance-2027/",
@@ -155,30 +179,6 @@
    "source": "Cryptoast"
   },
   {
-   "title": "Hack de Binance : Tether dit avoir gelé 1,7 milliard de dollars en USDT",
-   "link": "https://cryptoast.fr/piratage-binance-tether-gel-1-7-milliard-usdt/",
-   "date": 1797266522000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "Bitcoin : le MVRV Z-score repasse sous zéro, le point bas est-il fait ? L'analyse de Vincent Ganne",
-   "link": "https://cryptoast.fr/bitcoin-le-mvrv-z-score-repasse-sous-zero-le-point-bas-est-il-fait-lanalyse-de-vincent-ganne/",
-   "date": 1797263716000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "Pays émergents dans votre PEA : ce nouvel ETF divise les frais par 2",
-   "link": "https://cryptoast.fr/pays-emergents-dans-votre-pea-ce-nouvel-etf-divise-les-frais-par-2/",
-   "date": 1797255053000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "Booster le rendement de vos stablecoins : l'outil français utilisé par Coinbase et PayPal",
-   "link": "https://cryptoast.fr/booster-le-rendement-de-vos-stablecoins-loutil-francais-utilise-par-coinbase-et-paypal/",
-   "date": 1797250815000,
-   "source": "Cryptoast"
-  },
-  {
    "title": "Société Générale-FORGE ouvre l’achat et la vente de bitcoin, d’ether et de solana à ses clients institutionnels",
    "link": "https://journalducoin.com/actualites/sg-forge-achat-vente-bitcoin-ether-solana-institutionnels/",
    "date": 1796985000000,
@@ -235,10 +235,10 @@
  ],
  "marche": {
   "stables": {
-   "t": 1797428703345,
+   "t": 1797435861706,
    "total": 280500000000,
-   "chg7": 0.0011,
-   "chg30": -0.0198
+   "chg7": 0.0012,
+   "chg30": -0.0197
   }
  }
 }
