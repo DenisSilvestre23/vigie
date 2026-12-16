@@ -1,6 +1,6 @@
 {
- "maj": 1797395028349,
- "calMaj": 1797395028349,
+ "maj": 1797409347912,
+ "calMaj": 1797409347912,
  "calendrier": [
   {
    "t": 1797341400000,
@@ -48,6 +48,12 @@
   }
  ],
  "actus": [
+  {
+   "title": "Bitcoin : 2027 sera-t-elle l'année de la reprise ? L'analyse de Vincent Ganne",
+   "link": "https://cryptoast.fr/bitcoin-2027-sera-t-elle-annee-de-la-reprise-analyse-de-vincent-ganne/",
+   "date": 1797405349000,
+   "source": "Cryptoast"
+  },
   {
    "title": "Strategy de Michael Saylor admet avoir « émis trop d’actions STRC »",
    "link": "https://cryptoast.fr/strategy-saylor-admet-sur-emission-strc-mstr-plus-bas/",
@@ -169,12 +175,6 @@
    "source": "Cryptoast"
   },
   {
-   "title": "« Si Ethereum s’effondre je perds 90% de ma fortune », déclare Vitalik Buterin",
-   "link": "https://cryptoast.fr/vitalik-buterin-ethereum-90-fortune-cyberattaque-ia/",
-   "date": 1797185491000,
-   "source": "Cryptoast"
-  },
-  {
    "title": "Société Générale-FORGE ouvre l’achat et la vente de bitcoin, d’ether et de solana à ses clients institutionnels",
    "link": "https://journalducoin.com/actualites/sg-forge-achat-vente-bitcoin-ether-solana-institutionnels/",
    "date": 1796985000000,
@@ -231,7 +231,7 @@
  ],
  "marche": {
   "stables": {
-   "t": 1797395028349,
+   "t": 1797409347912,
    "total": 280500000000,
    "chg7": 0.001,
    "chg30": -0.0199
