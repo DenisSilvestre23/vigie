@@ -1,6 +1,6 @@
 {
- "maj": 1797529042087,
- "calMaj": 1797529042087,
+ "maj": 1797542431999,
+ "calMaj": 1797542431999,
  "calendrier": [
   {
    "t": 1797341400000,
@@ -125,54 +125,6 @@
    "source": "Cryptoast"
   },
   {
-   "title": "Annuler un transfert sur Ethereum : « Ces techniques sont très peu coûteuses »",
-   "link": "https://cryptoast.fr/ethereum-vitalik-buterin-48-heures-annuler-transferts-crypto/",
-   "date": 1797441741000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "Les plus-values crypto latentes seront taxées en 2029 aux Pays-Bas, même sur les cryptos en self custody",
-   "link": "https://cryptoast.fr/pays-bas-taxe-plus-values-crypto-latentes-2029/",
-   "date": 1797441393000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "Coinbase et BlackRock tokenisent 11 ETF iShares sur Base, négociables 24h/24 et 7j/7",
-   "link": "https://cryptoast.fr/coinbase-tokenisation-11-etf-ishares-blackrock-base/",
-   "date": 1797435233000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "Votre épargne salariale pourrait être plus facilement déblocable",
-   "link": "https://cryptoast.fr/epargne-salariale-deblocage-7500-euros-bitcoin/",
-   "date": 1797434850000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "Si un ordinateur quantique vole vos Bitcoins, pourrez-vous prouver qu'ils étaient à vous ?",
-   "link": "https://cryptoast.fr/ordinateur-quantique-vole-bitcoins-pourrez-prouver-etaient-vous/",
-   "date": 1797433609000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "Gagner 1 Bitcoin pour Noël dès 100 € de trading ? OKX met 1 million d'euros en jeu",
-   "link": "https://cryptoast.fr/gagner-1-bitcoin-pour-noel-des-100-e-de-trading-okx-met-1-million-euros-en-jeu/",
-   "date": 1797433066000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "19 géants de la tech placés sous haute surveillance pour éviter une panne générale de la finance européenne",
-   "link": "https://cryptoast.fr/dora-ue-19-prestataires-tech-critiques-finance-2027/",
-   "date": 1797427604000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "Et si le retrait de Binance de l'Union européenne expliquait en partie la chute du Bitcoin ?",
-   "link": "https://cryptoast.fr/et-si-le-retrait-de-binance-de-lunion-europeenne-expliquait-en-partie-la-chute-du-bitcoin/",
-   "date": 1797418826000,
-   "source": "Cryptoast"
-  },
-  {
    "title": "Trezor : la fuite chez Skladon touche désormais 114 133 clients, dont 103 964 commandes anciennes jamais anonymisées",
    "link": "https://journalducoin.com/actualites/trezor-fuite-skladon-114133-clients-commandes-anciennes/",
    "date": 1797345000000,
@@ -235,7 +187,7 @@
  ],
  "marche": {
   "stables": {
-   "t": 1797529042087,
+   "t": 1797542431999,
    "total": 279800000000,
    "chg7": -0.0032,
    "chg30": -0.0202
