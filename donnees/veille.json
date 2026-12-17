@@ -1,6 +1,6 @@
 {
- "maj": 1797542431999,
- "calMaj": 1797542431999,
+ "maj": 1797542733845,
+ "calMaj": 1797542733845,
  "calendrier": [
   {
    "t": 1797341400000,
@@ -53,10 +53,40 @@
  ],
  "actus": [
   {
+   "title": "Japan’s megabanks near stablecoin trading approval: Report",
+   "link": "https://cointelegraph.com/news/japans-megabanks-stablecoin-trading-approval-report?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1797540943000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "S&P ranks Ethereum lowest risk for DeFi lending, ahead of Solana and Base",
+   "link": "https://cointelegraph.com/news/sp-ranks-ethereum-lowest-risk-defi-lending-solana-base?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1797537906000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "Russia, Brazil move to close gaps in crypto regulation",
+   "link": "https://cointelegraph.com/news/russia-brazil-move-close-gaps-crypto-regulation?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1797533133000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "Bitcoin holds above $45K as tech stocks rally, ECB raises rates",
+   "link": "https://cointelegraph.com/news/bitcoin-reclaims-45k-tech-stocks-rally-ecb-raises-rates?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1797528938000,
+   "source": "Cointelegraph"
+  },
+  {
    "title": "OKX distribue 170 000 $ en tokens Concrete (CT) : la dernière occasion de l'année",
    "link": "https://cryptoast.fr/okx-distribue-170-000-en-tokens-concrete-ct-la-derniere-occasion-de-lannee/",
    "date": 1797527884000,
    "source": "Cryptoast"
+  },
+  {
+   "title": "Crypto lobby resets Washington strategy as Democrats take Congress",
+   "link": "https://cointelegraph.com/news/crypto-advocacy-groups-seek-to-depoliticize-industry-after-us-midterms?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1797527526000,
+   "source": "Cointelegraph"
   },
   {
    "title": "Plus de 10 millions d’euros de cryptos extorqués en France, quatre suspects mis en examen",
@@ -83,10 +113,46 @@
    "source": "Cryptoast"
   },
   {
+   "title": "Crypto theft hits record $10B in 2026 as AI reshapes security threats: Chainalysis",
+   "link": "https://cointelegraph.com/news/crypto-theft-hits-record-10b-2026-ai-security-threats-chainalysis?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1797516000000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "Here’s what happened in crypto today",
+   "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1797513638000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "Crypto ETFs face uncertain 2027 recovery after billions in US outflows",
+   "link": "https://cointelegraph.com/news/crypto-etfs-recovery-uncertain-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1797513197000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "Tokenized stocks find an unlikely growth engine in memecoins",
+   "link": "https://cointelegraph.com/news/tokenized-stocks-find-unlikely-growth-engine-memecoins?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1797512400000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "Fireblocks claims its security tool prevented $500M in potential crypto theft",
+   "link": "https://cointelegraph.com/news/fireblocks-api-system-prevented-500m-crypto-theft?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1797510646000,
+   "source": "Cointelegraph"
+  },
+  {
    "title": "Enfin un stablecoin euro digne de ce nom ? L’EURCV de Société Générale dépasse celui de Circle",
    "link": "https://cryptoast.fr/societe-generale-stablecoin-euro-eurcv-depasse-circle-eurc/",
    "date": 1797509734000,
    "source": "Cryptoast"
+  },
+  {
+   "title": "Solana co-founder eyes quantum-resistant block finality in Q1 2027",
+   "link": "https://cointelegraph.com/news/solana-founder-q1-2027-quantum-resistant-consensus-finality?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1797507551000,
+   "source": "Cointelegraph"
   },
   {
    "title": "Attrapez-les tous avec vos stablecoins USDC ! Coinbase se met aux cartes Pokémon",
@@ -99,6 +165,12 @@
    "link": "https://cryptoast.fr/bitcoin-halving-2028-crise-mineurs-cout-minage/",
    "date": 1797504965000,
    "source": "Cryptoast"
+  },
+  {
+   "title": "EU adopts 22nd Russia sanctions package targeting crypto firms",
+   "link": "https://cointelegraph.com/news/eu-22-russia-sanctions-package-crypto-firms?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1797504714000,
+   "source": "Cointelegraph"
   },
   {
    "title": "La SEC estime que certains prêts DeFi ne sont pas des titres financiers, à une condition",
@@ -187,7 +259,7 @@
  ],
  "marche": {
   "stables": {
-   "t": 1797542431999,
+   "t": 1797542733845,
    "total": 279800000000,
    "chg7": -0.0032,
    "chg30": -0.0202
