@@ -1,6 +1,6 @@
 {
- "maj": 1797512735532,
- "calMaj": 1797512735532,
+ "maj": 1797521856589,
+ "calMaj": 1797521856589,
  "calendrier": [
   {
    "t": 1797341400000,
@@ -52,6 +52,24 @@
   }
  ],
  "actus": [
+  {
+   "title": "« Je suis confiant qu’Ethereum sera bientôt résistant au quantique et à l’IA »",
+   "link": "https://cryptoast.fr/vitalik-buterin-ethereum-resistant-quantique-ia-hegota-2027/",
+   "date": 1797518315000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "L'État va vendre des cryptos saisies avant le jugement : « Les propriétaires de bitcoins moins protégés »",
+   "link": "https://cryptoast.fr/etat-vente-cryptos-saisies-avant-jugement/",
+   "date": 1797516606000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Plus de 10 milliards de dollars de cryptos volés en 2026, un record dominé par la Corée du Nord",
+   "link": "https://cryptoast.fr/vols-crypto-2026-record-10-milliards-coree-du-nord/",
+   "date": 1797516055000,
+   "source": "Cryptoast"
+  },
   {
    "title": "Enfin un stablecoin euro digne de ce nom ? L’EURCV de Société Générale dépasse celui de Circle",
    "link": "https://cryptoast.fr/societe-generale-stablecoin-euro-eurcv-depasse-circle-eurc/",
@@ -155,24 +173,6 @@
    "source": "Cryptoast"
   },
   {
-   "title": "Avis Finary (2026) : suivi gratuit, compte-titres et bientôt un PEA",
-   "link": "https://cryptoast.fr/avis-finary/",
-   "date": 1797416109000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "Bitcoin : 2027 sera-t-elle l'année de la reprise ? L'analyse de Vincent Ganne",
-   "link": "https://cryptoast.fr/bitcoin-2027-sera-t-elle-annee-de-la-reprise-analyse-de-vincent-ganne/",
-   "date": 1797405349000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "Strategy de Michael Saylor admet avoir « émis trop d’actions STRC »",
-   "link": "https://cryptoast.fr/strategy-saylor-admet-sur-emission-strc-mstr-plus-bas/",
-   "date": 1797355510000,
-   "source": "Cryptoast"
-  },
-  {
    "title": "Trezor : la fuite chez Skladon touche désormais 114 133 clients, dont 103 964 commandes anciennes jamais anonymisées",
    "link": "https://journalducoin.com/actualites/trezor-fuite-skladon-114133-clients-commandes-anciennes/",
    "date": 1797345000000,
@@ -235,9 +235,9 @@
  ],
  "marche": {
   "stables": {
-   "t": 1797512735532,
+   "t": 1797521856589,
    "total": 279800000000,
-   "chg7": -0.0033,
+   "chg7": -0.0034,
    "chg30": -0.0203
   }
  }
