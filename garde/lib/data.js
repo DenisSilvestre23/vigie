@@ -197,8 +197,8 @@ async function calendarState() {
   try { const v = await veille(), t = +(v && (v.calMaj || v.maj)) || 0; return { ok: t > 0 && Date.now() - t < 3 * 86400000, since: t }; }
   catch (e) { return { ok: false, since: 0 }; }
 }
-// Actualités crypto en français (Cryptoast, Journal du Coin) : d'abord la veille, sinon le service gratuit rss2json.
-const FEEDS = [['Cryptoast', 'https://cryptoast.fr/feed/'], ['Journal du Coin', 'https://journalducoin.com/feed/']];
+// Actualités crypto (Cryptoast et Journal du Coin en français, Cointelegraph en anglais) : d'abord la veille, sinon le service gratuit rss2json.
+const FEEDS = [['Cryptoast', 'https://cryptoast.fr/feed/'], ['Journal du Coin', 'https://journalducoin.com/feed/'], ['Cointelegraph', 'https://cointelegraph.com/rss']];
 function plain(s) { if (typeof DOMParser === 'undefined') return String(s || ''); const d = new DOMParser().parseFromString(String(s || ''), 'text/html'); return (d.body.textContent || '').trim(); }
 function news() {
   return cached('news', 20 * 60000, async () => {
