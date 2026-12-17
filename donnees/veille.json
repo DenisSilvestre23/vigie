@@ -1,6 +1,6 @@
 {
- "maj": 1797500309810,
- "calMaj": 1797500309810,
+ "maj": 1797507494008,
+ "calMaj": 1797507494008,
  "calendrier": [
   {
    "t": 1797341400000,
@@ -52,6 +52,24 @@
   }
  ],
  "actus": [
+  {
+   "title": "Attrapez-les tous avec vos stablecoins USDC ! Coinbase se met aux cartes Pokémon",
+   "link": "https://cryptoast.fr/coinbase-collect-cartes-pokemon-usdc/",
+   "date": 1797505259000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Les mineurs de Bitcoin risquent une crise si le BTC ne triple pas d’ici au halving de 2028",
+   "link": "https://cryptoast.fr/bitcoin-halving-2028-crise-mineurs-cout-minage/",
+   "date": 1797504965000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "La SEC estime que certains prêts DeFi ne sont pas des titres financiers, à une condition",
+   "link": "https://cryptoast.fr/sec-estime-certains-prets-defi-titres-financiers-condition/",
+   "date": 1797502559000,
+   "source": "Cryptoast"
+  },
   {
    "title": "Bitcoin chute plus que les altcoins, une première en 3 ans : est-ce le signal pour diversifier ?",
    "link": "https://cryptoast.fr/bitcoin-chute-plus-que-les-altcoins-une-premiere-en-3-ans-est-ce-le-signal-pour-diversifier/",
@@ -161,24 +179,6 @@
    "source": "Journal du Coin"
   },
   {
-   "title": "2 600 victimes en Europe et 48 millions d'euros de préjudice : un réseau de fausses plateformes crypto démantelé à Chypre",
-   "link": "https://cryptoast.fr/2600-victimes-europe-48-millions-euros-prejudice-reseau-fausses-plateformes-crypto-demantele-chypre/",
-   "date": 1797342315000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "La France lance la tokenisation de la dette à court terme sur un marché de 300 milliards d’euros",
-   "link": "https://cryptoast.fr/france-tokenisation-dette-court-terme-neu-cp/",
-   "date": 1797334242000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "Bitcoin, Ethereum, Solana, Cardano : comment des chercheurs ont retrouvé 410 000 clés privées sans rien pirater",
-   "link": "https://cryptoast.fr/410000-cles-privees-recuperees-bitcoin-ethereum-solana-cardano-faille-nonces/",
-   "date": 1797330907000,
-   "source": "Cryptoast"
-  },
-  {
    "title": "Société Générale-FORGE ouvre l’achat et la vente de bitcoin, d’ether et de solana à ses clients institutionnels",
    "link": "https://journalducoin.com/actualites/sg-forge-achat-vente-bitcoin-ether-solana-institutionnels/",
    "date": 1796985000000,
@@ -235,7 +235,7 @@
  ],
  "marche": {
   "stables": {
-   "t": 1797500309810,
+   "t": 1797507494008,
    "total": 279800000000,
    "chg7": -0.0034,
    "chg30": -0.0203
