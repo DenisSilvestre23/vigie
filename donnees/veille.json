@@ -1,6 +1,6 @@
 {
- "maj": 1797543771360,
- "calMaj": 1797543771360,
+ "maj": 1797550543530,
+ "calMaj": 1797550543530,
  "calendrier": [
   {
    "t": 1797341400000,
@@ -52,6 +52,24 @@
   }
  ],
  "actus": [
+  {
+   "title": "Le butin record de 8 milliards de dollars des hackers nord-coréens, les introductions en Bourse de l’IA pourraient nuire aux cryptos : Asia Express",
+   "link": "https://cointelegraph.fr/magazine/north-korean-hackers-record-8b-haul-ai-ipos-could-hit-crypto-hodlers-digest?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1797544948000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "Voici ce qui s’est passé aujourd’hui dans la crypto",
+   "link": "https://cointelegraph.fr/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1797544761000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "Base crée un groupe de sécurité quantique avec Coinbase, Ledger et Uniswap",
+   "link": "https://cointelegraph.fr/news/base-forms-quantum-security-group-with-coinbase-ledger-and-uniswap?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1797543848000,
+   "source": "Cointelegraph"
+  },
   {
    "title": "Les mégabanques japonaises proches de l’autorisation de négocier des stablecoins : rapport",
    "link": "https://cointelegraph.fr/news/japans-megabanks-stablecoin-trading-approval-report?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -113,12 +131,6 @@
    "source": "Cointelegraph"
   },
   {
-   "title": "Voici ce qui s’est passé aujourd’hui dans la crypto",
-   "link": "https://cointelegraph.fr/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1797513638000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "Les ETF crypto font face à une reprise incertaine en 2027 après des sorties de milliards de dollars",
    "link": "https://cointelegraph.fr/news/crypto-etfs-recovery-uncertain-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "date": 1797513197000,
@@ -173,12 +185,6 @@
    "source": "Cryptoast"
   },
   {
-   "title": "Zcash active les paiements résistants aux ordinateurs quantiques avec sa dernière mise à niveau du réseau",
-   "link": "https://cointelegraph.fr/news/zcash-introduces-quantum-resistant-payments-nu8-mainnet-upgrade?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1797499562000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "ENQUÊTE - Le business des préventes crypto, un filon très lucratif",
    "link": "https://cryptoast.fr/enquete-business-preventes-crypto-clickout-media/",
    "date": 1797497106000,
@@ -191,12 +197,6 @@
    "source": "Cryptoast"
   },
   {
-   "title": "Le Bitcoin repasse au-dessus de 45 000 $ dans le sillage des valeurs technologiques, portées par l’optimisme sur les semi-conducteurs sino-américains",
-   "link": "https://cointelegraph.fr/markets/bitcoin-45k-tech-stocks-rally-us-china-chips?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1797495455000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "Trezor : la fuite chez Skladon touche désormais 114 133 clients, dont 103 964 commandes anciennes jamais anonymisées",
    "link": "https://journalducoin.com/actualites/trezor-fuite-skladon-114133-clients-commandes-anciennes/",
    "date": 1797345000000,
@@ -205,10 +205,10 @@
  ],
  "marche": {
   "stables": {
-   "t": 1797543771360,
+   "t": 1797550543530,
    "total": 279800000000,
-   "chg7": -0.0032,
-   "chg30": -0.0202
+   "chg7": -0.0031,
+   "chg30": -0.0201
   }
  }
 }
