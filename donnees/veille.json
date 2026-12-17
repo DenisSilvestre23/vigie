@@ -1,6 +1,6 @@
 {
- "maj": 1797543161202,
- "calMaj": 1797543161202,
+ "maj": 1797543771360,
+ "calMaj": 1797543771360,
  "calendrier": [
   {
    "t": 1797341400000,
@@ -53,27 +53,21 @@
  ],
  "actus": [
   {
-   "title": "Japan’s megabanks near stablecoin trading approval: Report",
-   "link": "https://cointelegraph.com/news/japans-megabanks-stablecoin-trading-approval-report?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "title": "Les mégabanques japonaises proches de l’autorisation de négocier des stablecoins : rapport",
+   "link": "https://cointelegraph.fr/news/japans-megabanks-stablecoin-trading-approval-report?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "date": 1797540943000,
    "source": "Cointelegraph"
   },
   {
-   "title": "S&P ranks Ethereum lowest risk for DeFi lending, ahead of Solana and Base",
-   "link": "https://cointelegraph.com/news/sp-ranks-ethereum-lowest-risk-defi-lending-solana-base?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "title": "S&P classe Ethereum comme l’actif le moins risqué pour les prêts DeFi, devant Solana et Base",
+   "link": "https://cointelegraph.fr/news/sp-ranks-ethereum-lowest-risk-defi-lending-solana-base?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "date": 1797537906000,
    "source": "Cointelegraph"
   },
   {
-   "title": "Russia, Brazil move to close gaps in crypto regulation",
-   "link": "https://cointelegraph.com/news/russia-brazil-move-close-gaps-crypto-regulation?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "title": "La Russie et le Brésil comblent les lacunes de la réglementation des cryptomonnaies",
+   "link": "https://cointelegraph.fr/news/russia-brazil-move-close-gaps-crypto-regulation?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "date": 1797533133000,
-   "source": "Cointelegraph"
-  },
-  {
-   "title": "Bitcoin holds above $45K as tech stocks rally, ECB raises rates",
-   "link": "https://cointelegraph.com/news/bitcoin-reclaims-45k-tech-stocks-rally-ecb-raises-rates?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1797528938000,
    "source": "Cointelegraph"
   },
   {
@@ -83,8 +77,8 @@
    "source": "Cryptoast"
   },
   {
-   "title": "Crypto lobby resets Washington strategy as Democrats take Congress",
-   "link": "https://cointelegraph.com/news/crypto-advocacy-groups-seek-to-depoliticize-industry-after-us-midterms?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "title": "Le lobby crypto réinitialise sa stratégie à Washington alors que les démocrates prennent le contrôle du Congrès",
+   "link": "https://cointelegraph.fr/news/crypto-advocacy-groups-seek-to-depoliticize-industry-after-us-midterms?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "date": 1797527526000,
    "source": "Cointelegraph"
   },
@@ -113,32 +107,26 @@
    "source": "Cryptoast"
   },
   {
-   "title": "Crypto theft hits record $10B in 2026 as AI reshapes security threats: Chainalysis",
-   "link": "https://cointelegraph.com/news/crypto-theft-hits-record-10b-2026-ai-security-threats-chainalysis?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "title": "Le vol de cryptomonnaies atteint un record de 10 milliards de dollars en 2026, tandis que l’IA remodèle les menaces de sécurité : Chainalysis",
+   "link": "https://cointelegraph.fr/news/crypto-theft-hits-record-10b-2026-ai-security-threats-chainalysis?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "date": 1797516000000,
    "source": "Cointelegraph"
   },
   {
-   "title": "Here’s what happened in crypto today",
-   "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "title": "Voici ce qui s’est passé aujourd’hui dans la crypto",
+   "link": "https://cointelegraph.fr/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "date": 1797513638000,
    "source": "Cointelegraph"
   },
   {
-   "title": "Crypto ETFs face uncertain 2027 recovery after billions in US outflows",
-   "link": "https://cointelegraph.com/news/crypto-etfs-recovery-uncertain-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "title": "Les ETF crypto font face à une reprise incertaine en 2027 après des sorties de milliards de dollars",
+   "link": "https://cointelegraph.fr/news/crypto-etfs-recovery-uncertain-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "date": 1797513197000,
    "source": "Cointelegraph"
   },
   {
-   "title": "Tokenized stocks find an unlikely growth engine in memecoins",
-   "link": "https://cointelegraph.com/news/tokenized-stocks-find-unlikely-growth-engine-memecoins?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1797512400000,
-   "source": "Cointelegraph"
-  },
-  {
-   "title": "Fireblocks claims its security tool prevented $500M in potential crypto theft",
-   "link": "https://cointelegraph.com/news/fireblocks-api-system-prevented-500m-crypto-theft?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "title": "Fireblocks affirme que son outil de sécurité a empêché jusqu’à 500 millions de dollars de vols de cryptomonnaies",
+   "link": "https://cointelegraph.fr/news/fireblocks-api-system-prevented-500m-crypto-theft?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "date": 1797510646000,
    "source": "Cointelegraph"
   },
@@ -149,8 +137,8 @@
    "source": "Cryptoast"
   },
   {
-   "title": "Solana co-founder eyes quantum-resistant block finality in Q1 2027",
-   "link": "https://cointelegraph.com/news/solana-founder-q1-2027-quantum-resistant-consensus-finality?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "title": "Le cofondateur de Solana vise une finalité des blocs résistante aux attaques quantiques au premier trimestre 2027",
+   "link": "https://cointelegraph.fr/news/solana-founder-q1-2027-quantum-resistant-consensus-finality?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "date": 1797507551000,
    "source": "Cointelegraph"
   },
@@ -167,8 +155,8 @@
    "source": "Cryptoast"
   },
   {
-   "title": "EU adopts 22nd Russia sanctions package targeting crypto firms",
-   "link": "https://cointelegraph.com/news/eu-22-russia-sanctions-package-crypto-firms?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "title": "L’UE adopte son 22e train de sanctions contre la Russie visant les entreprises crypto",
+   "link": "https://cointelegraph.fr/news/eu-22-russia-sanctions-package-crypto-firms?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "date": 1797504714000,
    "source": "Cointelegraph"
   },
@@ -185,6 +173,12 @@
    "source": "Cryptoast"
   },
   {
+   "title": "Zcash active les paiements résistants aux ordinateurs quantiques avec sa dernière mise à niveau du réseau",
+   "link": "https://cointelegraph.fr/news/zcash-introduces-quantum-resistant-payments-nu8-mainnet-upgrade?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1797499562000,
+   "source": "Cointelegraph"
+  },
+  {
    "title": "ENQUÊTE - Le business des préventes crypto, un filon très lucratif",
    "link": "https://cryptoast.fr/enquete-business-preventes-crypto-clickout-media/",
    "date": 1797497106000,
@@ -197,6 +191,12 @@
    "source": "Cryptoast"
   },
   {
+   "title": "Le Bitcoin repasse au-dessus de 45 000 $ dans le sillage des valeurs technologiques, portées par l’optimisme sur les semi-conducteurs sino-américains",
+   "link": "https://cointelegraph.fr/markets/bitcoin-45k-tech-stocks-rally-us-china-chips?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1797495455000,
+   "source": "Cointelegraph"
+  },
+  {
    "title": "Trezor : la fuite chez Skladon touche désormais 114 133 clients, dont 103 964 commandes anciennes jamais anonymisées",
    "link": "https://journalducoin.com/actualites/trezor-fuite-skladon-114133-clients-commandes-anciennes/",
    "date": 1797345000000,
@@ -205,7 +205,7 @@
  ],
  "marche": {
   "stables": {
-   "t": 1797543161202,
+   "t": 1797543771360,
    "total": 279800000000,
    "chg7": -0.0032,
    "chg30": -0.0202
