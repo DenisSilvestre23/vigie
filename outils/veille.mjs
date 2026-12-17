@@ -161,7 +161,8 @@ export function assembler(avant, cal, flux, maintenant, stables) {
   const calendrier = cal || (avant.calendrier || []).filter(e => e.t > maintenant - 2 * 86400000);
   let actus = []; const vus = new Set();
   FLUX.forEach(([source], i) => {
-    const neuf = flux[i], liste = neuf && neuf.length ? neuf : (avant.actus || []).filter(a => a.source === source && a.date > maintenant - 3 * 86400000);
+    // Rien de plus vieux que trois jours, même si la source le redonne encore (un fil peu alimenté renvoie des articles de plusieurs semaines).
+    const neuf = flux[i], liste = (neuf && neuf.length ? neuf : (avant.actus || []).filter(a => a.source === source)).filter(a => a.date > maintenant - 3 * 86400000);
     actus = actus.concat(liste.filter(a => (vus.has(a.link) ? false : vus.add(a.link))).sort((a, b) => b.date - a.date).slice(0, PAR_SOURCE));
   });
   actus.sort((a, b) => b.date - a.date);
