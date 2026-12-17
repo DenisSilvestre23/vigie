@@ -1,6 +1,6 @@
 {
- "maj": 1797507494008,
- "calMaj": 1797507494008,
+ "maj": 1797512735532,
+ "calMaj": 1797512735532,
  "calendrier": [
   {
    "t": 1797341400000,
@@ -52,6 +52,12 @@
   }
  ],
  "actus": [
+  {
+   "title": "Enfin un stablecoin euro digne de ce nom ? L’EURCV de Société Générale dépasse celui de Circle",
+   "link": "https://cryptoast.fr/societe-generale-stablecoin-euro-eurcv-depasse-circle-eurc/",
+   "date": 1797509734000,
+   "source": "Cryptoast"
+  },
   {
    "title": "Attrapez-les tous avec vos stablecoins USDC ! Coinbase se met aux cartes Pokémon",
    "link": "https://cryptoast.fr/coinbase-collect-cartes-pokemon-usdc/",
@@ -167,12 +173,6 @@
    "source": "Cryptoast"
   },
   {
-   "title": "Les vieux bitcoins n’ont jamais autant bougé : 23 100 BTC sortent de 15 ans de sommeil",
-   "link": "https://cryptoast.fr/vieux-bitcoins-record-23100-btc-15-ans/",
-   "date": 1797347101000,
-   "source": "Cryptoast"
-  },
-  {
    "title": "Trezor : la fuite chez Skladon touche désormais 114 133 clients, dont 103 964 commandes anciennes jamais anonymisées",
    "link": "https://journalducoin.com/actualites/trezor-fuite-skladon-114133-clients-commandes-anciennes/",
    "date": 1797345000000,
@@ -235,9 +235,9 @@
  ],
  "marche": {
   "stables": {
-   "t": 1797507494008,
+   "t": 1797512735532,
    "total": 279800000000,
-   "chg7": -0.0034,
+   "chg7": -0.0033,
    "chg30": -0.0203
   }
  }
