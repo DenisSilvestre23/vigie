@@ -1,6 +1,6 @@
 {
- "maj": 1797542733845,
- "calMaj": 1797542733845,
+ "maj": 1797543161202,
+ "calMaj": 1797543161202,
  "calendrier": [
   {
    "t": 1797341400000,
@@ -201,65 +201,11 @@
    "link": "https://journalducoin.com/actualites/trezor-fuite-skladon-114133-clients-commandes-anciennes/",
    "date": 1797345000000,
    "source": "Journal du Coin"
-  },
-  {
-   "title": "Société Générale-FORGE ouvre l’achat et la vente de bitcoin, d’ether et de solana à ses clients institutionnels",
-   "link": "https://journalducoin.com/actualites/sg-forge-achat-vente-bitcoin-ether-solana-institutionnels/",
-   "date": 1796985000000,
-   "source": "Journal du Coin"
-  },
-  {
-   "title": "GameStop a vendu tous ses bitcoins : 328,7 millions de dollars encaissés et des options dénouées",
-   "link": "https://journalducoin.com/actualites/gamestop-vend-tous-ses-bitcoins-328-millions/",
-   "date": 1796812200000,
-   "source": "Journal du Coin"
-  },
-  {
-   "title": "BN254 n’est plus sûre selon l’Ethereum Foundation, les utilisateurs de Tornado Cash invités à retirer leurs fonds",
-   "link": "https://journalducoin.com/actualites/ethereum-foundation-bn254-non-sure-tornado-cash-retraits/",
-   "date": 1796643000000,
-   "source": "Journal du Coin"
-  },
-  {
-   "title": "Bitcoin sous les 50 000 dollars pour la première fois depuis 2024, puis sous 44 000 dans la nuit",
-   "link": "https://journalducoin.com/actualites/bitcoin-sous-50000-dollars-premiere-depuis-2024-nuit-44000/",
-   "date": 1796470200000,
-   "source": "Journal du Coin"
-  },
-  {
-   "title": "Post-quantique : la NSA presse le pas après des découvertes d’IA, le secteur crypto relativise",
-   "link": "https://journalducoin.com/actualites/nsa-post-quantique-decouvertes-ia-crypto/",
-   "date": 1796286847000,
-   "source": "Journal du Coin"
-  },
-  {
-   "title": "Solana s’attaque au calcul gaspillé sur des blocs déjà perdus",
-   "link": "https://journalducoin.com/actualites/solana-validateurs-replay-blocs-perdus/",
-   "date": 1795597200000,
-   "source": "Journal du Coin"
-  },
-  {
-   "title": "Après le piratage de Binance, comment les liquidations ont accéléré la chute du bitcoin",
-   "link": "https://journalducoin.com/bitcoin/piratage-binance-liquidations-chute-bitcoin/",
-   "date": 1795593600000,
-   "source": "Journal du Coin"
-  },
-  {
-   "title": "Crypto : le Sénat rejette les amendements crypto du PLF 2027",
-   "link": "https://journalducoin.com/analyses/crypto-le-senat-rejette-les-amendements-crypto-du-plf-2027/",
-   "date": 1795590025000,
-   "source": "Journal du Coin"
-  },
-  {
-   "title": "Crypto : Europol, Binance et Coinbase traquent 28,5 millions de dollars du streaming illégal",
-   "link": "https://journalducoin.com/bitcoin/crypto-europol-binance-et-coinbase-traquent-285-millions-de-dollars-du-streaming-illegal/",
-   "date": 1795586029000,
-   "source": "Journal du Coin"
   }
  ],
  "marche": {
   "stables": {
-   "t": 1797542733845,
+   "t": 1797543161202,
    "total": 279800000000,
    "chg7": -0.0032,
    "chg30": -0.0202
