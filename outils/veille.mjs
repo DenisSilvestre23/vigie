@@ -9,7 +9,8 @@ const OUT = fileURLToPath(new URL('../donnees/veille.json', import.meta.url));
 const AGENT = { 'user-agent': 'VigieVeille/1.0 (+https://github.com/DenisSilvestre23/vigie)', accept: '*/*' };
 const CALENDRIER = 'https://nfs.faireconomy.media/ff_calendar_thisweek.json';
 const STABLES = 'https://stablecoins.llama.fi/stablecoincharts/all';
-const FLUX = [['Cryptoast', 'https://cryptoast.fr/feed/'], ['Journal du Coin', 'https://journalducoin.com/feed/']];
+const FLUX = [['Cryptoast', 'https://cryptoast.fr/feed/'], ['Journal du Coin', 'https://journalducoin.com/feed/'], ['Cointelegraph', 'https://fr.cointelegraph.com/rss']];
+const PAR_SOURCE = 12;                      // articles gardés par source : une source qui publie beaucoup ne chasse pas les autres
 
 // Nom français des grandes annonces américaines. Le premier motif qui correspond gagne.
 const NOMS = [
@@ -157,13 +158,12 @@ export function lireStables(serie, maintenant) {
 export function assembler(avant, cal, flux, maintenant, stables) {
   avant = avant || {};
   const calendrier = cal || (avant.calendrier || []).filter(e => e.t > maintenant - 2 * 86400000);
-  let actus = [];
+  let actus = []; const vus = new Set();
   FLUX.forEach(([source], i) => {
-    const neuf = flux[i];
-    actus = actus.concat(neuf && neuf.length ? neuf : (avant.actus || []).filter(a => a.source === source && a.date > maintenant - 3 * 86400000));
+    const neuf = flux[i], liste = neuf && neuf.length ? neuf : (avant.actus || []).filter(a => a.source === source && a.date > maintenant - 3 * 86400000);
+    actus = actus.concat(liste.filter(a => (vus.has(a.link) ? false : vus.add(a.link))).sort((a, b) => b.date - a.date).slice(0, PAR_SOURCE));
   });
-  const vus = new Set();
-  actus = actus.filter(a => (vus.has(a.link) ? false : vus.add(a.link))).sort((a, b) => b.date - a.date).slice(0, 30);
+  actus.sort((a, b) => b.date - a.date);
   const vieux = avant.marche && avant.marche.stables && avant.marche.stables.t > maintenant - 4 * 86400000 ? avant.marche.stables : null;
   const st = stables || vieux, marche = st ? { stables: st } : {};
   const sansHeure = m => JSON.stringify(m && m.stables ? [m.stables.total, m.stables.chg7, m.stables.chg30] : []);
