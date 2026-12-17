@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-LKMPBkrTahrBGOqeVSOp/peUjVKnC7tJjjEbTrdNs3A=' 'sha256-aZzVN7eLo+YsBqLoX54D62+yvDYkD30F5ZmdwkSBCV0=' 'sha256-m5GXaXM8PeB75jNmMN3Ilz74RAUDcfFOi/n3KWvWCP4=' 'sha256-xUci8tPRibBt8y5KWof3Msuw/2ZHB6FGt8IxukIgE6g='; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src https://fapi.binance.com wss://fstream.binance.com https://data-api.binance.vision https://www.binance.com/bapi/composite/v1/public/cms/ https://raw.githubusercontent.com/DenisSilvestre23/vigie/ https://api.bybit.com https://www.okx.com/api/v5/public/ https://api.hyperliquid.xyz https://www.deribit.com/api/v2/public/ https://api.exchange.coinbase.com https://api.alternative.me https://api.coingecko.com https://api.rss2json.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-LKMPBkrTahrBGOqeVSOp/peUjVKnC7tJjjEbTrdNs3A=' 'sha256-st+M9bUPZhn49tZKtHrY/p1ykgbgSHrIOrc/oczDNsg=' 'sha256-m5GXaXM8PeB75jNmMN3Ilz74RAUDcfFOi/n3KWvWCP4=' 'sha256-Z6TUZzrQBz2ZJQDjqPtXhZlztpWldsR/7v9kTqk61eM='; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src https://fapi.binance.com wss://fstream.binance.com https://data-api.binance.vision https://www.binance.com/bapi/composite/v1/public/cms/ https://raw.githubusercontent.com/DenisSilvestre23/vigie/ https://api.bybit.com https://www.okx.com/api/v5/public/ https://api.hyperliquid.xyz https://www.deribit.com/api/v2/public/ https://api.exchange.coinbase.com https://api.alternative.me https://api.coingecko.com https://api.rss2json.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://fapi.binance.com" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1295,8 +1295,8 @@ async function calendarState() {
   try { const v = await veille(), t = +(v && (v.calMaj || v.maj)) || 0; return { ok: t > 0 && Date.now() - t < 3 * 86400000, since: t }; }
   catch (e) { return { ok: false, since: 0 }; }
 }
-// Actualités crypto en français (Cryptoast, Journal du Coin) : d'abord la veille, sinon le service gratuit rss2json.
-const FEEDS = [['Cryptoast', 'https://cryptoast.fr/feed/'], ['Journal du Coin', 'https://journalducoin.com/feed/']];
+// Actualités crypto (Cryptoast et Journal du Coin en français, Cointelegraph en anglais) : d'abord la veille, sinon le service gratuit rss2json.
+const FEEDS = [['Cryptoast', 'https://cryptoast.fr/feed/'], ['Journal du Coin', 'https://journalducoin.com/feed/'], ['Cointelegraph', 'https://cointelegraph.com/rss']];
 function plain(s) { if (typeof DOMParser === 'undefined') return String(s || ''); const d = new DOMParser().parseFromString(String(s || ''), 'text/html'); return (d.body.textContent || '').trim(); }
 function news() {
   return cached('news', 20 * 60000, async () => {
@@ -1679,7 +1679,7 @@ const store = {
   set(k, v) { try { localStorage.setItem('vigie.' + k, JSON.stringify(v)); } catch (e) { /* stockage indisponible : on continue sans */ } },
   del(k) { try { localStorage.removeItem('vigie.' + k); } catch (e) { /* idem */ } }
 };
-const VERSION = 'Version 4.10, du 15 décembre 2026';
+const VERSION = 'Version 4.11, du 17 décembre 2026';
 const FAVS = ['INJUSDT', 'NEARUSDT', 'SOLUSDT', 'HYPEUSDT', 'ARBUSDT', 'BTCUSDT', 'ETHUSDT'];
 // Ce qui revient de la mémoire du téléphone ou d'un fichier importé est contrôlé avant d'être utilisé ou affiché.
 const SYM = /^[A-Z0-9]{2,20}USDT$/;
@@ -1746,6 +1746,12 @@ function liqBurst(a) {
 }
 const liqLine = st => (st.n ? `acheteurs ${gros(st.longs)}, vendeurs ${gros(st.shorts)}` : 'aucune');
 const lvl = l => (l === 'rouge' ? 'stop' : l === 'orange' ? 'wait' : l === 'ok' || l === 'vert' ? 'go' : 'muted');
+// « À la une » : les titres les plus récents, deux par source au plus tant qu'il y a du choix, pour qu'une source qui publie beaucoup ne cache pas les autres.
+function aLaUne(list, n, par) {
+  const c = {}, pris = [], reste = [];
+  for (const x of list) { const k = x.source || ''; c[k] = (c[k] || 0) + 1; (c[k] <= par && pris.length < n ? pris : reste).push(x); }
+  return pris.concat(reste.slice(0, Math.max(0, n - pris.length))).sort((a, b) => b.date - a.date);
+}
 const newsList = arr => `<ul class="news">${arr.map(n => `<li><a href="${esc(n.link)}" target="_blank" rel="noopener noreferrer">${esc(n.title)}</a><span>${esc(n.source)}, ${ago(n.date)}</span></li>`).join('')}</ul>`;
 
 // Petit graphique : 3 jours de prix, avec le stop du plan et le premier obstacle s'il est proche (libellés dans la marge de droite).
@@ -1904,7 +1910,7 @@ function viewMarche() {
     h += `<div class="foot"><span>${S.radarLoading ? (left > 0 ? `Analyse en cours, encore ${left} crypto${left > 1 ? 's' : ''}…` : 'Actualisation…') : S.radarAt ? 'Mis à jour ' + ago(S.radarAt) : S.radarErr ? esc(S.radarErr) : ''}</span>
       <button class="btn" data-act="radar" ${S.radarLoading ? 'disabled' : ''}>Actualiser</button></div></section>`;
   }
-  if (S.news && S.news.length) h += `<section class="block"><h3>À la une</h3>${newsList(S.news.slice(0, 6))}</section>`;
+  if (S.news && S.news.length) h += `<section class="block"><h3>À la une</h3>${newsList(aLaUne(S.news, 6, 2))}</section>`;
   return h;
 }
 
@@ -2034,7 +2040,7 @@ function viewProfil() {
   h += `<section class="block"><h3>Tes cryptos suivies</h3><div class="chips">${S.favs.map(f => `<span class="chip">${esc(F.coin(f))}<button data-act="unfav" data-sym="${esc(f)}" aria-label="Retirer ${esc(F.coin(f))}">×</button></span>`).join('')}</div>
     <div class="actions"><button class="btn" data-act="sheet">Ajouter une crypto</button></div></section>`;
   h += `<section class="block prose"><h3>À savoir</h3>
-    <p>Vigie lit le marché directement depuis ton téléphone : les prix, les contrats et les liquidations chez Binance, le financement chez Bybit, OKX et Hyperliquid, l'indice de peur et d'avidité chez alternative.me, le poids du Bitcoin chez CoinGecko, la nervosité attendue chez Deribit, l'écart de prix chez Coinbase. Les actualités de Cryptoast et du Journal du Coin, le calendrier des annonces américaines (Forex Factory) et le total des stablecoins (DefiLlama) sont relevés toutes les deux heures.</p>
+    <p>Vigie lit le marché directement depuis ton téléphone : les prix, les contrats et les liquidations chez Binance, le financement chez Bybit, OKX et Hyperliquid, l'indice de peur et d'avidité chez alternative.me, le poids du Bitcoin chez CoinGecko, la nervosité attendue chez Deribit, l'écart de prix chez Coinbase. Les actualités de Cryptoast, du Journal du Coin et de Cointelegraph (en anglais), le calendrier des annonces américaines (Forex Factory) et le total des stablecoins (DefiLlama) sont relevés toutes les deux heures.</p>
     <p>Elle ne passe aucun ordre. Ton profil, tes réglages et ta clé en lecture seule restent dans ce téléphone.</p>
     <p>La note repose surtout sur la tendance à 1 h et 4 h, le camp surchargé et le volume : ce sont les critères qui séparaient le mieux tes gagnants de tes perdants. Elle reste une aide, pas une prédiction.</p>
     <div class="actions">${P ? '<button class="btn" data-act="import">Remplacer mon profil</button><button class="btn quiet" data-act="forget">Effacer mon profil</button>' : ''}</div>

@@ -20,6 +20,6 @@ Aucune donnée personnelle dans ce dépôt. Les clés Binance utilisées sont en
 - **Aucun ordre possible.** Ni l'appli ni le Garde ne contiennent d'appel capable de passer un ordre ou de déplacer de l'argent. La vérification des droits passe par l'adresse de test de Binance, où rien n'est jamais exécuté.
 - **Ce qui reste entre tes mains** : ne cocher que « Activer la lecture » en créant la clé, protéger les comptes Binance, GitHub et Telegram par une double authentification, et n'ouvrir Vigie que depuis son adresse officielle.
 
-Sources, toutes gratuites et sans compte : Binance, Bybit, OKX, Hyperliquid, Deribit, Coinbase, alternative.me, CoinGecko, DefiLlama, Forex Factory, Cryptoast, Journal du Coin.
+Sources, toutes gratuites et sans compte : Binance, Bybit, OKX, Hyperliquid, Deribit, Coinbase, alternative.me, CoinGecko, DefiLlama, Forex Factory, FRED, Cryptoast, Journal du Coin, Cointelegraph.
 
 Une aide à la décision, pas un conseil en investissement.
