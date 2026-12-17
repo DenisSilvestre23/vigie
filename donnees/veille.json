@@ -1,6 +1,6 @@
 {
- "maj": 1797471640193,
- "calMaj": 1797471640193,
+ "maj": 1797500309810,
+ "calMaj": 1797500309810,
  "calendrier": [
   {
    "t": 1797341400000,
@@ -52,6 +52,24 @@
   }
  ],
  "actus": [
+  {
+   "title": "Bitcoin chute plus que les altcoins, une première en 3 ans : est-ce le signal pour diversifier ?",
+   "link": "https://cryptoast.fr/bitcoin-chute-plus-que-les-altcoins-une-premiere-en-3-ans-est-ce-le-signal-pour-diversifier/",
+   "date": 1797499987000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "ENQUÊTE - Le business des préventes crypto, un filon très lucratif",
+   "link": "https://cryptoast.fr/enquete-business-preventes-crypto-clickout-media/",
+   "date": 1797497106000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "2 500 € en Bitcoin à gagner pour 10 personnes : comment participer au concours Bitvavo ?",
+   "link": "https://cryptoast.fr/2-500-e-en-bitcoin-a-gagner-pour-10-personnes-comment-participer-au-concours-bitvavo/",
+   "date": 1797496555000,
+   "source": "Cryptoast"
+  },
   {
    "title": "Annuler un transfert sur Ethereum : « Ces techniques sont très peu coûteuses »",
    "link": "https://cryptoast.fr/ethereum-vitalik-buterin-48-heures-annuler-transferts-crypto/",
@@ -161,24 +179,6 @@
    "source": "Cryptoast"
   },
   {
-   "title": "Les Bitcoins treasuries continuent de chuter, tout comme le cours du BTC",
-   "link": "https://cryptoast.fr/bitcoins-treasuries-continuent-chuter-tout-comme-cours-btc/",
-   "date": 1797330627000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "IA : Ce qu'il fallait retenir de l'interview de Dario Amodei",
-   "link": "https://cryptoast.fr/dario-amodei-interview-cbs-ia-anthropic/",
-   "date": 1797329439000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "Investir dans la robotique en 2026 : 6 actions et 2 ETF à suivre",
-   "link": "https://cryptoast.fr/investir-robotique/",
-   "date": 1797315004000,
-   "source": "Cryptoast"
-  },
-  {
    "title": "Société Générale-FORGE ouvre l’achat et la vente de bitcoin, d’ether et de solana à ses clients institutionnels",
    "link": "https://journalducoin.com/actualites/sg-forge-achat-vente-bitcoin-ether-solana-institutionnels/",
    "date": 1796985000000,
@@ -235,10 +235,10 @@
  ],
  "marche": {
   "stables": {
-   "t": 1797471640193,
+   "t": 1797500309810,
    "total": 279800000000,
    "chg7": -0.0034,
-   "chg30": -0.0204
+   "chg30": -0.0203
   }
  }
 }
