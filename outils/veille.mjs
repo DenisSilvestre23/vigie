@@ -9,8 +9,8 @@ const OUT = fileURLToPath(new URL('../donnees/veille.json', import.meta.url));
 const AGENT = { 'user-agent': 'VigieVeille/1.0 (+https://github.com/DenisSilvestre23/vigie)', accept: '*/*' };
 const CALENDRIER = 'https://nfs.faireconomy.media/ff_calendar_thisweek.json';
 const STABLES = 'https://stablecoins.llama.fi/stablecoincharts/all';
-const FLUX = [['Cryptoast', 'https://cryptoast.fr/feed/'], ['Journal du Coin', 'https://journalducoin.com/feed/'], ['Cointelegraph', 'https://cointelegraph.com/rss']];
-// Cointelegraph : en anglais. Son édition française a fermé (fr.cointelegraph.com répond « 410 Gone », constaté le 17/12/2026).
+const FLUX = [['Cryptoast', 'https://cryptoast.fr/feed/'], ['Journal du Coin', 'https://journalducoin.com/feed/'], ['Cointelegraph', 'https://cointelegraph.fr/rss']];
+// Cointelegraph : édition française, à l'adresse cointelegraph.fr (l'ancienne, fr.cointelegraph.com, répond « 410 Gone » depuis le déménagement ; constaté le 17/12/2026).
 const PAR_SOURCE = 12;                      // articles gardés par source : une source qui publie beaucoup ne chasse pas les autres
 
 // Nom français des grandes annonces américaines. Le premier motif qui correspond gagne.
