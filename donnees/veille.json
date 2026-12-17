@@ -1,6 +1,6 @@
 {
- "maj": 1797521856589,
- "calMaj": 1797521856589,
+ "maj": 1797529042087,
+ "calMaj": 1797529042087,
  "calendrier": [
   {
    "t": 1797341400000,
@@ -52,6 +52,18 @@
   }
  ],
  "actus": [
+  {
+   "title": "OKX distribue 170 000 $ en tokens Concrete (CT) : la dernière occasion de l'année",
+   "link": "https://cryptoast.fr/okx-distribue-170-000-en-tokens-concrete-ct-la-derniere-occasion-de-lannee/",
+   "date": 1797527884000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Plus de 10 millions d’euros de cryptos extorqués en France, quatre suspects mis en examen",
+   "link": "https://cryptoast.fr/cryptorapts-france-10-millions-euros-cryptomonnaies/",
+   "date": 1797524674000,
+   "source": "Cryptoast"
+  },
   {
    "title": "« Je suis confiant qu’Ethereum sera bientôt résistant au quantique et à l’IA »",
    "link": "https://cryptoast.fr/vitalik-buterin-ethereum-resistant-quantique-ia-hegota-2027/",
@@ -161,18 +173,6 @@
    "source": "Cryptoast"
   },
   {
-   "title": "Cyberattaques : le Canada conseille de garder du liquide, Londres alerte sur l’accès aux comptes",
-   "link": "https://cryptoast.fr/cyberattaques-canada-argent-liquide-royaume-uni-retraits-bancaires/",
-   "date": 1797418805000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "Ledger Recover en panne depuis le 11 décembre : qui est concerné ?",
-   "link": "https://cryptoast.fr/ledger-recover-panne-majeure-portefeuille-crypto/",
-   "date": 1797416612000,
-   "source": "Cryptoast"
-  },
-  {
    "title": "Trezor : la fuite chez Skladon touche désormais 114 133 clients, dont 103 964 commandes anciennes jamais anonymisées",
    "link": "https://journalducoin.com/actualites/trezor-fuite-skladon-114133-clients-commandes-anciennes/",
    "date": 1797345000000,
@@ -235,10 +235,10 @@
  ],
  "marche": {
   "stables": {
-   "t": 1797521856589,
+   "t": 1797529042087,
    "total": 279800000000,
-   "chg7": -0.0034,
-   "chg30": -0.0203
+   "chg7": -0.0032,
+   "chg30": -0.0202
   }
  }
 }
