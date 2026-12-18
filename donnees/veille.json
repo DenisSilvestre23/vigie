@@ -1,6 +1,6 @@
 {
- "maj": 1797579270151,
- "calMaj": 1797579270151,
+ "maj": 1797586430363,
+ "calMaj": 1797586430363,
  "calendrier": [
   {
    "t": 1797341400000,
@@ -52,6 +52,18 @@
   }
  ],
  "actus": [
+  {
+   "title": "Carrefour réalise son premier transfert international en stablecoin avec l’USDC",
+   "link": "https://cryptoast.fr/carrefour-premier-transfert-intragroupe-stablecoin-usdc/",
+   "date": 1797585258000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Risque quantique : où en est le développement de Bitcoin, Ethereum, Solana et les autres cryptomonnaies ?",
+   "link": "https://cryptoast.fr/risque-quantique-ou-en-est-le-developpement-de-bitcoin-ethereum-solana-et-les-autres-cryptomonnaies/",
+   "date": 1797582608000,
+   "source": "Cryptoast"
+  },
   {
    "title": "L’Ether reprend la deuxième place à l’USDT alors que le Bitcoin passe sous les 45 000 $",
    "link": "https://cointelegraph.fr/markets/ether-reclaims-usdt-largest-bitcoin-below?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -185,18 +197,6 @@
    "source": "Cryptoast"
   },
   {
-   "title": "ENQUÊTE - Le business des préventes crypto, un filon très lucratif",
-   "link": "https://cryptoast.fr/enquete-business-preventes-crypto-clickout-media/",
-   "date": 1797497106000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "2 500 € en Bitcoin à gagner pour 10 personnes : comment participer au concours Bitvavo ?",
-   "link": "https://cryptoast.fr/2-500-e-en-bitcoin-a-gagner-pour-10-personnes-comment-participer-au-concours-bitvavo/",
-   "date": 1797496555000,
-   "source": "Cryptoast"
-  },
-  {
    "title": "Trezor : la fuite chez Skladon touche désormais 114 133 clients, dont 103 964 commandes anciennes jamais anonymisées",
    "link": "https://journalducoin.com/actualites/trezor-fuite-skladon-114133-clients-commandes-anciennes/",
    "date": 1797345000000,
@@ -205,9 +205,9 @@
  ],
  "marche": {
   "stables": {
-   "t": 1797579270151,
+   "t": 1797586430363,
    "total": 280000000000,
-   "chg7": -0.002,
+   "chg7": -0.0019,
    "chg30": -0.0189
   }
  }
