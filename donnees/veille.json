@@ -1,6 +1,6 @@
 {
- "maj": 1797550543530,
- "calMaj": 1797550543530,
+ "maj": 1797557749419,
+ "calMaj": 1797557749419,
  "calendrier": [
   {
    "t": 1797341400000,
@@ -53,7 +53,13 @@
  ],
  "actus": [
   {
-   "title": "Le butin record de 8 milliards de dollars des hackers nord-coréens, les introductions en Bourse de l’IA pourraient nuire aux cryptos : Asia Express",
+   "title": "Block accepte une pénalité de 964 millions de dollars pour les défaillances de Cash App en matière de lutte contre le blanchiment d’argent",
+   "link": "https://cointelegraph.fr/news/block-agrees-to-964m-penalty-over-cash-app-anti-money-laundering-failures?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1797553082000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "Les hackers nord-coréens réalisent un butin record de 8 milliards de dollars, les introductions en Bourse de l’IA pourraient nuire aux cryptos : Asia Express",
    "link": "https://cointelegraph.fr/magazine/north-korean-hackers-record-8b-haul-ai-ipos-could-hit-crypto-hodlers-digest?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "date": 1797544948000,
    "source": "Cointelegraph"
@@ -167,12 +173,6 @@
    "source": "Cryptoast"
   },
   {
-   "title": "L’UE adopte son 22e train de sanctions contre la Russie visant les entreprises crypto",
-   "link": "https://cointelegraph.fr/news/eu-22-russia-sanctions-package-crypto-firms?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1797504714000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "La SEC estime que certains prêts DeFi ne sont pas des titres financiers, à une condition",
    "link": "https://cryptoast.fr/sec-estime-certains-prets-defi-titres-financiers-condition/",
    "date": 1797502559000,
@@ -205,10 +205,10 @@
  ],
  "marche": {
   "stables": {
-   "t": 1797550543530,
-   "total": 279800000000,
-   "chg7": -0.0031,
-   "chg30": -0.0201
+   "t": 1797557749419,
+   "total": 280000000000,
+   "chg7": -0.002,
+   "chg30": -0.0189
   }
  }
 }
