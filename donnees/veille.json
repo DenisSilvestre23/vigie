@@ -1,6 +1,6 @@
 {
- "maj": 1797571426511,
- "calMaj": 1797571426511,
+ "maj": 1797579270151,
+ "calMaj": 1797579270151,
  "calendrier": [
   {
    "t": 1797341400000,
@@ -52,6 +52,18 @@
   }
  ],
  "actus": [
+  {
+   "title": "L’Ether reprend la deuxième place à l’USDT alors que le Bitcoin passe sous les 45 000 $",
+   "link": "https://cointelegraph.fr/markets/ether-reclaims-usdt-largest-bitcoin-below?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1797578655000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "Voici ce qui s’est passé aujourd’hui dans la crypto",
+   "link": "https://cointelegraph.fr/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1797573600000,
+   "source": "Cointelegraph"
+  },
   {
    "title": "Les entreprises crypto plaident pour la flexibilité dans la mise à niveau quantique d’Ethereum",
    "link": "https://cointelegraph.fr/news/crypto-firms-make-case-for-flexibility-in-ethereums-quantum-upgrade?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -143,18 +155,6 @@
    "source": "Cointelegraph"
   },
   {
-   "title": "Les ETF crypto font face à une reprise incertaine en 2027 après des sorties de milliards de dollars",
-   "link": "https://cointelegraph.fr/news/crypto-etfs-recovery-uncertain-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1797513197000,
-   "source": "Cointelegraph"
-  },
-  {
-   "title": "Fireblocks affirme que son outil de sécurité a empêché jusqu’à 500 millions de dollars de vols de cryptomonnaies",
-   "link": "https://cointelegraph.fr/news/fireblocks-api-system-prevented-500m-crypto-theft?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1797510646000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "Enfin un stablecoin euro digne de ce nom ? L’EURCV de Société Générale dépasse celui de Circle",
    "link": "https://cryptoast.fr/societe-generale-stablecoin-euro-eurcv-depasse-circle-eurc/",
    "date": 1797509734000,
@@ -205,10 +205,10 @@
  ],
  "marche": {
   "stables": {
-   "t": 1797571426511,
+   "t": 1797579270151,
    "total": 280000000000,
    "chg7": -0.002,
-   "chg30": -0.019
+   "chg30": -0.0189
   }
  }
 }
