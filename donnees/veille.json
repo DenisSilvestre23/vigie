@@ -1,6 +1,6 @@
 {
- "maj": 1797586430363,
- "calMaj": 1797586430363,
+ "maj": 1797593589528,
+ "calMaj": 1797593589528,
  "calendrier": [
   {
    "t": 1797341400000,
@@ -52,6 +52,30 @@
   }
  ],
  "actus": [
+  {
+   "title": "Sylvain Durif va lancer un token sur Solana pour financer sa campagne présidentielle",
+   "link": "https://cryptoast.fr/sylvain-durif-token-solana-campagne-presidentielle-2027/",
+   "date": 1797592360000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "OKX attribue sa flambée des volumes en Europe aux produits dérivés réglementés",
+   "link": "https://cointelegraph.fr/news/perps-okx-22x-surge-europe-2026?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1797591797000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "Agressions crypto : la Suède fait aussi face à une forte vague d’attaques à domicile",
+   "link": "https://cryptoast.fr/agressions-crypto-suede-vague-braquages-domicile/",
+   "date": 1797591304000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Les développeurs de Bitcoin dévoilent « Waystone » pour protéger le BTC contre le vol quantique",
+   "link": "https://cointelegraph.fr/news/bitcoin-developers-controversial-quantum-security-plan-waystone?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1797587659000,
+   "source": "Cointelegraph"
+  },
   {
    "title": "Carrefour réalise son premier transfert international en stablecoin avec l’USDC",
    "link": "https://cryptoast.fr/carrefour-premier-transfert-intragroupe-stablecoin-usdc/",
@@ -131,12 +155,6 @@
    "source": "Cryptoast"
   },
   {
-   "title": "Le lobby crypto réinitialise sa stratégie à Washington alors que les démocrates prennent le contrôle du Congrès",
-   "link": "https://cointelegraph.fr/news/crypto-advocacy-groups-seek-to-depoliticize-industry-after-us-midterms?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1797527526000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "Plus de 10 millions d’euros de cryptos extorqués en France, quatre suspects mis en examen",
    "link": "https://cryptoast.fr/cryptorapts-france-10-millions-euros-cryptomonnaies/",
    "date": 1797524674000,
@@ -161,12 +179,6 @@
    "source": "Cryptoast"
   },
   {
-   "title": "Le vol de cryptomonnaies atteint un record de 10 milliards de dollars en 2026, tandis que l’IA remodèle les menaces de sécurité : Chainalysis",
-   "link": "https://cointelegraph.fr/news/crypto-theft-hits-record-10b-2026-ai-security-threats-chainalysis?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1797516000000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "Enfin un stablecoin euro digne de ce nom ? L’EURCV de Société Générale dépasse celui de Circle",
    "link": "https://cryptoast.fr/societe-generale-stablecoin-euro-eurcv-depasse-circle-eurc/",
    "date": 1797509734000,
@@ -185,18 +197,6 @@
    "source": "Cryptoast"
   },
   {
-   "title": "La SEC estime que certains prêts DeFi ne sont pas des titres financiers, à une condition",
-   "link": "https://cryptoast.fr/sec-estime-certains-prets-defi-titres-financiers-condition/",
-   "date": 1797502559000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "Bitcoin chute plus que les altcoins, une première en 3 ans : est-ce le signal pour diversifier ?",
-   "link": "https://cryptoast.fr/bitcoin-chute-plus-que-les-altcoins-une-premiere-en-3-ans-est-ce-le-signal-pour-diversifier/",
-   "date": 1797499987000,
-   "source": "Cryptoast"
-  },
-  {
    "title": "Trezor : la fuite chez Skladon touche désormais 114 133 clients, dont 103 964 commandes anciennes jamais anonymisées",
    "link": "https://journalducoin.com/actualites/trezor-fuite-skladon-114133-clients-commandes-anciennes/",
    "date": 1797345000000,
@@ -205,10 +205,10 @@
  ],
  "marche": {
   "stables": {
-   "t": 1797586430363,
+   "t": 1797593589528,
    "total": 280000000000,
-   "chg7": -0.0019,
-   "chg30": -0.0189
+   "chg7": -0.0018,
+   "chg30": -0.0188
   }
  }
 }
