@@ -1,6 +1,6 @@
 {
- "maj": 1797557749419,
- "calMaj": 1797557749419,
+ "maj": 1797564933509,
+ "calMaj": 1797564933509,
  "calendrier": [
   {
    "t": 1797341400000,
@@ -52,6 +52,12 @@
   }
  ],
  "actus": [
+  {
+   "title": "Coinbase rejoint OKX et propose des contrats à terme perpétuels aux particuliers en Australie",
+   "link": "https://cointelegraph.fr/news/coinbase-joins-okx-in-offering-retail-perpetual-futures-in-australia?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1797558314000,
+   "source": "Cointelegraph"
+  },
   {
    "title": "Block accepte une pénalité de 964 millions de dollars pour les défaillances de Cash App en matière de lutte contre le blanchiment d’argent",
    "link": "https://cointelegraph.fr/news/block-agrees-to-964m-penalty-over-cash-app-anti-money-laundering-failures?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -155,12 +161,6 @@
    "source": "Cryptoast"
   },
   {
-   "title": "Le cofondateur de Solana vise une finalité des blocs résistante aux attaques quantiques au premier trimestre 2027",
-   "link": "https://cointelegraph.fr/news/solana-founder-q1-2027-quantum-resistant-consensus-finality?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1797507551000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "Attrapez-les tous avec vos stablecoins USDC ! Coinbase se met aux cartes Pokémon",
    "link": "https://cryptoast.fr/coinbase-collect-cartes-pokemon-usdc/",
    "date": 1797505259000,
@@ -205,10 +205,10 @@
  ],
  "marche": {
   "stables": {
-   "t": 1797557749419,
-   "total": 280000000000,
-   "chg7": -0.002,
-   "chg30": -0.0189
+   "t": 1797564933509,
+   "total": 279900000000,
+   "chg7": -0.0022,
+   "chg30": -0.0191
   }
  }
 }
