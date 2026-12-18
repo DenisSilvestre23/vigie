@@ -1,6 +1,6 @@
 {
- "maj": 1797620119948,
- "calMaj": 1797620119948,
+ "maj": 1797622230630,
+ "calMaj": 1797622230630,
  "calendrier": [
   {
    "t": 1797341400000,
@@ -69,6 +69,12 @@
    "link": "https://cryptoast.fr/bitcoins-dormants-reveil-procedure-noah-doe-new-york/",
    "date": 1797612916000,
    "source": "Cryptoast"
+  },
+  {
+   "title": "Waystone : Pieter Wuille révise sa proposition cryptographique pour Bitcoin et abandonne le Tripwire",
+   "link": "https://journalducoin.com/actualites/waystone-bitcoin-pieter-wuille-proposition-cryptographique-tripwire/",
+   "date": 1797612300000,
+   "source": "Journal du Coin"
   },
   {
    "title": "Spiko, la pépite française qui concurrence BlackRock dans la tokenisation",
@@ -199,10 +205,10 @@
  ],
  "marche": {
   "stables": {
-   "t": 1797620119948,
+   "t": 1797622230630,
    "total": 280100000000,
-   "chg7": -0.0018,
-   "chg30": -0.0187
+   "chg7": -0.0016,
+   "chg30": -0.0186
   }
  }
 }
