@@ -1,6 +1,6 @@
 {
- "maj": 1797593589528,
- "calMaj": 1797593589528,
+ "maj": 1797597957891,
+ "calMaj": 1797597957891,
  "calendrier": [
   {
    "t": 1797341400000,
@@ -52,6 +52,12 @@
   }
  ],
  "actus": [
+  {
+   "title": "Aave envisage une contribution de 53 millions de dollars de sa trésorerie pour apurer la dette de Kelp sur Ethereum",
+   "link": "https://cointelegraph.fr/news/aave-weighs-treasury-contribution-clear-kelp-exploit-debt?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1797595207000,
+   "source": "Cointelegraph"
+  },
   {
    "title": "Sylvain Durif va lancer un token sur Solana pour financer sa campagne présidentielle",
    "link": "https://cryptoast.fr/sylvain-durif-token-solana-campagne-presidentielle-2027/",
@@ -143,12 +149,6 @@
    "source": "Cointelegraph"
   },
   {
-   "title": "La Russie et le Brésil comblent les lacunes de la réglementation des cryptomonnaies",
-   "link": "https://cointelegraph.fr/news/russia-brazil-move-close-gaps-crypto-regulation?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1797533133000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "OKX distribue 170 000 $ en tokens Concrete (CT) : la dernière occasion de l'année",
    "link": "https://cryptoast.fr/okx-distribue-170-000-en-tokens-concrete-ct-la-derniere-occasion-de-lannee/",
    "date": 1797527884000,
@@ -205,9 +205,9 @@
  ],
  "marche": {
   "stables": {
-   "t": 1797593589528,
+   "t": 1797597957891,
    "total": 280000000000,
-   "chg7": -0.0018,
+   "chg7": -0.0019,
    "chg30": -0.0188
   }
  }
