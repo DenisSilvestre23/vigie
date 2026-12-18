@@ -1,6 +1,6 @@
 {
- "maj": 1797564933509,
- "calMaj": 1797564933509,
+ "maj": 1797571426511,
+ "calMaj": 1797571426511,
  "calendrier": [
   {
    "t": 1797341400000,
@@ -53,6 +53,12 @@
  ],
  "actus": [
   {
+   "title": "Les entreprises crypto plaident pour la flexibilité dans la mise à niveau quantique d’Ethereum",
+   "link": "https://cointelegraph.fr/news/crypto-firms-make-case-for-flexibility-in-ethereums-quantum-upgrade?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1797569026000,
+   "source": "Cointelegraph"
+  },
+  {
    "title": "Coinbase rejoint OKX et propose des contrats à terme perpétuels aux particuliers en Australie",
    "link": "https://cointelegraph.fr/news/coinbase-joins-okx-in-offering-retail-perpetual-futures-in-australia?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "date": 1797558314000,
@@ -68,12 +74,6 @@
    "title": "Les hackers nord-coréens réalisent un butin record de 8 milliards de dollars, les introductions en Bourse de l’IA pourraient nuire aux cryptos : Asia Express",
    "link": "https://cointelegraph.fr/magazine/north-korean-hackers-record-8b-haul-ai-ipos-could-hit-crypto-hodlers-digest?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "date": 1797544948000,
-   "source": "Cointelegraph"
-  },
-  {
-   "title": "Voici ce qui s’est passé aujourd’hui dans la crypto",
-   "link": "https://cointelegraph.fr/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1797544761000,
    "source": "Cointelegraph"
   },
   {
@@ -205,10 +205,10 @@
  ],
  "marche": {
   "stables": {
-   "t": 1797564933509,
-   "total": 279900000000,
-   "chg7": -0.0022,
-   "chg30": -0.0191
+   "t": 1797571426511,
+   "total": 280000000000,
+   "chg7": -0.002,
+   "chg30": -0.019
   }
  }
 }
