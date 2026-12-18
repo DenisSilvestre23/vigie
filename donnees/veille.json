@@ -1,6 +1,6 @@
 {
- "maj": 1797622230630,
- "calMaj": 1797622230630,
+ "maj": 1797629388274,
+ "calMaj": 1797629388274,
  "calendrier": [
   {
    "t": 1797341400000,
@@ -52,6 +52,24 @@
   }
  ],
  "actus": [
+  {
+   "title": "Le Texas adopte de nouveaux frais de réseau électrique pour les mineurs de Bitcoin et les centres de données d’IA",
+   "link": "https://cointelegraph.fr/news/texas-adopts-new-power-grid-fees-bitcoin-miners-ai-data-centers?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1797628162000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "Le Parlement français adopte le budget 2027 sans taxe sur les conversions en stablecoins",
+   "link": "https://cointelegraph.fr/news/france-adopts-2027-budget-stablecoin-tax-crypto-wallet-obligations?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1797626941000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "Le personnel de la SEC accorde une mesure de non-intervention à Bullish et Equiniti pour la tokenisation d’actions",
+   "link": "https://cointelegraph.fr/news/sec-staff-grants-relief-bullish-equiniti-stock-tokenization?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1797626523000,
+   "source": "Cointelegraph"
+  },
   {
    "title": "Dark web : une famille du Val-d’Oise aurait écoulé 2 millions d’euros de drogue payée en cryptos",
    "link": "https://cryptoast.fr/dark-web-val-doise-famille-drogue-cryptomonnaies-saisies/",
@@ -167,24 +185,6 @@
    "source": "Cointelegraph"
   },
   {
-   "title": "Block accepte une pénalité de 964 millions de dollars pour les défaillances de Cash App en matière de lutte contre le blanchiment d’argent",
-   "link": "https://cointelegraph.fr/news/block-agrees-to-964m-penalty-over-cash-app-anti-money-laundering-failures?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1797553082000,
-   "source": "Cointelegraph"
-  },
-  {
-   "title": "Les hackers nord-coréens réalisent un butin record de 8 milliards de dollars, les introductions en Bourse de l’IA pourraient nuire aux cryptos : Asia Express",
-   "link": "https://cointelegraph.fr/magazine/north-korean-hackers-record-8b-haul-ai-ipos-could-hit-crypto-hodlers-digest?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1797544948000,
-   "source": "Cointelegraph"
-  },
-  {
-   "title": "Base crée un groupe de sécurité quantique avec Coinbase, Ledger et Uniswap",
-   "link": "https://cointelegraph.fr/news/base-forms-quantum-security-group-with-coinbase-ledger-and-uniswap?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1797543848000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "OKX distribue 170 000 $ en tokens Concrete (CT) : la dernière occasion de l'année",
    "link": "https://cryptoast.fr/okx-distribue-170-000-en-tokens-concrete-ct-la-derniere-occasion-de-lannee/",
    "date": 1797527884000,
@@ -205,7 +205,7 @@
  ],
  "marche": {
   "stables": {
-   "t": 1797622230630,
+   "t": 1797629388274,
    "total": 280100000000,
    "chg7": -0.0016,
    "chg30": -0.0186
