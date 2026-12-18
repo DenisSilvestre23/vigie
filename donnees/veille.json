@@ -1,6 +1,6 @@
 {
- "maj": 1797607904439,
- "calMaj": 1797607904439,
+ "maj": 1797615072402,
+ "calMaj": 1797615072402,
  "calendrier": [
   {
    "t": 1797341400000,
@@ -52,6 +52,18 @@
   }
  ],
  "actus": [
+  {
+   "title": "CZ achète-t-il la chute du Bitcoin sur le dos de la famille Trump ?",
+   "link": "https://cryptoast.fr/cz-achete-chute-bitcoin-dos-famille-trump/",
+   "date": 1797614410000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Bitcoin : pourquoi 2 037 BTC dormants depuis plus de 10 ans viennent soudainement de bouger",
+   "link": "https://cryptoast.fr/bitcoins-dormants-reveil-procedure-noah-doe-new-york/",
+   "date": 1797612916000,
+   "source": "Cryptoast"
+  },
   {
    "title": "Spiko, la pépite française qui concurrence BlackRock dans la tokenisation",
    "link": "https://cryptoast.fr/spiko-pepite-francaise-concurrence-blackrock-tokenisation-rwa/",
@@ -183,23 +195,11 @@
    "link": "https://cryptoast.fr/etat-vente-cryptos-saisies-avant-jugement/",
    "date": 1797516606000,
    "source": "Cryptoast"
-  },
-  {
-   "title": "Plus de 10 milliards de dollars de cryptos volés en 2026, un record dominé par la Corée du Nord",
-   "link": "https://cryptoast.fr/vols-crypto-2026-record-10-milliards-coree-du-nord/",
-   "date": 1797516055000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "Enfin un stablecoin euro digne de ce nom ? L’EURCV de Société Générale dépasse celui de Circle",
-   "link": "https://cryptoast.fr/societe-generale-stablecoin-euro-eurcv-depasse-circle-eurc/",
-   "date": 1797509734000,
-   "source": "Cryptoast"
   }
  ],
  "marche": {
   "stables": {
-   "t": 1797607904439,
+   "t": 1797615072402,
    "total": 280100000000,
    "chg7": -0.0018,
    "chg30": -0.0187
