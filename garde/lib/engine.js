@@ -382,9 +382,15 @@ function analyzeSide(d, ctx, opts) {
   const ideal = maxLoss / (stopPct + fee);
   const capped = ideal > usual;                         // jamais plus gros que sa taille habituelle
   const size = capped ? usual : ideal;
+  // Palier (version 4.12) : le prix où la position a gagné deux fois la distance du stop. Rejoué le 20 décembre 2026 sur trois ans et 30 cryptos,
+  // dont 15 que Vigie n'avait jamais vues (outils/banc-30.js) : 35 % des trades pris au feu vert y arrivent (délai médian 19 heures), et 28 % de ceux
+  // qui finissent au stop y étaient d'abord passés. Encaisser la moitié à ce palier et laisser courir le reste : 35 % de trades gagnants au lieu de 11 %,
+  // plus longue série de pertes 27 au lieu de 149, pire creux 195 R au lieu de 362 R, mais gain moyen +0,20 R au lieu de +0,39 R.
+  // Même rendement par unité de creux : c'est un choix de confort, pas un gain. Le plan le propose, il ne l'impose pas.
   const plan = {
     entry: price, stop, stopPct, stopWhy, obst: first ? { p: first.p, src: first.src, r: roomR } : null, roomR, size, capped, lossAtStop: size * (stopPct + fee), maxLoss,
-    usualSize: usual, usualLoss: usual * (stopPct + fee), fees: size * fee
+    usualSize: usual, usualLoss: usual * (stopPct + fee), fees: size * fee,
+    palier: price + d * 2 * Math.abs(price - stop), palierGain: 2 * size * stopPct
   };
   const obst = acheter ? 'résistance' : 'support';
   if (!first) push('room', 0, `Aucun niveau marquant devant : le prix est en terrain dégagé.`);
