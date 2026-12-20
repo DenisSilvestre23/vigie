@@ -1,6 +1,6 @@
 {
- "maj": 1797765656857,
- "calMaj": 1797765656857,
+ "maj": 1797772812382,
+ "calMaj": 1797772812382,
  "calendrier": [
   {
    "t": 1798032600000,
@@ -28,6 +28,18 @@
   }
  ],
  "actus": [
+  {
+   "title": "Voici ce qui s’est passé aujourd’hui dans la crypto",
+   "link": "https://cointelegraph.fr/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1797768900000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "Microsoft accélère le développement du chiffrement post-quantique : Reuters",
+   "link": "https://cointelegraph.fr/news/microsoft-speeds-up-post-quantum-encryption-overhaul-reuters?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1797767580000,
+   "source": "Cointelegraph"
+  },
   {
    "title": "Régularisation fiscale des cryptos : « L’administration ne s’attend pas à des historiques complets à 100 % »",
    "link": "https://cryptoast.fr/regularisation-fiscale-cryptos-2027/",
@@ -68,12 +80,6 @@
    "title": "Binance restreint les transactions de KuCoin après des sanctions de l’UE",
    "link": "https://cointelegraph.fr/news/binance-restricts-kucoin-transactions-following-eu-sanctions?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "date": 1797631548000,
-   "source": "Cointelegraph"
-  },
-  {
-   "title": "Voici ce qui s’est passé aujourd’hui dans la crypto",
-   "link": "https://cointelegraph.fr/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1797631136000,
    "source": "Cointelegraph"
   },
   {
@@ -161,12 +167,6 @@
    "source": "Cryptoast"
   },
   {
-   "title": "OKX attribue sa flambée des volumes en Europe aux produits dérivés réglementés",
-   "link": "https://cointelegraph.fr/news/perps-okx-22x-surge-europe-2026?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1797591797000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "Agressions crypto : la Suède fait aussi face à une forte vague d’attaques à domicile",
    "link": "https://cryptoast.fr/agressions-crypto-suede-vague-braquages-domicile/",
    "date": 1797591304000,
@@ -181,7 +181,7 @@
  ],
  "marche": {
   "stables": {
-   "t": 1797765656857,
+   "t": 1797772812382,
    "total": 279000000000,
    "chg7": -0.0074,
    "chg30": -0.0126
