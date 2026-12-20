@@ -1,6 +1,6 @@
 {
- "maj": 1797751326507,
- "calMaj": 1797751326507,
+ "maj": 1797754259734,
+ "calMaj": 1797754259734,
  "calendrier": [
   {
    "t": 1798032600000,
@@ -28,6 +28,18 @@
   }
  ],
  "actus": [
+  {
+   "title": "L'équivalent d'un Bitcoin ou d'une Tesla à gagner : Bybit EU lance sa compétition de trading de Noël",
+   "link": "https://cryptoast.fr/bitcoin-ou-tesla-a-gagner-bybit-eu-lance-sa-competition-de-trading-de-noel/",
+   "date": 1797753359000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Les investisseurs crypto coréens gagnés par l’anxiété quantique à l’approche de la retraite : rapport",
+   "link": "https://cointelegraph.fr/news/korean-investors-feeling-quantum-anxiety-as-they-near-retirement-report?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1797752580000,
+   "source": "Cointelegraph"
+  },
   {
    "title": "Hyperliquid bloque les portefeuilles liés à KuCoin après les sanctions de l’UE",
    "link": "https://cryptoast.fr/hyperliquid-bloque-portefeuilles-kucoin-sanctions-ue/",
@@ -165,23 +177,11 @@
    "link": "https://cryptoast.fr/risque-quantique-ou-en-est-le-developpement-de-bitcoin-ethereum-solana-et-les-autres-cryptomonnaies/",
    "date": 1797582608000,
    "source": "Cryptoast"
-  },
-  {
-   "title": "L’Ether reprend la deuxième place à l’USDT alors que le Bitcoin passe sous les 45 000 $",
-   "link": "https://cointelegraph.fr/markets/ether-reclaims-usdt-largest-bitcoin-below?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1797578655000,
-   "source": "Cointelegraph"
-  },
-  {
-   "title": "OKX distribue 170 000 $ en tokens Concrete (CT) : la dernière occasion de l'année",
-   "link": "https://cryptoast.fr/okx-distribue-170-000-en-tokens-concrete-ct-la-derniere-occasion-de-lannee/",
-   "date": 1797527884000,
-   "source": "Cryptoast"
   }
  ],
  "marche": {
   "stables": {
-   "t": 1797751326507,
+   "t": 1797754259734,
    "total": 279000000000,
    "chg7": -0.0075,
    "chg30": -0.0127
