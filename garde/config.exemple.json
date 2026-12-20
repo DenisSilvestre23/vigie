@@ -13,5 +13,7 @@
   "signaux": true,
   "maxSignaux": 4,
   "quiet": ["23:00", "07:00"],
-  "remindHours": 2
+  "remindHours": 2,
+  "carnet": true,
+  "palier": true
 }

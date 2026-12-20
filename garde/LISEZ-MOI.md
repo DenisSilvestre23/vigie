@@ -47,8 +47,19 @@ Les secrets sont rangés dans `/var/lib/vigie-garde/config.json`, lisible par le
 | `/agenda` | Grandes annonces américaines de la semaine, avec le chiffre attendu quand il existe |
 | `/etat` | Positions ouvertes et alertes |
 | `/bilan` | Résultat net sur 7 et 30 jours |
+| `/carnet` | Trades fermés des 30 derniers jours, feu par feu, et les cinq derniers |
 
 Tant que Telegram n'est pas réglé, le Garde écrit dans son journal ce qu'il aurait envoyé.
+
+## Le carnet de bord (version 4.12)
+
+Le Garde note le feu de Vigie au moment où chaque position s'ouvre, puis :
+
+- **à la fermeture**, il envoie le bilan du trade : résultat net (frais et financement compris), durée, feu à l'entrée, et le meilleur gain atteint quand l'écart avec le résultat dépasse la limite par trade ;
+- **quand une position a gagné deux fois le risque du plan** (4 fois le mouvement horaire mesuré à l'entrée), il envoie une alerte de palier, une seule fois par position ;
+- **le dimanche**, le bilan de la semaine donne le total feu par feu : ce qu'ont rapporté les trades pris au vert, à l'orange, au rouge.
+
+Le bilan d'un trade n'est écrit que si les exécutions de Binance montrent un trade fermé : une lecture incomplète du compte ne peut pas produire un faux « fermé ». Une position déjà ouverte au moment de la mise à jour est suivie sans message ; son bilan dira « feu non noté ». Le carnet garde les 400 derniers trades dans le fichier d'état.
 
 ## Réglages avancés (config.json)
 
@@ -60,6 +71,8 @@ Tant que Telegram n'est pas réglé, le Garde écrit dans son journal ce qu'il a
 | `quiet` | Heures sans signal | 23:00 à 07:00 |
 | `remindHours` | Délai avant de rappeler une alerte rouge toujours active | 2 |
 | `stopGraceMinutes` | Minutes sans stop avant l'alerte « pas de stop » | 3 |
+| `carnet` | Bilan à chaque fermeture et total feu par feu | oui |
+| `palier` | Alerte quand une position a gagné deux fois le risque du plan | oui |
 
 Les alertes sur les positions passent toujours, même la nuit.
 
