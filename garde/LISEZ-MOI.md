@@ -73,6 +73,7 @@ Le bilan d'un trade n'est écrit que si les exécutions de Binance montrent un t
 | `stopGraceMinutes` | Minutes sans stop avant l'alerte « pas de stop » | 3 |
 | `carnet` | Bilan à chaque fermeture et total feu par feu | oui |
 | `palier` | Alerte quand une position a gagné deux fois le risque du plan | oui |
+| `lien`, `appUrl` | Ajouter à la fin des messages sur une crypto (signal, nouvelle position, palier, analyse) un lien qui ouvre Vigie sur cette crypto et dans le bon sens ; adresse de l'appli | oui, https://denissilvestre23.github.io/vigie/ |
 
 Les alertes sur les positions passent toujours, même la nuit.
 

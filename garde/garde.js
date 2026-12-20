@@ -24,7 +24,7 @@ const clean = s => String(s).replace(/ /g, ' ');
 const HOUR = 3600000, MIN = 60000, DAY = 24 * HOUR;
 const DEFAULTS = { binanceKey: '', binanceSecret: '', telegramToken: '', telegramChat: '', favoris: ['BTC', 'ETH', 'SOL'],
   maxLoss: 150, usualSize: 10000, briefAt: '07:30', eveningAt: '22:30', weeklyAt: '18:00', timezone: 'Europe/Zurich',
-  everySeconds: 60, watchMinutes: 5, remindHours: 2, stopGraceMinutes: 3, signaux: true, maxSignaux: 4, quiet: ['23:00', '07:00'], mood: true, carnet: true, palier: true, githubToken: '', githubRepo: 'DenisSilvestre23/vigie' };
+  everySeconds: 60, watchMinutes: 5, remindHours: 2, stopGraceMinutes: 3, signaux: true, maxSignaux: 4, quiet: ['23:00', '07:00'], mood: true, carnet: true, palier: true, lien: true, appUrl: 'https://denissilvestre23.github.io/vigie/', githubToken: '', githubRepo: 'DenisSilvestre23/vigie' };
 const symOf = s => { s = String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); return !s ? '' : /USDT$/.test(s) ? s : s + 'USDT'; };
 const signe = x => (Math.round(x) >= 0 ? '+' : '−') + F.fr(Math.abs(Math.round(x)), 0) + ' $';          // au dollar près, pour les bilans
 const plur = (n, mot) => `${n} ${mot}${n > 1 ? 's' : ''}`;
@@ -102,6 +102,8 @@ function createGarde(o) {
     await Promise.all(snap.positions.slice(0, 8).map(p => analyse(p.symbol).then(a => { an[p.symbol] = a; }, () => {})));
     return { snap, an, res: V.assessAccount(snap, an, opts) };
   }
+  // Lien vers l'appli, ouverte sur la bonne crypto et dans le bon sens (version 4.13). Le nom est après le dièse : il n'est pas envoyé au serveur du site.
+  const lien = (sym, dir) => (cfg.lien && cfg.appUrl && /^[A-Z0-9]{2,20}USDT$/.test(sym || '') ? `\nOuvrir dans Vigie : ${cfg.appUrl}#${sym.replace(/USDT$/, '')}${dir > 0 ? '-a' : dir < 0 ? '-v' : ''}` : '');
   const posLine = p => `${p.sym} : ${p.mot} de ${F.usd(p.notional)}, ${p.pnl >= 0 ? '+' : ''}${F.usd(p.pnl)} (${F.pct(p.pnlPct)}). Stop : ${V.stopTexte(p)}.${p.verdict ? ` Feu ${p.verdict.verdict} (${p.verdict.score}).` : ''}`;
   function summary(res, title) {
     const t = res.totals, L = [title];
@@ -128,7 +130,7 @@ function createGarde(o) {
     (a.events || []).filter(e => e.level !== 'info').forEach(e => L.push(`${ICON[e.level] || ''} ${e.text}`));
     if (a.best) { L.push(''); L.push(`Le plus net : ${sens(a.best)}.`); a[a.best].reasons.forEach(r => L.push('• ' + r.text)); const pl = planLine(a, a.best); if (pl) L.push(pl); }
     else if (a.lecture && a.lecture[0]) { L.push(''); L.push(a.lecture[0]); }
-    L.push(''); L.push('Une aide à la décision, pas un ordre : le plan complet est dans Vigie.');
+    L.push(''); L.push('Une aide à la décision, pas un ordre : le plan complet est dans Vigie.' + lien(a.symbol, a.best === 'long' ? 1 : a.best === 'short' ? -1 : 0));
     return L.join('\n');
   }
   async function watch(t, hm, day) {
@@ -147,7 +149,7 @@ function createGarde(o) {
       if (cfg.signaux && old && old.known && green >= 2 && !cur.told && !isQuiet(hm) && st.sigN < cfg.maxSignaux && t - (st.sigAt[key] || 0) >= 6 * HOUR) {
         cur.told = true; st.sigAt[key] = t; st.sigN++;
         out.push(`${ICON.vert} ${a.sym} : conditions favorables à ${a.best === 'long' ? 'l\'achat' : 'la vente'} (${b.score} sur 100), à ${F.price(a.price)} $.\n` +
-          b.reasons.map(r => '• ' + r.text).join('\n') + `\n${planLine(a, a.best)}\nUne aide à la décision, pas un ordre : vérifie dans Vigie avant d'agir.`);
+          b.reasons.map(r => '• ' + r.text).join('\n') + `\n${planLine(a, a.best)}\nUne aide à la décision, pas un ordre : vérifie dans Vigie avant d'agir.` + lien(a.symbol, a.best === 'long' ? 1 : -1));
       }
     }
     for (const k of Object.keys(st.watch)) if (!favs.includes(k)) delete st.watch[k];
@@ -317,7 +319,7 @@ function createGarde(o) {
           if (!told) {
             // Nouvelle position : un seul message, dès que son stop est vu, ou à la fin du délai s'il n'y en a toujours pas.
             if (p.stop || confirme || t - since >= GRACE) {
-              out.push(`Nouvelle position. ${posLine(p)}` + p.alerts.filter(a => a.level !== 'info').map(a => `\n${ICON[a.level]} ${a.text}`).join(''));
+              out.push(`Nouvelle position. ${posLine(p)}` + p.alerts.filter(a => a.level !== 'info').map(a => `\n${ICON[a.level]} ${a.text}`).join('') + lien(p.symbol, p.dir));
               p.alerts.forEach(a => { st.alerts[a.code + ':' + p.symbol] = { level: a.level, sent: t }; });
               told = true;
             } else attente[p.symbol] = true;                 // on attend encore : ses alertes partiront avec ce message
@@ -335,7 +337,7 @@ function createGarde(o) {
           // Palier : la position a gagné deux fois le risque du plan. Une seule alerte par position, jamais avant le message « Nouvelle position ».
           if (cfg.palier && told && c.r0 && !c.pal && p.pnlPct >= 2 * c.r0) {
             c.pal = true;
-            out.push(`🎯 ${p.sym} : ${p.dir > 0 ? 'ton achat' : 'ta vente'} gagne ${F.usd(p.pnl)} (${F.pct(p.pnlPct)}), deux fois le risque du plan. Rejoué sur trois ans : un trade sur trois arrive ici, et plus d'un sur quatre de ceux qui finissent au stop y était passé. Tu peux encaisser la moitié et laisser courir le reste tant que la tendance du jour tient.`);
+            out.push(`🎯 ${p.sym} : ${p.dir > 0 ? 'ton achat' : 'ta vente'} gagne ${F.usd(p.pnl)} (${F.pct(p.pnlPct)}), deux fois le risque du plan. Rejoué sur trois ans : un trade sur trois arrive ici, et plus d'un sur quatre de ceux qui finissent au stop y était passé. Tu peux encaisser la moitié et laisser courir le reste tant que la tendance du jour tient.` + lien(p.symbol, p.dir));
           }
           st.positions[k] = { stop: p.stop ? true : connu ? false : !!(old && old.stop), since, told, noStop, c };
         }
