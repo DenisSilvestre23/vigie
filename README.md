@@ -8,7 +8,7 @@ Aide au trading de contrats perpétuels sur Binance, pour téléphone. Vigie lit
 |---|---|
 | `index.html` | L'appli entière, en un seul fichier (plus `bricolage-grotesque.woff2`, la police des titres, sous licence OFL) |
 | `garde/` | Le Garde : le programme qui veille jour et nuit et écrit sur Telegram (voir `garde/LISEZ-MOI.md`) |
-| `outils/`, `donnees/` | La veille : toutes les deux heures, GitHub relève le calendrier des annonces américaines et les actualités, que l'appli lit ensuite. `outils/banc.js` et `outils/banc-suite.js` servent à rejouer la stratégie sur un an de données |
+| `outils/`, `donnees/` | La veille : toutes les deux heures, GitHub relève le calendrier des annonces américaines et les actualités, que l'appli lit ensuite. `outils/banc.js` et les fichiers `outils/banc-….js` servent à rejouer la stratégie sur trois ans de vraies données ; `outils/banc-30.js` l'essaie sur 30 cryptos, dont 15 que Vigie n'a jamais vues, et donne la règle à suivre avant tout réglage |
 
 Aucune donnée personnelle dans ce dépôt. Les clés Binance utilisées sont en lecture seule et restent sur le téléphone ou sur la machine du Garde.
 

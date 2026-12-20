@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-LKMPBkrTahrBGOqeVSOp/peUjVKnC7tJjjEbTrdNs3A=' 'sha256-8cgYnLoz5iA7Oy8qGEu4irTYE+B3J/CIQ24Pyl8cT8c=' 'sha256-m5GXaXM8PeB75jNmMN3Ilz74RAUDcfFOi/n3KWvWCP4=' 'sha256-MQ+AsxKGvDb9CPlAi5OdzsEEDXcgU3Lz9q/Rob0wQVY='; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src https://fapi.binance.com wss://fstream.binance.com https://data-api.binance.vision https://www.binance.com/bapi/composite/v1/public/cms/ https://raw.githubusercontent.com/DenisSilvestre23/vigie/ https://api.bybit.com https://www.okx.com/api/v5/public/ https://api.hyperliquid.xyz https://www.deribit.com/api/v2/public/ https://api.exchange.coinbase.com https://api.alternative.me https://api.coingecko.com https://api.rss2json.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Pk+OcjqhuGIafVXYd7RusZRTmq2P1XNABK5u9+AOBp0=' 'sha256-8cgYnLoz5iA7Oy8qGEu4irTYE+B3J/CIQ24Pyl8cT8c=' 'sha256-m5GXaXM8PeB75jNmMN3Ilz74RAUDcfFOi/n3KWvWCP4=' 'sha256-wV9ALM+JwnlHvcpsgSsk2nQk4lJLbyyP8Ws45FdAJ7c='; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src https://fapi.binance.com wss://fstream.binance.com https://data-api.binance.vision https://www.binance.com/bapi/composite/v1/public/cms/ https://raw.githubusercontent.com/DenisSilvestre23/vigie/ https://api.bybit.com https://www.okx.com/api/v5/public/ https://api.hyperliquid.xyz https://www.deribit.com/api/v2/public/ https://api.exchange.coinbase.com https://api.alternative.me https://api.coingecko.com https://api.rss2json.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://fapi.binance.com" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -692,9 +692,15 @@ function analyzeSide(d, ctx, opts) {
   const ideal = maxLoss / (stopPct + fee);
   const capped = ideal > usual;                         // jamais plus gros que sa taille habituelle
   const size = capped ? usual : ideal;
+  // Palier (version 4.12) : le prix où la position a gagné deux fois la distance du stop. Rejoué le 20 décembre 2026 sur trois ans et 30 cryptos,
+  // dont 15 que Vigie n'avait jamais vues (outils/banc-30.js) : 35 % des trades pris au feu vert y arrivent (délai médian 19 heures), et 28 % de ceux
+  // qui finissent au stop y étaient d'abord passés. Encaisser la moitié à ce palier et laisser courir le reste : 35 % de trades gagnants au lieu de 11 %,
+  // plus longue série de pertes 27 au lieu de 149, pire creux 195 R au lieu de 362 R, mais gain moyen +0,20 R au lieu de +0,39 R.
+  // Même rendement par unité de creux : c'est un choix de confort, pas un gain. Le plan le propose, il ne l'impose pas.
   const plan = {
     entry: price, stop, stopPct, stopWhy, obst: first ? { p: first.p, src: first.src, r: roomR } : null, roomR, size, capped, lossAtStop: size * (stopPct + fee), maxLoss,
-    usualSize: usual, usualLoss: usual * (stopPct + fee), fees: size * fee
+    usualSize: usual, usualLoss: usual * (stopPct + fee), fees: size * fee,
+    palier: price + d * 2 * Math.abs(price - stop), palierGain: 2 * size * stopPct
   };
   const obst = acheter ? 'résistance' : 'support';
   if (!first) push('room', 0, `Aucun niveau marquant devant : le prix est en terrain dégagé.`);
@@ -1679,7 +1685,7 @@ const store = {
   set(k, v) { try { localStorage.setItem('vigie.' + k, JSON.stringify(v)); } catch (e) { /* stockage indisponible : on continue sans */ } },
   del(k) { try { localStorage.removeItem('vigie.' + k); } catch (e) { /* idem */ } }
 };
-const VERSION = 'Version 4.11, du 17 décembre 2026';
+const VERSION = 'Version 4.12, du 20 décembre 2026';
 const FAVS = ['INJUSDT', 'NEARUSDT', 'SOLUSDT', 'HYPEUSDT', 'ARBUSDT', 'BTCUSDT', 'ETHUSDT'];
 // Ce qui revient de la mémoire du téléphone ou d'un fichier importé est contrôlé avant d'être utilisé ou affiché.
 const SYM = /^[A-Z0-9]{2,20}USDT$/;
@@ -1803,6 +1809,7 @@ function viewAnalyser() {
     <div class="row"><span class="k">Stop</span><span class="v">${F.price(p.stop)}&nbsp;$</span><span class="s">${F.absPct(p.stopPct)} ${buy ? 'sous le prix' : 'au-dessus du prix'}, ${esc(p.stopWhy)}.</span></div>
     <div class="row"><span class="k">Taille</span><span class="v">${F.usd(p.size)}</span><span class="s">Valeur totale de la position, levier compris. ${p.capped ? `C'est ta taille habituelle, inutile de prendre plus. Si le stop saute, tu perds environ ${F.usd(p.lossAtStop)}, frais compris.` : `Si le stop saute, tu perds ${F.usd(p.maxLoss)}, frais compris. Pas plus.`}</span></div>
     ${levRow(p)}
+    ${s.verdict === 'rouge' || !(p.palier > 0) ? '' : `<div class="row"><span class="k">Palier</span><span class="v">${F.price(p.palier)}&nbsp;$</span><span class="s">À ce prix, tu as gagné deux fois ce que tu risques, environ ${F.usd(p.palierGain)}. Tu peux alors encaisser la moitié et laisser courir le reste. Rejoué sur trois ans et 30 cryptos : un trade sur trois arrive jusqu'ici. En encaissant la moitié, un trade sur trois finit gagnant au lieu d'un sur neuf, mais le gain moyen est divisé par deux. À toi de choisir.</span></div>`}
     <div class="row"><span class="k">Sortie</span><span class="v">Jour retourné</span><span class="s">${s.verdict === 'rouge'
       ? `Le feu est déjà rouge : rien ne justifie de tenir ce trade. Si tu y vas, sors à la première hésitation.`
       : `Pas d'objectif de prix : garde la position tant que la tendance du jour n'est pas passée contre ${buy ? 'ton achat' : 'ta vente'}. D'ici là, un feu rouge veut dire «&nbsp;ne renforce pas&nbsp;», pas «&nbsp;sors&nbsp;».${s.verdict === 'vert' ? ` Rejoué sur trois ans : fermé dans la journée, un trade pris au feu vert ne rapporte rien en moyenne. C'est en le gardant plusieurs jours qu'il paie.` : ''}`}${p.obst
