@@ -1,6 +1,6 @@
 {
- "maj": 1797758484649,
- "calMaj": 1797758484649,
+ "maj": 1797765656857,
+ "calMaj": 1797765656857,
  "calendrier": [
   {
    "t": 1798032600000,
@@ -28,6 +28,12 @@
   }
  ],
  "actus": [
+  {
+   "title": "Régularisation fiscale des cryptos : « L’administration ne s’attend pas à des historiques complets à 100 % »",
+   "link": "https://cryptoast.fr/regularisation-fiscale-cryptos-2027/",
+   "date": 1797764993000,
+   "source": "Cryptoast"
+  },
   {
    "title": "Les portefeuilles Ethereum devraient être résistants à l’informatique quantique sans déplacer les fonds en 2027",
    "link": "https://cointelegraph.fr/news/ethereum-wallets-should-be-quantum-safe-without-moving-funds-in-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -171,20 +177,14 @@
    "link": "https://cryptoast.fr/carrefour-premier-transfert-intragroupe-stablecoin-usdc/",
    "date": 1797585258000,
    "source": "Cryptoast"
-  },
-  {
-   "title": "Risque quantique : où en est le développement de Bitcoin, Ethereum, Solana et les autres cryptomonnaies ?",
-   "link": "https://cryptoast.fr/risque-quantique-ou-en-est-le-developpement-de-bitcoin-ethereum-solana-et-les-autres-cryptomonnaies/",
-   "date": 1797582608000,
-   "source": "Cryptoast"
   }
  ],
  "marche": {
   "stables": {
-   "t": 1797758484649,
+   "t": 1797765656857,
    "total": 279000000000,
-   "chg7": -0.0075,
-   "chg30": -0.0127
+   "chg7": -0.0074,
+   "chg30": -0.0126
   }
  }
 }
