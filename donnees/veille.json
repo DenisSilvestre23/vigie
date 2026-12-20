@@ -1,6 +1,6 @@
 {
- "maj": 1797754259734,
- "calMaj": 1797754259734,
+ "maj": 1797758484649,
+ "calMaj": 1797758484649,
  "calendrier": [
   {
    "t": 1798032600000,
@@ -28,6 +28,12 @@
   }
  ],
  "actus": [
+  {
+   "title": "Les portefeuilles Ethereum devraient être résistants à l’informatique quantique sans déplacer les fonds en 2027",
+   "link": "https://cointelegraph.fr/news/ethereum-wallets-should-be-quantum-safe-without-moving-funds-in-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1797757500000,
+   "source": "Cointelegraph"
+  },
   {
    "title": "L'équivalent d'un Bitcoin ou d'une Tesla à gagner : Bybit EU lance sa compétition de trading de Noël",
    "link": "https://cryptoast.fr/bitcoin-ou-tesla-a-gagner-bybit-eu-lance-sa-competition-de-trading-de-noel/",
@@ -161,12 +167,6 @@
    "source": "Cryptoast"
   },
   {
-   "title": "Les développeurs de Bitcoin dévoilent « Waystone » pour protéger le BTC contre le vol quantique",
-   "link": "https://cointelegraph.fr/news/bitcoin-developers-controversial-quantum-security-plan-waystone?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1797587659000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "Carrefour réalise son premier transfert international en stablecoin avec l’USDC",
    "link": "https://cryptoast.fr/carrefour-premier-transfert-intragroupe-stablecoin-usdc/",
    "date": 1797585258000,
@@ -181,7 +181,7 @@
  ],
  "marche": {
   "stables": {
-   "t": 1797754259734,
+   "t": 1797758484649,
    "total": 279000000000,
    "chg7": -0.0075,
    "chg30": -0.0127
