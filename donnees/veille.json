@@ -1,6 +1,6 @@
 {
- "maj": 1797830160973,
- "calMaj": 1797830160973,
+ "maj": 1797831669943,
+ "calMaj": 1797831669943,
  "calendrier": [
   {
    "t": 1798032600000,
@@ -38,12 +38,6 @@
    "title": "Le PDG de Microsoft avertit que l’IA risque de faire pencher la balance en faveur des hackers",
    "link": "https://cointelegraph.fr/news/microsoft-ceo-warns-ai-risks-tipping-the-scales-in-favor-of-hackers?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "date": 1797816723000,
-   "source": "Cointelegraph"
-  },
-  {
-   "title": "Voici ce qui s’est passé aujourd’hui dans la crypto",
-   "link": "https://cointelegraph.fr/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1797768900000,
    "source": "Cointelegraph"
   },
   {
@@ -161,6 +155,12 @@
    "source": "Cointelegraph"
   },
   {
+   "title": "World Liberty Financial accepte de payer 36 500 $ de frais juridiques à Justin Sun",
+   "link": "https://cointelegraph.fr/news/world-liberty-pay-365k-justin-sun-legal-fees?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1797601907000,
+   "source": "Cointelegraph"
+  },
+  {
    "title": "Sylvain Durif va lancer un token sur Solana pour financer sa campagne présidentielle",
    "link": "https://cryptoast.fr/sylvain-durif-token-solana-campagne-presidentielle-2027/",
    "date": 1797592360000,
@@ -181,7 +181,7 @@
  ],
  "marche": {
   "stables": {
-   "t": 1797830160973,
+   "t": 1797831669943,
    "total": 279100000000,
    "chg7": -0.0069,
    "chg30": -0.009
