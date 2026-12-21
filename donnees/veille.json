@@ -1,6 +1,6 @@
 {
- "maj": 1797880330550,
- "calMaj": 1797880330550,
+ "maj": 1797887527097,
+ "calMaj": 1797887527097,
  "calendrier": [
   {
    "t": 1798032600000,
@@ -22,12 +22,32 @@
      "prec": "0.3%",
      "att": "0.2%",
      "s": "PCEPILFE",
-     "m": "mm"
+     "m": "mm",
+     "ref": "2026-10-01",
+     "ok": 1
     }
    ]
   }
  ],
  "actus": [
+  {
+   "title": "Les modèles d’IA doutent de l’adoption des paiements par agents d’IA en 2027",
+   "link": "https://cointelegraph.fr/news/ai-models-cast-doubt-agentic-payments-traction-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1797886829000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "JPMorgan étend ses services de dépôts sur blockchain aux banques japonaises",
+   "link": "https://cointelegraph.fr/news/jpmorgan-extends-blockchain-deposit-services-japanese-lenders?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1797885515000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "Les fonds de BlackRock et de VanEck arrivent en tête de l’évaluation des risques des tokens sur Solana",
+   "link": "https://cointelegraph.fr/news/blackrock-vaneck-funds-rank-highest-solana-token-risk-assessment?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1797881126000,
+   "source": "Cointelegraph"
+  },
   {
    "title": "Impôts crypto : pourquoi vendre à perte en décembre peut vous faire économiser en 2027",
    "link": "https://cryptoast.fr/impots-crypto-pourquoi-vendre-a-perte-en-decembre-peut-vous-faire-economiser-en-2027/",
@@ -119,24 +139,6 @@
    "source": "Cryptoast"
   },
   {
-   "title": "Michael Saylor ne voit « aucune raison » de forcer les détenteurs de Bitcoin à migrer",
-   "link": "https://cointelegraph.fr/news/michael-saylor-sees-no-case-for-forcing-bitcoin-holders-to-migrate?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1797825123000,
-   "source": "Cointelegraph"
-  },
-  {
-   "title": "Le PDG de Microsoft avertit que l’IA risque de faire pencher la balance en faveur des hackers",
-   "link": "https://cointelegraph.fr/news/microsoft-ceo-warns-ai-risks-tipping-the-scales-in-favor-of-hackers?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1797816723000,
-   "source": "Cointelegraph"
-  },
-  {
-   "title": "Microsoft accélère le développement du chiffrement post-quantique : Reuters",
-   "link": "https://cointelegraph.fr/news/microsoft-speeds-up-post-quantum-encryption-overhaul-reuters?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1797767580000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "Régularisation fiscale des cryptos : « L’administration ne s’attend pas à des historiques complets à 100 % »",
    "link": "https://cryptoast.fr/regularisation-fiscale-cryptos-2027/",
    "date": 1797764993000,
@@ -163,7 +165,7 @@
  ],
  "marche": {
   "stables": {
-   "t": 1797880330550,
+   "t": 1797887527097,
    "total": 279100000000,
    "chg7": -0.0071,
    "chg30": -0.0091
