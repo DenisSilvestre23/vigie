@@ -1,6 +1,6 @@
 {
- "maj": 1797831669943,
- "calMaj": 1797831669943,
+ "maj": 1797837339661,
+ "calMaj": 1797837339661,
  "calendrier": [
   {
    "t": 1798032600000,
@@ -28,6 +28,18 @@
   }
  ],
  "actus": [
+  {
+   "title": "Le créateur de Bitcoin toujours vivant ? Adam Back pense que Satoshi va bouger ses bitcoins",
+   "link": "https://cryptoast.fr/le-createur-de-bitcoin-toujours-vivant-adam-back-pense-que-satoshi-va-bouger-ses-bitcoins/",
+   "date": 1797836402000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Voici ce qui s’est passé aujourd’hui dans la crypto",
+   "link": "https://cointelegraph.fr/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1797832800000,
+   "source": "Cointelegraph"
+  },
   {
    "title": "Michael Saylor ne voit « aucune raison » de forcer les détenteurs de Bitcoin à migrer",
    "link": "https://cointelegraph.fr/news/michael-saylor-sees-no-case-for-forcing-bitcoin-holders-to-migrate?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -155,12 +167,6 @@
    "source": "Cointelegraph"
   },
   {
-   "title": "World Liberty Financial accepte de payer 36 500 $ de frais juridiques à Justin Sun",
-   "link": "https://cointelegraph.fr/news/world-liberty-pay-365k-justin-sun-legal-fees?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1797601907000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "Sylvain Durif va lancer un token sur Solana pour financer sa campagne présidentielle",
    "link": "https://cryptoast.fr/sylvain-durif-token-solana-campagne-presidentielle-2027/",
    "date": 1797592360000,
@@ -171,17 +177,11 @@
    "link": "https://cryptoast.fr/agressions-crypto-suede-vague-braquages-domicile/",
    "date": 1797591304000,
    "source": "Cryptoast"
-  },
-  {
-   "title": "Carrefour réalise son premier transfert international en stablecoin avec l’USDC",
-   "link": "https://cryptoast.fr/carrefour-premier-transfert-intragroupe-stablecoin-usdc/",
-   "date": 1797585258000,
-   "source": "Cryptoast"
   }
  ],
  "marche": {
   "stables": {
-   "t": 1797831669943,
+   "t": 1797837339661,
    "total": 279100000000,
    "chg7": -0.0069,
    "chg30": -0.009
