@@ -1,6 +1,6 @@
 {
- "maj": 1797815820741,
- "calMaj": 1797815820741,
+ "maj": 1797822969078,
+ "calMaj": 1797822969078,
  "calendrier": [
   {
    "t": 1798032600000,
@@ -28,6 +28,12 @@
   }
  ],
  "actus": [
+  {
+   "title": "Le PDG de Microsoft avertit que l’IA risque de faire pencher la balance en faveur des hackers",
+   "link": "https://cointelegraph.fr/news/microsoft-ceo-warns-ai-risks-tipping-the-scales-in-favor-of-hackers?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1797816723000,
+   "source": "Cointelegraph"
+  },
   {
    "title": "Voici ce qui s’est passé aujourd’hui dans la crypto",
    "link": "https://cointelegraph.fr/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -155,12 +161,6 @@
    "source": "Cointelegraph"
   },
   {
-   "title": "Aave envisage une contribution de 53 millions de dollars de sa trésorerie pour apurer la dette de Kelp sur Ethereum",
-   "link": "https://cointelegraph.fr/news/aave-weighs-treasury-contribution-clear-kelp-exploit-debt?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1797595207000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "Sylvain Durif va lancer un token sur Solana pour financer sa campagne présidentielle",
    "link": "https://cryptoast.fr/sylvain-durif-token-solana-campagne-presidentielle-2027/",
    "date": 1797592360000,
@@ -181,7 +181,7 @@
  ],
  "marche": {
   "stables": {
-   "t": 1797815820741,
+   "t": 1797822969078,
    "total": 279100000000,
    "chg7": -0.0069,
    "chg30": -0.009
