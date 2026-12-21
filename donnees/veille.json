@@ -1,6 +1,6 @@
 {
- "maj": 1797865968508,
- "calMaj": 1797865968508,
+ "maj": 1797873133010,
+ "calMaj": 1797873133010,
  "calendrier": [
   {
    "t": 1798032600000,
@@ -38,6 +38,18 @@
    "title": "La communauté d’Aptos approuve les signatures postquantiques avec un soutien de 100 %",
    "link": "https://cointelegraph.fr/news/aptos-approves-post-quantum-signatures-100-support?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "date": 1797861060000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "Strategy triple ses achats de Bitcoin à 1 500 BTC, les ventes d’actions rapportant 630 millions de dollars",
+   "link": "https://cointelegraph.fr/news/strategy-500-btc-buy-stock-sales-raise-630-million?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1797859687000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "Hong Kong demande aux courtiers crypto de suspendre les retraits sans garanties",
+   "link": "https://cointelegraph.fr/news/hong-kong-crypto-brokers-halt-withdrawals-safeguards?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1797857635000,
    "source": "Cointelegraph"
   },
   {
@@ -125,22 +137,10 @@
    "source": "Cryptoast"
   },
   {
-   "title": "Les portefeuilles Ethereum devraient être résistants à l’informatique quantique sans déplacer les fonds en 2027",
-   "link": "https://cointelegraph.fr/news/ethereum-wallets-should-be-quantum-safe-without-moving-funds-in-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1797757500000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "L'équivalent d'un Bitcoin ou d'une Tesla à gagner : Bybit EU lance sa compétition de trading de Noël",
    "link": "https://cryptoast.fr/bitcoin-ou-tesla-a-gagner-bybit-eu-lance-sa-competition-de-trading-de-noel/",
    "date": 1797753359000,
    "source": "Cryptoast"
-  },
-  {
-   "title": "Les investisseurs crypto coréens gagnés par l’anxiété quantique à l’approche de la retraite : rapport",
-   "link": "https://cointelegraph.fr/news/korean-investors-feeling-quantum-anxiety-as-they-near-retirement-report?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1797752580000,
-   "source": "Cointelegraph"
   },
   {
    "title": "Hyperliquid bloque les portefeuilles liés à KuCoin après les sanctions de l’UE",
@@ -165,26 +165,14 @@
    "link": "https://cryptoast.fr/cz-achete-chute-bitcoin-dos-famille-trump/",
    "date": 1797614410000,
    "source": "Cryptoast"
-  },
-  {
-   "title": "Bitcoin : pourquoi 2 037 BTC dormants depuis plus de 10 ans viennent soudainement de bouger",
-   "link": "https://cryptoast.fr/bitcoins-dormants-reveil-procedure-noah-doe-new-york/",
-   "date": 1797612916000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "Waystone : Pieter Wuille révise sa proposition cryptographique pour Bitcoin et abandonne le Tripwire",
-   "link": "https://journalducoin.com/actualites/waystone-bitcoin-pieter-wuille-proposition-cryptographique-tripwire/",
-   "date": 1797612300000,
-   "source": "Journal du Coin"
   }
  ],
  "marche": {
   "stables": {
-   "t": 1797865968508,
+   "t": 1797873133010,
    "total": 279100000000,
-   "chg7": -0.007,
-   "chg30": -0.0091
+   "chg7": -0.0071,
+   "chg30": -0.0092
   }
  }
 }
