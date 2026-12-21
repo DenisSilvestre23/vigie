@@ -1,6 +1,6 @@
 {
- "maj": 1797887527097,
- "calMaj": 1797887527097,
+ "maj": 1797894100488,
+ "calMaj": 1797894100488,
  "calendrier": [
   {
    "t": 1798032600000,
@@ -31,13 +31,25 @@
  ],
  "actus": [
   {
+   "title": "Voici ce qui s’est passé aujourd’hui dans la crypto",
+   "link": "https://cointelegraph.fr/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1797891625000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "Le Congrès américain adopte un projet de loi visant à interdire les paris sur la guerre et la mort sur les marchés prédictifs",
+   "link": "https://cointelegraph.fr/news/us-congress-passes-bill-to-ban-prediction-market-bets-war-death?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1797889233000,
+   "source": "Cointelegraph"
+  },
+  {
    "title": "Les modèles d’IA doutent de l’adoption des paiements par agents d’IA en 2027",
    "link": "https://cointelegraph.fr/news/ai-models-cast-doubt-agentic-payments-traction-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "date": 1797886829000,
    "source": "Cointelegraph"
   },
   {
-   "title": "JPMorgan étend ses services de dépôts sur blockchain aux banques japonaises",
+   "title": "JPMorgan étend ses services de dépôt sur blockchain aux prêteurs japonais : rapport",
    "link": "https://cointelegraph.fr/news/jpmorgan-extends-blockchain-deposit-services-japanese-lenders?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "date": 1797885515000,
    "source": "Cointelegraph"
@@ -53,12 +65,6 @@
    "link": "https://cryptoast.fr/impots-crypto-pourquoi-vendre-a-perte-en-decembre-peut-vous-faire-economiser-en-2027/",
    "date": 1797878320000,
    "source": "Cryptoast"
-  },
-  {
-   "title": "Voici ce qui s’est passé aujourd’hui dans la crypto",
-   "link": "https://cointelegraph.fr/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1797862120000,
-   "source": "Cointelegraph"
   },
   {
    "title": "La communauté d’Aptos approuve les signatures postquantiques avec un soutien de 100 %",
@@ -121,12 +127,6 @@
    "source": "Cryptoast"
   },
   {
-   "title": "Bitget obtient une licence MiCA en Autriche et vise une expansion européenne",
-   "link": "https://cointelegraph.fr/news/bitget-mica-austria-european-expansion?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1797843600000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "La taxe sur les conversions en stablecoins disparaît du budget 2027",
    "link": "https://cryptoast.fr/budget-2027-taxe-conversions-stablecoins-ecartee/",
    "date": 1797842654000,
@@ -165,7 +165,7 @@
  ],
  "marche": {
   "stables": {
-   "t": 1797887527097,
+   "t": 1797894100488,
    "total": 279100000000,
    "chg7": -0.0071,
    "chg30": -0.0091
