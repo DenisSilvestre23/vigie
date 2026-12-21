@@ -1,6 +1,6 @@
 {
- "maj": 1797873133010,
- "calMaj": 1797873133010,
+ "maj": 1797880330550,
+ "calMaj": 1797880330550,
  "calendrier": [
   {
    "t": 1798032600000,
@@ -28,6 +28,12 @@
   }
  ],
  "actus": [
+  {
+   "title": "Impôts crypto : pourquoi vendre à perte en décembre peut vous faire économiser en 2027",
+   "link": "https://cryptoast.fr/impots-crypto-pourquoi-vendre-a-perte-en-decembre-peut-vous-faire-economiser-en-2027/",
+   "date": 1797878320000,
+   "source": "Cryptoast"
+  },
   {
    "title": "Voici ce qui s’est passé aujourd’hui dans la crypto",
    "link": "https://cointelegraph.fr/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -153,26 +159,14 @@
    "link": "https://cryptoast.fr/bittensor-tao-resistance-quantique/",
    "date": 1797679024000,
    "source": "Cryptoast"
-  },
-  {
-   "title": "Dark web : une famille du Val-d’Oise aurait écoulé 2 millions d’euros de drogue payée en cryptos",
-   "link": "https://cryptoast.fr/dark-web-val-doise-famille-drogue-cryptomonnaies-saisies/",
-   "date": 1797616521000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "CZ achète-t-il la chute du Bitcoin sur le dos de la famille Trump ?",
-   "link": "https://cryptoast.fr/cz-achete-chute-bitcoin-dos-famille-trump/",
-   "date": 1797614410000,
-   "source": "Cryptoast"
   }
  ],
  "marche": {
   "stables": {
-   "t": 1797873133010,
+   "t": 1797880330550,
    "total": 279100000000,
    "chg7": -0.0071,
-   "chg30": -0.0092
+   "chg30": -0.0091
   }
  }
 }
