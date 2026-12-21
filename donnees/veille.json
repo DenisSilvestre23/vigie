@@ -1,6 +1,6 @@
 {
- "maj": 1797858810361,
- "calMaj": 1797858810361,
+ "maj": 1797865968508,
+ "calMaj": 1797865968508,
  "calendrier": [
   {
    "t": 1798032600000,
@@ -29,10 +29,28 @@
  ],
  "actus": [
   {
+   "title": "Voici ce qui s’est passé aujourd’hui dans la crypto",
+   "link": "https://cointelegraph.fr/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1797862120000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "La communauté d’Aptos approuve les signatures postquantiques avec un soutien de 100 %",
+   "link": "https://cointelegraph.fr/news/aptos-approves-post-quantum-signatures-100-support?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1797861060000,
+   "source": "Cointelegraph"
+  },
+  {
    "title": "Marchés de prédiction : Kalshi vise la France",
    "link": "https://cryptoast.fr/kalshi-marches-prediction-france-amf/",
    "date": 1797857094000,
    "source": "Cryptoast"
+  },
+  {
+   "title": "Coinbase et Kakao Pay s’associent pour un stablecoin adossé au won sud-coréen",
+   "link": "https://cointelegraph.fr/news/coinbase-kakao-pay-korean-won-stablecoin?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1797855292000,
+   "source": "Cointelegraph"
   },
   {
    "title": "Ondo Finance : la justice valide la nomination de la mère du fondateur, le token ONDO chute de 15 %",
@@ -81,12 +99,6 @@
    "link": "https://cryptoast.fr/le-createur-de-bitcoin-toujours-vivant-adam-back-pense-que-satoshi-va-bouger-ses-bitcoins/",
    "date": 1797836402000,
    "source": "Cryptoast"
-  },
-  {
-   "title": "Voici ce qui s’est passé aujourd’hui dans la crypto",
-   "link": "https://cointelegraph.fr/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1797832800000,
-   "source": "Cointelegraph"
   },
   {
    "title": "Michael Saylor ne voit « aucune raison » de forcer les détenteurs de Bitcoin à migrer",
@@ -143,18 +155,6 @@
    "source": "Cryptoast"
   },
   {
-   "title": "Binance restreint les transactions de KuCoin après des sanctions de l’UE",
-   "link": "https://cointelegraph.fr/news/binance-restricts-kucoin-transactions-following-eu-sanctions?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1797631548000,
-   "source": "Cointelegraph"
-  },
-  {
-   "title": "Bittensor passe à des signatures résistantes à l’informatique quantique avec un « coupe-circuit » d’urgence",
-   "link": "https://cointelegraph.fr/news/bittensor-upgrades-to-quantum-resistant-signatures-with-emergency-kill-switch?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1797629481000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "Dark web : une famille du Val-d’Oise aurait écoulé 2 millions d’euros de drogue payée en cryptos",
    "link": "https://cryptoast.fr/dark-web-val-doise-famille-drogue-cryptomonnaies-saisies/",
    "date": 1797616521000,
@@ -181,10 +181,10 @@
  ],
  "marche": {
   "stables": {
-   "t": 1797858810361,
+   "t": 1797865968508,
    "total": 279100000000,
    "chg7": -0.007,
-   "chg30": -0.009
+   "chg30": -0.0091
   }
  }
 }
