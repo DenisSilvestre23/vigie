@@ -1,6 +1,6 @@
 {
- "maj": 1797837339661,
- "calMaj": 1797837339661,
+ "maj": 1797844485295,
+ "calMaj": 1797844485295,
  "calendrier": [
   {
    "t": 1798032600000,
@@ -28,6 +28,18 @@
   }
  ],
  "actus": [
+  {
+   "title": "Bitget obtient une licence MiCA en Autriche et vise une expansion européenne",
+   "link": "https://cointelegraph.fr/news/bitget-mica-austria-european-expansion?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1797843600000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "La taxe sur les conversions en stablecoins disparaît du budget 2027",
+   "link": "https://cryptoast.fr/budget-2027-taxe-conversions-stablecoins-ecartee/",
+   "date": 1797842654000,
+   "source": "Cryptoast"
+  },
   {
    "title": "Le créateur de Bitcoin toujours vivant ? Adam Back pense que Satoshi va bouger ses bitcoins",
    "link": "https://cryptoast.fr/le-createur-de-bitcoin-toujours-vivant-adam-back-pense-que-satoshi-va-bouger-ses-bitcoins/",
@@ -161,29 +173,17 @@
    "source": "Cryptoast"
   },
   {
-   "title": "Bitget obtient une licence à Dubaï pour le trading crypto au comptant et sur marge",
-   "link": "https://cointelegraph.fr/news/bitget-receives-full-vasp-license-dubais-vara?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1797604531000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "Sylvain Durif va lancer un token sur Solana pour financer sa campagne présidentielle",
    "link": "https://cryptoast.fr/sylvain-durif-token-solana-campagne-presidentielle-2027/",
    "date": 1797592360000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "Agressions crypto : la Suède fait aussi face à une forte vague d’attaques à domicile",
-   "link": "https://cryptoast.fr/agressions-crypto-suede-vague-braquages-domicile/",
-   "date": 1797591304000,
    "source": "Cryptoast"
   }
  ],
  "marche": {
   "stables": {
-   "t": 1797837339661,
+   "t": 1797844485295,
    "total": 279100000000,
-   "chg7": -0.0069,
+   "chg7": -0.007,
    "chg30": -0.009
   }
  }
