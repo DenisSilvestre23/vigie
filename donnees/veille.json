@@ -1,6 +1,6 @@
 {
- "maj": 1797844485295,
- "calMaj": 1797844485295,
+ "maj": 1797851642768,
+ "calMaj": 1797851642768,
  "calendrier": [
   {
    "t": 1798032600000,
@@ -28,6 +28,24 @@
   }
  ],
  "actus": [
+  {
+   "title": "Ondo Finance : la justice valide la nomination de la mère du fondateur, le token ONDO chute de 15 %",
+   "link": "https://cryptoast.fr/ondo-finance-kathleen-allman-pdg-chute-token-ondo/",
+   "date": 1797849405000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Le Bitcoin passe sous les 46 000 $ après 900 millions de dollars de sorties hebdomadaires des ETF",
+   "link": "https://cointelegraph.fr/markets/bitcoin-slips-46k-900m-weekly-etf-outflows?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1797847700000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "Piratage du Crédit Mutuel Arkéa : neuf mises en examen, le préjudice estimé à 220 millions d’euros",
+   "link": "https://cryptoast.fr/piratage-credit-mutuel-arkea-220-millions-neuf-mises-en-examen/",
+   "date": 1797845989000,
+   "source": "Cryptoast"
+  },
   {
    "title": "Bitget obtient une licence MiCA en Autriche et vise une expansion européenne",
    "link": "https://cointelegraph.fr/news/bitget-mica-austria-european-expansion?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -131,12 +149,6 @@
    "source": "Cointelegraph"
   },
   {
-   "title": "Le personnel de la SEC accorde une mesure de non-intervention à Bullish et Equiniti pour la tokenisation d’actions",
-   "link": "https://cointelegraph.fr/news/sec-staff-grants-relief-bullish-equiniti-stock-tokenization?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1797626523000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "Dark web : une famille du Val-d’Oise aurait écoulé 2 millions d’euros de drogue payée en cryptos",
    "link": "https://cryptoast.fr/dark-web-val-doise-famille-drogue-cryptomonnaies-saisies/",
    "date": 1797616521000,
@@ -165,23 +177,11 @@
    "link": "https://cryptoast.fr/spiko-pepite-francaise-concurrence-blackrock-tokenisation-rwa/",
    "date": 1797606627000,
    "source": "Cryptoast"
-  },
-  {
-   "title": "Affaire RealT : la députée Patricia Lemoine dénonce une « situation d’abandon »",
-   "link": "https://cryptoast.fr/affaire-realt-patricia-lemoine-epargnants-francais/",
-   "date": 1797604805000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "Sylvain Durif va lancer un token sur Solana pour financer sa campagne présidentielle",
-   "link": "https://cryptoast.fr/sylvain-durif-token-solana-campagne-presidentielle-2027/",
-   "date": 1797592360000,
-   "source": "Cryptoast"
   }
  ],
  "marche": {
   "stables": {
-   "t": 1797844485295,
+   "t": 1797851642768,
    "total": 279100000000,
    "chg7": -0.007,
    "chg30": -0.009
