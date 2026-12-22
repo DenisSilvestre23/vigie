@@ -1,6 +1,6 @@
 {
- "maj": 1797894100488,
- "calMaj": 1797894100488,
+ "maj": 1797901919377,
+ "calMaj": 1797901919377,
  "calendrier": [
   {
    "t": 1798032600000,
@@ -30,6 +30,24 @@
   }
  ],
  "actus": [
+  {
+   "title": "Le fournisseur de portefeuille Bitcoin Casa met en garde contre l’hameçonnage après une fuite de données clients",
+   "link": "https://cointelegraph.fr/news/bitcoin-wallet-provider-casa-warns-of-phishing-after-customer-data-breach?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1797899154000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "Les banques du Bangladesh commencent à rétablir leurs services en ligne après des craintes de cyberattaques",
+   "link": "https://cointelegraph.fr/news/bangladesh-banks-begin-restoring-online-services-after-cyberattack-fears?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1797897396000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "Les incidents cybernétiques visant les banques doublent en Europe, la BCE alerte sur les risques liés à l’IA et aux cryptomonnaies",
+   "link": "https://cointelegraph.fr/news/bank-cyber-incidents-double-europe-ecb-flags-ai-crypto-risks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1797894495000,
+   "source": "Cointelegraph"
+  },
   {
    "title": "Voici ce qui s’est passé aujourd’hui dans la crypto",
    "link": "https://cointelegraph.fr/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -103,24 +121,6 @@
    "source": "Cryptoast"
   },
   {
-   "title": "Le Sénat américain confirme quatre nouveaux commissaires de la SEC et de la CFTC",
-   "link": "https://cointelegraph.fr/news/us-senate-confirms-sec-cftc-commissioners-crypto-regulations?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1797849131000,
-   "source": "Cointelegraph"
-  },
-  {
-   "title": "La mère du fondateur décédé d’Ondo remporte une décision clé dans la bataille pour le contrôle : rapport",
-   "link": "https://cointelegraph.fr/news/ondo-founder-mother-win-battle-control?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1797848550000,
-   "source": "Cointelegraph"
-  },
-  {
-   "title": "Le Bitcoin passe sous les 46 000 $ après 900 millions de dollars de sorties hebdomadaires des ETF",
-   "link": "https://cointelegraph.fr/markets/bitcoin-slips-46k-900m-weekly-etf-outflows?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1797847700000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "Piratage du Crédit Mutuel Arkéa : neuf mises en examen, le préjudice estimé à 220 millions d’euros",
    "link": "https://cryptoast.fr/piratage-credit-mutuel-arkea-220-millions-neuf-mises-en-examen/",
    "date": 1797845989000,
@@ -165,10 +165,10 @@
  ],
  "marche": {
   "stables": {
-   "t": 1797894100488,
-   "total": 279100000000,
-   "chg7": -0.0071,
-   "chg30": -0.0091
+   "t": 1797901919377,
+   "total": 278900000000,
+   "chg7": -0.0064,
+   "chg30": -0.0097
   }
  }
 }
