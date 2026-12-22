@@ -1,6 +1,6 @@
 {
- "maj": 1797966577553,
- "calMaj": 1797966577553,
+ "maj": 1797973752514,
+ "calMaj": 1797973752514,
  "calendrier": [
   {
    "t": 1798032600000,
@@ -30,6 +30,36 @@
   }
  ],
  "actus": [
+  {
+   "title": "Gemini étend son activité de marchés prédictifs alors que le trading crypto ralentit",
+   "link": "https://cointelegraph.fr/news/gemini-expands-prediction-market-business-crypto-trading-slows?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1797971360000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "Le gel du trading crypto de Nomura envoie ses employés sur les courts de padel : rapport",
+   "link": "https://cointelegraph.fr/news/nomuras-crypto-trading-freeze-sends-staff-padel-courts-report?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1797968713000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "BoursoBank et Fortuneo obtiennent le feu vert pour entrer sur le marché crypto",
+   "link": "https://cryptoast.fr/boursobank-et-fortuneo-obtiennent-le-feu-vert-pour-entrer-sur-le-marche-crypto/",
+   "date": 1797967540000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Les discussions sur la vente de CoinDesk émergent trois ans après son rachat par Bullish",
+   "link": "https://cointelegraph.fr/news/coindesk-sale-talk-surfaces-3-years-after-bullish-takeover?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1797967344000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "VanEck se lance dans la course aux réserves de stablecoins avant l’entrée en vigueur du GENIUS Act",
+   "link": "https://cointelegraph.fr/news/vaneck-tokenized-money-market-fund-stablecoin-genius-act?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1797966584000,
+   "source": "Cointelegraph"
+  },
   {
    "title": "Hack de Binance : Arbitrum a repris 20,5 millions de $ sans la clé du hacker, et ce pouvoir pose question",
    "link": "https://cryptoast.fr/hack-de-binance-arbitrum-a-repris-205-millions-de-sans-la-cle-du-hacker-et-ce-pouvoir-pose-question/",
@@ -121,30 +151,6 @@
    "source": "Cointelegraph"
   },
   {
-   "title": "Le fournisseur de portefeuille Bitcoin Casa met en garde contre l’hameçonnage après une fuite de données clients",
-   "link": "https://cointelegraph.fr/news/bitcoin-wallet-provider-casa-warns-of-phishing-after-customer-data-breach?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1797899154000,
-   "source": "Cointelegraph"
-  },
-  {
-   "title": "Les banques du Bangladesh commencent à rétablir leurs services en ligne après des craintes de cyberattaques",
-   "link": "https://cointelegraph.fr/news/bangladesh-banks-begin-restoring-online-services-after-cyberattack-fears?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1797897396000,
-   "source": "Cointelegraph"
-  },
-  {
-   "title": "Les incidents cybernétiques visant les banques doublent en Europe, la BCE alerte sur les risques liés à l’IA et aux cryptomonnaies",
-   "link": "https://cointelegraph.fr/news/bank-cyber-incidents-double-europe-ecb-flags-ai-crypto-risks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1797894495000,
-   "source": "Cointelegraph"
-  },
-  {
-   "title": "Le Congrès américain adopte un projet de loi visant à interdire les paris sur la guerre et la mort sur les marchés prédictifs",
-   "link": "https://cointelegraph.fr/news/us-congress-passes-bill-to-ban-prediction-market-bets-war-death?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1797889233000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "Impôts crypto : pourquoi vendre à perte en décembre peut vous faire économiser en 2027",
    "link": "https://cryptoast.fr/impots-crypto-pourquoi-vendre-a-perte-en-decembre-peut-vous-faire-economiser-en-2027/",
    "date": 1797878320000,
@@ -167,19 +173,13 @@
    "link": "https://cryptoast.fr/piratage-credit-mutuel-arkea-220-millions-neuf-mises-en-examen/",
    "date": 1797845989000,
    "source": "Cryptoast"
-  },
-  {
-   "title": "La taxe sur les conversions en stablecoins disparaît du budget 2027",
-   "link": "https://cryptoast.fr/budget-2027-taxe-conversions-stablecoins-ecartee/",
-   "date": 1797842654000,
-   "source": "Cryptoast"
   }
  ],
  "marche": {
   "stables": {
-   "t": 1797966577553,
+   "t": 1797973752514,
    "total": 278900000000,
-   "chg7": -0.0065,
+   "chg7": -0.0064,
    "chg30": -0.0098
   }
  }
