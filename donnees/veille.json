@@ -1,6 +1,6 @@
 {
- "maj": 1797959371243,
- "calMaj": 1797959371243,
+ "maj": 1797966577553,
+ "calMaj": 1797966577553,
  "calendrier": [
   {
    "t": 1798032600000,
@@ -30,6 +30,18 @@
   }
  ],
  "actus": [
+  {
+   "title": "Hack de Binance : Arbitrum a repris 20,5 millions de $ sans la clé du hacker, et ce pouvoir pose question",
+   "link": "https://cryptoast.fr/hack-de-binance-arbitrum-a-repris-205-millions-de-sans-la-cle-du-hacker-et-ce-pouvoir-pose-question/",
+   "date": 1797965911000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Vos comptes bancaires vidés par des cyberattaques ? L'alerte de Bruno Le Maire",
+   "link": "https://cryptoast.fr/comptes-bancaires-vides-cyberattaques-bruno-le-maire/",
+   "date": 1797962407000,
+   "source": "Cryptoast"
+  },
   {
    "title": "Ouvrir une page web sur un iPhone non mis à jour suffit pour se faire vider son wallet crypto et pirater ses comptes",
    "link": "https://cryptoast.fr/iphone-coruna-darksword-wallets-crypto-pirates-kaspersky/",
@@ -161,26 +173,14 @@
    "link": "https://cryptoast.fr/budget-2027-taxe-conversions-stablecoins-ecartee/",
    "date": 1797842654000,
    "source": "Cryptoast"
-  },
-  {
-   "title": "Le créateur de Bitcoin toujours vivant ? Adam Back pense que Satoshi va bouger ses bitcoins",
-   "link": "https://cryptoast.fr/le-createur-de-bitcoin-toujours-vivant-adam-back-pense-que-satoshi-va-bouger-ses-bitcoins/",
-   "date": 1797836402000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "Régularisation fiscale des cryptos : « L’administration ne s’attend pas à des historiques complets à 100 % »",
-   "link": "https://cryptoast.fr/regularisation-fiscale-cryptos-2027/",
-   "date": 1797764993000,
-   "source": "Cryptoast"
   }
  ],
  "marche": {
   "stables": {
-   "t": 1797959371243,
+   "t": 1797966577553,
    "total": 278900000000,
-   "chg7": -0.0064,
-   "chg30": -0.0097
+   "chg7": -0.0065,
+   "chg30": -0.0098
   }
  }
 }
