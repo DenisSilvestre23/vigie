@@ -1,6 +1,6 @@
 {
- "maj": 1797921875122,
- "calMaj": 1797921875122,
+ "maj": 1797930602266,
+ "calMaj": 1797930602266,
  "calendrier": [
   {
    "t": 1798032600000,
@@ -30,6 +30,18 @@
   }
  ],
  "actus": [
+  {
+   "title": "La mère du fondateur d’Ondo prévoit d’embaucher un nouveau PDG après sa victoire judiciaire",
+   "link": "https://cointelegraph.fr/news/ondo-founders-mother-seek-new-ceo-court-win?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1797926140000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "Gardez du cash chez vous : face aux cyberattaques, la BCE n'a pas mieux à proposer",
+   "link": "https://cryptoast.fr/gardez-du-cash-chez-vous-face-aux-cyberattaques-la-bce-na-pas-mieux-a-proposer/",
+   "date": 1797923986000,
+   "source": "Cryptoast"
+  },
   {
    "title": "Voici ce qui s’est passé aujourd’hui dans la crypto",
    "link": "https://cointelegraph.fr/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -103,12 +115,6 @@
    "source": "Cointelegraph"
   },
   {
-   "title": "Hong Kong demande aux courtiers crypto de suspendre les retraits sans garanties",
-   "link": "https://cointelegraph.fr/news/hong-kong-crypto-brokers-halt-withdrawals-safeguards?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1797857635000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "Marchés de prédiction : Kalshi vise la France",
    "link": "https://cryptoast.fr/kalshi-marches-prediction-france-amf/",
    "date": 1797857094000,
@@ -165,7 +171,7 @@
  ],
  "marche": {
   "stables": {
-   "t": 1797921875122,
+   "t": 1797930602266,
    "total": 278900000000,
    "chg7": -0.0064,
    "chg30": -0.0097
