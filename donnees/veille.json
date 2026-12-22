@@ -1,6 +1,6 @@
 {
- "maj": 1797973752514,
- "calMaj": 1797973752514,
+ "maj": 1797980897368,
+ "calMaj": 1797980897368,
  "calendrier": [
   {
    "t": 1798032600000,
@@ -30,6 +30,12 @@
   }
  ],
  "actus": [
+  {
+   "title": "Voici ce qui s’est passé aujourd’hui dans la crypto",
+   "link": "https://cointelegraph.fr/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1797979282000,
+   "source": "Cointelegraph"
+  },
   {
    "title": "Gemini étend son activité de marchés prédictifs alors que le trading crypto ralentit",
    "link": "https://cointelegraph.fr/news/gemini-expands-prediction-market-business-crypto-trading-slows?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -88,12 +94,6 @@
    "title": "L’émetteur d’USDC Circle s’engage à hauteur de 300 millions de dollars dans l’accord sur les produits dérivés d’Arc avec Variational",
    "link": "https://cointelegraph.fr/news/circle-300-million-variational-arc-derivatives-deal?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "date": 1797948298000,
-   "source": "Cointelegraph"
-  },
-  {
-   "title": "Voici ce qui s’est passé aujourd’hui dans la crypto",
-   "link": "https://cointelegraph.fr/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1797946629000,
    "source": "Cointelegraph"
   },
   {
@@ -177,10 +177,10 @@
  ],
  "marche": {
   "stables": {
-   "t": 1797973752514,
+   "t": 1797980897368,
    "total": 278900000000,
    "chg7": -0.0064,
-   "chg30": -0.0098
+   "chg30": -0.0097
   }
  }
 }
