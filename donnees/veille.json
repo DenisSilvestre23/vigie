@@ -1,6 +1,6 @@
 {
- "maj": 1797930602266,
- "calMaj": 1797930602266,
+ "maj": 1797937790756,
+ "calMaj": 1797937790756,
  "calendrier": [
   {
    "t": 1798032600000,
@@ -30,6 +30,18 @@
   }
  ],
  "actus": [
+  {
+   "title": "Euro numérique : « Ce serait comme de choisir le Minitel aujourd’hui », estime la Fédération bancaire française",
+   "link": "https://cryptoast.fr/euro-numerique-federation-bancaire-francaise-opposition/",
+   "date": 1797936721000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Tokenisation des marchés financiers : la France veut prendre la tête en Europe",
+   "link": "https://cryptoast.fr/france-tokenisation-marches-financiers-2027/",
+   "date": 1797931334000,
+   "source": "Cryptoast"
+  },
   {
    "title": "La mère du fondateur d’Ondo prévoit d’embaucher un nouveau PDG après sa victoire judiciaire",
    "link": "https://cointelegraph.fr/news/ondo-founders-mother-seek-new-ceo-court-win?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -161,17 +173,11 @@
    "link": "https://cryptoast.fr/hyperliquid-bloque-portefeuilles-kucoin-sanctions-ue/",
    "date": 1797748269000,
    "source": "Cryptoast"
-  },
-  {
-   "title": "Bittensor (TAO) est maintenant complètement résistant au quantique",
-   "link": "https://cryptoast.fr/bittensor-tao-resistance-quantique/",
-   "date": 1797679024000,
-   "source": "Cryptoast"
   }
  ],
  "marche": {
   "stables": {
-   "t": 1797930602266,
+   "t": 1797937790756,
    "total": 278900000000,
    "chg7": -0.0064,
    "chg30": -0.0097
