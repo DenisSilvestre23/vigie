@@ -1,6 +1,6 @@
 {
- "maj": 1797901919377,
- "calMaj": 1797901919377,
+ "maj": 1797916217062,
+ "calMaj": 1797916217062,
  "calendrier": [
   {
    "t": 1798032600000,
@@ -30,6 +30,12 @@
   }
  ],
  "actus": [
+  {
+   "title": "BitGo obtient une décision de 100 millions de dollars contre Galaxy Digital après l’échec de la fusion",
+   "link": "https://cointelegraph.fr/news/bitgo-wins-100m-ruling-against-galaxy-digital-over-failed-merger?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1797910581000,
+   "source": "Cointelegraph"
+  },
   {
    "title": "Le fournisseur de portefeuille Bitcoin Casa met en garde contre l’hameçonnage après une fuite de données clients",
    "link": "https://cointelegraph.fr/news/bitcoin-wallet-provider-casa-warns-of-phishing-after-customer-data-breach?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -109,12 +115,6 @@
    "source": "Cryptoast"
   },
   {
-   "title": "Coinbase et Kakao Pay s’associent pour un stablecoin adossé au won sud-coréen",
-   "link": "https://cointelegraph.fr/news/coinbase-kakao-pay-korean-won-stablecoin?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1797855292000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "Ondo Finance : la justice valide la nomination de la mère du fondateur, le token ONDO chute de 15 %",
    "link": "https://cryptoast.fr/ondo-finance-kathleen-allman-pdg-chute-token-ondo/",
    "date": 1797849405000,
@@ -165,7 +165,7 @@
  ],
  "marche": {
   "stables": {
-   "t": 1797901919377,
+   "t": 1797916217062,
    "total": 278900000000,
    "chg7": -0.0064,
    "chg30": -0.0097
