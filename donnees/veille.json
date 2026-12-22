@@ -1,6 +1,6 @@
 {
- "maj": 1797937790756,
- "calMaj": 1797937790756,
+ "maj": 1797944990331,
+ "calMaj": 1797944990331,
  "calendrier": [
   {
    "t": 1798032600000,
@@ -31,10 +31,28 @@
  ],
  "actus": [
   {
+   "title": "Le dilemme quantique du Bitcoin pourrait scinder le réseau en deux, selon Shaulov",
+   "link": "https://cointelegraph.fr/magazine/bitcoin-split-freezing-coins-risk-quantum-theft-shaulov?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1797944400000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "La Russie adopte un projet de loi prévoyant jusqu’à 5 ans de prison pour le minage illégal de cryptomonnaies",
+   "link": "https://cointelegraph.fr/news/russia-pass-bill-prison-illegal-crypto-mining?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1797942110000,
+   "source": "Cointelegraph"
+  },
+  {
    "title": "Euro numérique : « Ce serait comme de choisir le Minitel aujourd’hui », estime la Fédération bancaire française",
    "link": "https://cryptoast.fr/euro-numerique-federation-bancaire-francaise-opposition/",
    "date": 1797936721000,
    "source": "Cryptoast"
+  },
+  {
+   "title": "Le Bitcoin repasse au-dessus de 45 000 $ tandis que les actions asiatiques reculent après l’adoption d’un projet de loi américain sur les puces",
+   "link": "https://cointelegraph.fr/markets/bitcoin-falls-45k-us-passes-ai-chip-export-curbs?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1797934455000,
+   "source": "Cointelegraph"
   },
   {
    "title": "Tokenisation des marchés financiers : la France veut prendre la tête en Europe",
@@ -103,28 +121,10 @@
    "source": "Cointelegraph"
   },
   {
-   "title": "Les fonds de BlackRock et de VanEck arrivent en tête de l’évaluation des risques des tokens sur Solana",
-   "link": "https://cointelegraph.fr/news/blackrock-vaneck-funds-rank-highest-solana-token-risk-assessment?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1797881126000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "Impôts crypto : pourquoi vendre à perte en décembre peut vous faire économiser en 2027",
    "link": "https://cryptoast.fr/impots-crypto-pourquoi-vendre-a-perte-en-decembre-peut-vous-faire-economiser-en-2027/",
    "date": 1797878320000,
    "source": "Cryptoast"
-  },
-  {
-   "title": "La communauté d’Aptos approuve les signatures postquantiques avec un soutien de 100 %",
-   "link": "https://cointelegraph.fr/news/aptos-approves-post-quantum-signatures-100-support?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1797861060000,
-   "source": "Cointelegraph"
-  },
-  {
-   "title": "Strategy triple ses achats de Bitcoin à 1 500 BTC, les ventes d’actions rapportant 630 millions de dollars",
-   "link": "https://cointelegraph.fr/news/strategy-500-btc-buy-stock-sales-raise-630-million?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1797859687000,
-   "source": "Cointelegraph"
   },
   {
    "title": "Marchés de prédiction : Kalshi vise la France",
@@ -177,10 +177,10 @@
  ],
  "marche": {
   "stables": {
-   "t": 1797937790756,
+   "t": 1797944990331,
    "total": 278900000000,
    "chg7": -0.0064,
-   "chg30": -0.0097
+   "chg30": -0.0098
   }
  }
 }
