@@ -1,6 +1,6 @@
 {
- "maj": 1797916217062,
- "calMaj": 1797916217062,
+ "maj": 1797921875122,
+ "calMaj": 1797921875122,
  "calendrier": [
   {
    "t": 1798032600000,
@@ -31,6 +31,12 @@
  ],
  "actus": [
   {
+   "title": "Voici ce qui s’est passé aujourd’hui dans la crypto",
+   "link": "https://cointelegraph.fr/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1797919200000,
+   "source": "Cointelegraph"
+  },
+  {
    "title": "BitGo obtient une décision de 100 millions de dollars contre Galaxy Digital après l’échec de la fusion",
    "link": "https://cointelegraph.fr/news/bitgo-wins-100m-ruling-against-galaxy-digital-over-failed-merger?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "date": 1797910581000,
@@ -52,12 +58,6 @@
    "title": "Les incidents cybernétiques visant les banques doublent en Europe, la BCE alerte sur les risques liés à l’IA et aux cryptomonnaies",
    "link": "https://cointelegraph.fr/news/bank-cyber-incidents-double-europe-ecb-flags-ai-crypto-risks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "date": 1797894495000,
-   "source": "Cointelegraph"
-  },
-  {
-   "title": "Voici ce qui s’est passé aujourd’hui dans la crypto",
-   "link": "https://cointelegraph.fr/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1797891625000,
    "source": "Cointelegraph"
   },
   {
@@ -165,7 +165,7 @@
  ],
  "marche": {
   "stables": {
-   "t": 1797916217062,
+   "t": 1797921875122,
    "total": 278900000000,
    "chg7": -0.0064,
    "chg30": -0.0097
