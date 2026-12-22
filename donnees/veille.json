@@ -1,6 +1,6 @@
 {
- "maj": 1797944990331,
- "calMaj": 1797944990331,
+ "maj": 1797952183442,
+ "calMaj": 1797952183442,
  "calendrier": [
   {
    "t": 1798032600000,
@@ -31,6 +31,24 @@
  ],
  "actus": [
   {
+   "title": "Prévisions crypto 2027 : à quoi s’attendre pour le Bitcoin et les cryptos ?",
+   "link": "https://cryptoast.fr/predictions-crypto-2027-bitcoin-stablecoins-defi/",
+   "date": 1797949665000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "L’émetteur d’USDC Circle s’engage à hauteur de 300 millions de dollars dans l’accord sur les produits dérivés d’Arc avec Variational",
+   "link": "https://cointelegraph.fr/news/circle-300-million-variational-arc-derivatives-deal?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1797948298000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "Voici ce qui s’est passé aujourd’hui dans la crypto",
+   "link": "https://cointelegraph.fr/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1797946629000,
+   "source": "Cointelegraph"
+  },
+  {
    "title": "Le dilemme quantique du Bitcoin pourrait scinder le réseau en deux, selon Shaulov",
    "link": "https://cointelegraph.fr/magazine/bitcoin-split-freezing-coins-risk-quantum-theft-shaulov?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "date": 1797944400000,
@@ -40,6 +58,12 @@
    "title": "La Russie adopte un projet de loi prévoyant jusqu’à 5 ans de prison pour le minage illégal de cryptomonnaies",
    "link": "https://cointelegraph.fr/news/russia-pass-bill-prison-illegal-crypto-mining?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "date": 1797942110000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "Banques contre crypto : qui résistera le mieux aux menaces de l’IA et de l’informatique quantique ?",
+   "link": "https://cointelegraph.fr/news/banks-vs-crypto-ai-quantum-threats?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1797940917000,
    "source": "Cointelegraph"
   },
   {
@@ -73,12 +97,6 @@
    "source": "Cryptoast"
   },
   {
-   "title": "Voici ce qui s’est passé aujourd’hui dans la crypto",
-   "link": "https://cointelegraph.fr/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1797919200000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "BitGo obtient une décision de 100 millions de dollars contre Galaxy Digital après l’échec de la fusion",
    "link": "https://cointelegraph.fr/news/bitgo-wins-100m-ruling-against-galaxy-digital-over-failed-merger?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "date": 1797910581000,
@@ -106,18 +124,6 @@
    "title": "Le Congrès américain adopte un projet de loi visant à interdire les paris sur la guerre et la mort sur les marchés prédictifs",
    "link": "https://cointelegraph.fr/news/us-congress-passes-bill-to-ban-prediction-market-bets-war-death?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "date": 1797889233000,
-   "source": "Cointelegraph"
-  },
-  {
-   "title": "Les modèles d’IA doutent de l’adoption des paiements par agents d’IA en 2027",
-   "link": "https://cointelegraph.fr/news/ai-models-cast-doubt-agentic-payments-traction-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1797886829000,
-   "source": "Cointelegraph"
-  },
-  {
-   "title": "JPMorgan étend ses services de dépôt sur blockchain aux prêteurs japonais : rapport",
-   "link": "https://cointelegraph.fr/news/jpmorgan-extends-blockchain-deposit-services-japanese-lenders?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1797885515000,
    "source": "Cointelegraph"
   },
   {
@@ -167,20 +173,14 @@
    "link": "https://cryptoast.fr/bitcoin-ou-tesla-a-gagner-bybit-eu-lance-sa-competition-de-trading-de-noel/",
    "date": 1797753359000,
    "source": "Cryptoast"
-  },
-  {
-   "title": "Hyperliquid bloque les portefeuilles liés à KuCoin après les sanctions de l’UE",
-   "link": "https://cryptoast.fr/hyperliquid-bloque-portefeuilles-kucoin-sanctions-ue/",
-   "date": 1797748269000,
-   "source": "Cryptoast"
   }
  ],
  "marche": {
   "stables": {
-   "t": 1797944990331,
+   "t": 1797952183442,
    "total": 278900000000,
-   "chg7": -0.0064,
-   "chg30": -0.0098
+   "chg7": -0.0063,
+   "chg30": -0.0097
   }
  }
 }
