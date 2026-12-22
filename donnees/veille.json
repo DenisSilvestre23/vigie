@@ -1,6 +1,6 @@
 {
- "maj": 1797954793325,
- "calMaj": 1797954793325,
+ "maj": 1797959371243,
+ "calMaj": 1797959371243,
  "calendrier": [
   {
    "t": 1798032600000,
@@ -31,7 +31,7 @@
  ],
  "actus": [
   {
-   "title": "Ouvrir une page web sur un iPhone non mis à jour suffirait pour se faire vider son portefeuille crypto et pirater ses comptes",
+   "title": "Ouvrir une page web sur un iPhone non mis à jour suffit pour se faire vider son wallet crypto et pirater ses comptes",
    "link": "https://cryptoast.fr/iphone-coruna-darksword-wallets-crypto-pirates-kaspersky/",
    "date": 1797954633000,
    "source": "Cryptoast"
@@ -177,9 +177,9 @@
  ],
  "marche": {
   "stables": {
-   "t": 1797954793325,
+   "t": 1797959371243,
    "total": 278900000000,
-   "chg7": -0.0063,
+   "chg7": -0.0064,
    "chg30": -0.0097
   }
  }
