@@ -1,6 +1,6 @@
 {
- "maj": 1798041073234,
- "calMaj": 1798041073234,
+ "maj": 1798052384774,
+ "calMaj": 1798052384774,
  "calendrier": [
   {
    "t": 1798032600000,
@@ -93,12 +93,6 @@
    "source": "Cryptoast"
   },
   {
-   "title": "Voici ce qui s’est passé aujourd’hui dans la crypto",
-   "link": "https://cointelegraph.fr/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798005442000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "Les gouvernements mettent des services hors ligne alors que des hackers dopés à l’IA menacent Noël",
    "link": "https://cointelegraph.fr/news/governments-take-services-offline-as-ai-hackers-threaten-christmas?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "date": 1797998843000,
@@ -133,6 +127,12 @@
    "link": "https://cryptoast.fr/boursobank-et-fortuneo-obtiennent-le-feu-vert-pour-entrer-sur-le-marche-crypto/",
    "date": 1797967540000,
    "source": "Cryptoast"
+  },
+  {
+   "title": "Les discussions sur la vente de CoinDesk émergent trois ans après son rachat par Bullish",
+   "link": "https://cointelegraph.fr/news/coindesk-sale-talk-surfaces-3-years-after-bullish-takeover?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1797967344000,
+   "source": "Cointelegraph"
   },
   {
    "title": "Hack de Binance : Arbitrum a repris 20,5 millions de $ sans la clé du hacker, et ce pouvoir pose question",
@@ -179,7 +179,7 @@
  ],
  "marche": {
   "stables": {
-   "t": 1798041073234,
+   "t": 1798052384774,
    "total": 278500000000,
    "chg7": -0.0071,
    "chg30": -0.0119
