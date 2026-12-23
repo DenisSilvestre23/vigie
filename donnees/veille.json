@@ -1,6 +1,6 @@
 {
- "maj": 1798016745803,
- "calMaj": 1798016745803,
+ "maj": 1798023934415,
+ "calMaj": 1798023934415,
  "calendrier": [
   {
    "t": 1798032600000,
@@ -30,6 +30,24 @@
   }
  ],
  "actus": [
+  {
+   "title": "Comment survivre à un joyeux petit interrogatoire crypto à Noël",
+   "link": "https://cointelegraph.fr/magazine/how-to-survive-a-merry-little-crypto-interrogation-this-christmas?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798023600000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "Un groupe de travail français veut faire de Paris une plaque tournante des actions tokenisées d’ici 2030",
+   "link": "https://cointelegraph.fr/news/paris-tokenized-stock-hub-2030-working-group?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798022696000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "La Chine s’attaque une nouvelle fois au minage de Bitcoin, cette fois à la production des équipements",
+   "link": "https://cointelegraph.fr/news/china-hardware-sales-crypto-mining-ban?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798016417000,
+   "source": "Cointelegraph"
+  },
   {
    "title": "Tom Lee : un beau chèque malgré 11 milliards de dollars de pertes latentes pour BitMine",
    "link": "https://cryptoast.fr/tom-lee-remuneration-bitmine-pertes-latentes-ethereum/",
@@ -133,24 +151,6 @@
    "source": "Cointelegraph"
   },
   {
-   "title": "Le dilemme quantique du Bitcoin pourrait scinder le réseau en deux, selon Shaulov",
-   "link": "https://cointelegraph.fr/magazine/bitcoin-split-freezing-coins-risk-quantum-theft-shaulov?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1797944400000,
-   "source": "Cointelegraph"
-  },
-  {
-   "title": "La Russie adopte un projet de loi prévoyant jusqu’à 5 ans de prison pour le minage illégal de cryptomonnaies",
-   "link": "https://cointelegraph.fr/news/russia-pass-bill-prison-illegal-crypto-mining?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1797942110000,
-   "source": "Cointelegraph"
-  },
-  {
-   "title": "Banques contre crypto : qui résistera le mieux aux menaces de l’IA et de l’informatique quantique ?",
-   "link": "https://cointelegraph.fr/news/banks-vs-crypto-ai-quantum-threats?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1797940917000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "Euro numérique : « Ce serait comme de choisir le Minitel aujourd’hui », estime la Fédération bancaire française",
    "link": "https://cryptoast.fr/euro-numerique-federation-bancaire-francaise-opposition/",
    "date": 1797936721000,
@@ -177,9 +177,9 @@
  ],
  "marche": {
   "stables": {
-   "t": 1798016745803,
+   "t": 1798023934415,
    "total": 278500000000,
-   "chg7": -0.0071,
+   "chg7": -0.007,
    "chg30": -0.0119
   }
  }
