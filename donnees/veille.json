@@ -1,6 +1,6 @@
 {
- "maj": 1798009599284,
- "calMaj": 1798009599284,
+ "maj": 1798016745803,
+ "calMaj": 1798016745803,
  "calendrier": [
   {
    "t": 1798032600000,
@@ -30,6 +30,18 @@
   }
  ],
  "actus": [
+  {
+   "title": "Tom Lee : un beau chèque malgré 11 milliards de dollars de pertes latentes pour BitMine",
+   "link": "https://cryptoast.fr/tom-lee-remuneration-bitmine-pertes-latentes-ethereum/",
+   "date": 1798014909000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Anthropic se penche sur la protection de Bitcoin face au quantique, le BTC bondit de plus de 8 %",
+   "link": "https://cryptoast.fr/anthropic-protection-bitcoin-quantique-btc-bondit/",
+   "date": 1798014527000,
+   "source": "Cryptoast"
+  },
   {
    "title": "« Peut-être la cryptographie la plus sophistiquée jamais déployée » : Anthropic salue Zcash, le ZEC bondit de 40 %",
    "link": "https://cryptoast.fr/peut-etre-la-cryptographie-la-plus-sophistiquee-jamais-deployee-anthropic-salue-zcash-le-zec-bondit-de-40/",
@@ -161,23 +173,11 @@
    "link": "https://cryptoast.fr/impots-crypto-pourquoi-vendre-a-perte-en-decembre-peut-vous-faire-economiser-en-2027/",
    "date": 1797878320000,
    "source": "Cryptoast"
-  },
-  {
-   "title": "Marchés de prédiction : Kalshi vise la France",
-   "link": "https://cryptoast.fr/kalshi-marches-prediction-france-amf/",
-   "date": 1797857094000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "Ondo Finance : la justice valide la nomination de la mère du fondateur, le token ONDO chute de 15 %",
-   "link": "https://cryptoast.fr/ondo-finance-kathleen-allman-pdg-chute-token-ondo/",
-   "date": 1797849405000,
-   "source": "Cryptoast"
   }
  ],
  "marche": {
   "stables": {
-   "t": 1798009599284,
+   "t": 1798016745803,
    "total": 278500000000,
    "chg7": -0.0071,
    "chg30": -0.0119
