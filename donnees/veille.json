@@ -1,6 +1,6 @@
 {
- "maj": 1798002428836,
- "calMaj": 1798002428836,
+ "maj": 1798009599284,
+ "calMaj": 1798009599284,
  "calendrier": [
   {
    "t": 1798032600000,
@@ -31,6 +31,18 @@
  ],
  "actus": [
   {
+   "title": "« Peut-être la cryptographie la plus sophistiquée jamais déployée » : Anthropic salue Zcash, le ZEC bondit de 40 %",
+   "link": "https://cryptoast.fr/peut-etre-la-cryptographie-la-plus-sophistiquee-jamais-deployee-anthropic-salue-zcash-le-zec-bondit-de-40/",
+   "date": 1798009572000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Voici ce qui s’est passé aujourd’hui dans la crypto",
+   "link": "https://cointelegraph.fr/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798005442000,
+   "source": "Cointelegraph"
+  },
+  {
    "title": "Les gouvernements mettent des services hors ligne alors que des hackers dopés à l’IA menacent Noël",
    "link": "https://cointelegraph.fr/news/governments-take-services-offline-as-ai-hackers-threaten-christmas?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "date": 1797998843000,
@@ -43,15 +55,9 @@
    "source": "Cointelegraph"
   },
   {
-   "title": "La plateforme d’échange crypto Paribu suspend les retraits après un incident touchant un portefeuille à chaud",
+   "title": "La plateforme d’échange crypto Paribu couvrira les pertes après le vol de fonds de son portefeuille à chaud",
    "link": "https://cointelegraph.fr/news/crypto-exchange-paribu-halts-withdrawals-after-hot-wallet-incident?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "date": 1797980548000,
-   "source": "Cointelegraph"
-  },
-  {
-   "title": "Voici ce qui s’est passé aujourd’hui dans la crypto",
-   "link": "https://cointelegraph.fr/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1797979282000,
    "source": "Cointelegraph"
   },
   {
@@ -167,20 +173,14 @@
    "link": "https://cryptoast.fr/ondo-finance-kathleen-allman-pdg-chute-token-ondo/",
    "date": 1797849405000,
    "source": "Cryptoast"
-  },
-  {
-   "title": "Piratage du Crédit Mutuel Arkéa : neuf mises en examen, le préjudice estimé à 220 millions d’euros",
-   "link": "https://cryptoast.fr/piratage-credit-mutuel-arkea-220-millions-neuf-mises-en-examen/",
-   "date": 1797845989000,
-   "source": "Cryptoast"
   }
  ],
  "marche": {
   "stables": {
-   "t": 1798002428836,
+   "t": 1798009599284,
    "total": 278500000000,
-   "chg7": -0.007,
-   "chg30": -0.0118
+   "chg7": -0.0071,
+   "chg30": -0.0119
   }
  }
 }
