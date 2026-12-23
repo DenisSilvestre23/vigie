@@ -1,6 +1,6 @@
 {
- "maj": 1798052384774,
- "calMaj": 1798052384774,
+ "maj": 1798055476258,
+ "calMaj": 1798055476258,
  "calendrier": [
   {
    "t": 1798032600000,
@@ -32,6 +32,24 @@
   }
  ],
  "actus": [
+  {
+   "title": "Le traqueur de portefeuilles crypto Cielo va fermer cinq mois après l’acquisition d’un robot de trading",
+   "link": "https://cointelegraph.fr/news/crypto-wallet-cielo-shut-down-months-after-trading-bot-acquisition?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798052413000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "Zelenskyy signe la loi ukrainienne réglementant le marché crypto et imposant une taxation des bénéfices",
+   "link": "https://cointelegraph.fr/news/zelenskyy-signs-ukraines-crypto-regulation-taxation-bill-law?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798049308000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "L’OCC envisage d’assouplir les règles sur les stablecoins avant la mise en œuvre du GENIUS Act",
+   "link": "https://cointelegraph.fr/news/occ-weighs-easing-stablecoin-requirements-genius-act-rollout?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798046091000,
+   "source": "Cointelegraph"
+  },
   {
    "title": "Un investisseur des Émirats cède sa participation de 49 % dans WLFI avant des enquêtes américaines : rapport",
    "link": "https://cointelegraph.fr/news/uae-investor-exit-world-liberty-stake-us-probes?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -111,28 +129,10 @@
    "source": "Cointelegraph"
   },
   {
-   "title": "Gemini étend son activité de marchés prédictifs alors que le trading crypto ralentit",
-   "link": "https://cointelegraph.fr/news/gemini-expands-prediction-market-business-crypto-trading-slows?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1797971360000,
-   "source": "Cointelegraph"
-  },
-  {
-   "title": "Le gel du trading crypto de Nomura envoie ses employés sur les courts de padel : rapport",
-   "link": "https://cointelegraph.fr/news/nomuras-crypto-trading-freeze-sends-staff-padel-courts-report?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1797968713000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "BoursoBank et Fortuneo obtiennent le feu vert pour entrer sur le marché crypto",
    "link": "https://cryptoast.fr/boursobank-et-fortuneo-obtiennent-le-feu-vert-pour-entrer-sur-le-marche-crypto/",
    "date": 1797967540000,
    "source": "Cryptoast"
-  },
-  {
-   "title": "Les discussions sur la vente de CoinDesk émergent trois ans après son rachat par Bullish",
-   "link": "https://cointelegraph.fr/news/coindesk-sale-talk-surfaces-3-years-after-bullish-takeover?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1797967344000,
-   "source": "Cointelegraph"
   },
   {
    "title": "Hack de Binance : Arbitrum a repris 20,5 millions de $ sans la clé du hacker, et ce pouvoir pose question",
@@ -179,7 +179,7 @@
  ],
  "marche": {
   "stables": {
-   "t": 1798052384774,
+   "t": 1798055476258,
    "total": 278500000000,
    "chg7": -0.0071,
    "chg30": -0.0119
