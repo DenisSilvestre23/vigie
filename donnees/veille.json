@@ -1,6 +1,6 @@
 {
- "maj": 1798055476258,
- "calMaj": 1798055476258,
+ "maj": 1798062651108,
+ "calMaj": 1798062651108,
  "calendrier": [
   {
    "t": 1798032600000,
@@ -32,6 +32,18 @@
   }
  ],
  "actus": [
+  {
+   "title": "Voici ce qui s’est passé aujourd’hui dans la crypto",
+   "link": "https://cointelegraph.fr/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798060740000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "Ripple avance son calendrier post-quantique : le XRP Ledger sera prêt dès 2027",
+   "link": "https://cryptoast.fr/ripple-xrp-ledger-calendrier-post-quantique-2027/",
+   "date": 1798059110000,
+   "source": "Cryptoast"
+  },
   {
    "title": "Le traqueur de portefeuilles crypto Cielo va fermer cinq mois après l’acquisition d’un robot de trading",
    "link": "https://cointelegraph.fr/news/crypto-wallet-cielo-shut-down-months-after-trading-bot-acquisition?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -123,12 +135,6 @@
    "source": "Cointelegraph"
   },
   {
-   "title": "La plateforme d’échange crypto Paribu couvrira les pertes après le vol de fonds de son portefeuille à chaud",
-   "link": "https://cointelegraph.fr/news/crypto-exchange-paribu-halts-withdrawals-after-hot-wallet-incident?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1797980548000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "BoursoBank et Fortuneo obtiennent le feu vert pour entrer sur le marché crypto",
    "link": "https://cryptoast.fr/boursobank-et-fortuneo-obtiennent-le-feu-vert-pour-entrer-sur-le-marche-crypto/",
    "date": 1797967540000,
@@ -169,17 +175,11 @@
    "link": "https://cryptoast.fr/france-tokenisation-marches-financiers-2027/",
    "date": 1797931334000,
    "source": "Cryptoast"
-  },
-  {
-   "title": "Gardez du cash chez vous : face aux cyberattaques, la BCE n'a pas mieux à proposer",
-   "link": "https://cryptoast.fr/gardez-du-cash-chez-vous-face-aux-cyberattaques-la-bce-na-pas-mieux-a-proposer/",
-   "date": 1797923986000,
-   "source": "Cryptoast"
   }
  ],
  "marche": {
   "stables": {
-   "t": 1798055476258,
+   "t": 1798062651108,
    "total": 278500000000,
    "chg7": -0.0071,
    "chg30": -0.0119
