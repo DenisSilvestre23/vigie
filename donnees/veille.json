@@ -1,6 +1,6 @@
 {
- "maj": 1797980897368,
- "calMaj": 1797980897368,
+ "maj": 1797988066671,
+ "calMaj": 1797988066671,
  "calendrier": [
   {
    "t": 1798032600000,
@@ -30,6 +30,18 @@
   }
  ],
  "actus": [
+  {
+   "title": "Des élus américains exhortent le secteur crypto et les banques à passer au post-quantique dans le cadre d’une « mission sans échec »",
+   "link": "https://cointelegraph.fr/news/us-lawmakers-urge-crypto-banks-to-go-post-quantum-in-no-fail-mission?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1797987318000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "La plateforme d’échange crypto Paribu suspend les retraits après un incident touchant un portefeuille à chaud",
+   "link": "https://cointelegraph.fr/news/crypto-exchange-paribu-halts-withdrawals-after-hot-wallet-incident?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1797980548000,
+   "source": "Cointelegraph"
+  },
   {
    "title": "Voici ce qui s’est passé aujourd’hui dans la crypto",
    "link": "https://cointelegraph.fr/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -133,22 +145,10 @@
    "source": "Cryptoast"
   },
   {
-   "title": "La mère du fondateur d’Ondo prévoit d’embaucher un nouveau PDG après sa victoire judiciaire",
-   "link": "https://cointelegraph.fr/news/ondo-founders-mother-seek-new-ceo-court-win?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1797926140000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "Gardez du cash chez vous : face aux cyberattaques, la BCE n'a pas mieux à proposer",
    "link": "https://cryptoast.fr/gardez-du-cash-chez-vous-face-aux-cyberattaques-la-bce-na-pas-mieux-a-proposer/",
    "date": 1797923986000,
    "source": "Cryptoast"
-  },
-  {
-   "title": "BitGo obtient une décision de 100 millions de dollars contre Galaxy Digital après l’échec de la fusion",
-   "link": "https://cointelegraph.fr/news/bitgo-wins-100m-ruling-against-galaxy-digital-over-failed-merger?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1797910581000,
-   "source": "Cointelegraph"
   },
   {
    "title": "Impôts crypto : pourquoi vendre à perte en décembre peut vous faire économiser en 2027",
@@ -177,7 +177,7 @@
  ],
  "marche": {
   "stables": {
-   "t": 1797980897368,
+   "t": 1797988066671,
    "total": 278900000000,
    "chg7": -0.0064,
    "chg30": -0.0097
