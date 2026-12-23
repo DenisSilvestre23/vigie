@@ -1,6 +1,6 @@
 {
- "maj": 1798031131673,
- "calMaj": 1798031131673,
+ "maj": 1798032777016,
+ "calMaj": 1798032777016,
  "calendrier": [
   {
    "t": 1798032600000,
@@ -30,6 +30,12 @@
   }
  ],
  "actus": [
+  {
+   "title": "Un investisseur des Émirats cède sa participation de 49 % dans WLFI avant des enquêtes américaines : rapport",
+   "link": "https://cointelegraph.fr/news/uae-investor-exit-world-liberty-stake-us-probes?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798030494000,
+   "source": "Cointelegraph"
+  },
   {
    "title": "Strategy en faillite ? « Il est probable que les créanciers demandent le remboursement en cash »",
    "link": "https://cryptoast.fr/bitcoin-strategy-peut-faire-faillite/",
@@ -127,12 +133,6 @@
    "source": "Cryptoast"
   },
   {
-   "title": "Les discussions sur la vente de CoinDesk émergent trois ans après son rachat par Bullish",
-   "link": "https://cointelegraph.fr/news/coindesk-sale-talk-surfaces-3-years-after-bullish-takeover?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1797967344000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "Hack de Binance : Arbitrum a repris 20,5 millions de $ sans la clé du hacker, et ce pouvoir pose question",
    "link": "https://cryptoast.fr/hack-de-binance-arbitrum-a-repris-205-millions-de-sans-la-cle-du-hacker-et-ce-pouvoir-pose-question/",
    "date": 1797965911000,
@@ -177,7 +177,7 @@
  ],
  "marche": {
   "stables": {
-   "t": 1798031131673,
+   "t": 1798032777016,
    "total": 278500000000,
    "chg7": -0.007,
    "chg30": -0.0118
