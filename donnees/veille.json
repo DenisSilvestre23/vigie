@@ -1,6 +1,6 @@
 {
- "maj": 1798102312289,
- "calMaj": 1798102312289,
+ "maj": 1798105798323,
+ "calMaj": 1798105798323,
  "calendrier": [
   {
    "t": 1798032600000,
@@ -32,6 +32,12 @@
   }
  ],
  "actus": [
+  {
+   "title": "Bitcoin et les actions asiatiques trouvent de quoi se réjouir à Noël dans la trêve commerciale entre les États-Unis et la Chine",
+   "link": "https://cointelegraph.fr/markets/bitcoin-asian-stocks-christmas-cheer-us-china-trade-truce?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798103288000,
+   "source": "Cointelegraph"
+  },
   {
    "title": "Voici ce qui s’est passé aujourd’hui dans la crypto",
    "link": "https://cointelegraph.fr/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -111,12 +117,6 @@
    "source": "Cointelegraph"
   },
   {
-   "title": "Comment survivre à un joyeux petit interrogatoire crypto à Noël",
-   "link": "https://cointelegraph.fr/magazine/how-to-survive-a-merry-little-crypto-interrogation-this-christmas?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798023600000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "Tom Lee : un beau chèque malgré 11 milliards de dollars de pertes latentes pour BitMine",
    "link": "https://cryptoast.fr/tom-lee-remuneration-bitmine-pertes-latentes-ethereum/",
    "date": 1798014909000,
@@ -179,10 +179,10 @@
  ],
  "marche": {
   "stables": {
-   "t": 1798102312289,
+   "t": 1798105798323,
    "total": 278200000000,
    "chg7": -0.006,
-   "chg30": -0.0148
+   "chg30": -0.0147
   }
  }
 }
