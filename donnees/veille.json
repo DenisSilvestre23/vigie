@@ -1,6 +1,6 @@
 {
- "maj": 1798105798323,
- "calMaj": 1798105798323,
+ "maj": 1798112987737,
+ "calMaj": 1798112987737,
  "calendrier": [
   {
    "t": 1798032600000,
@@ -32,6 +32,18 @@
   }
  ],
  "actus": [
+  {
+   "title": "Galeon arrête ses services crypto : l’AMF demande d’accélérer la restitution des fonds",
+   "link": "https://cryptoast.fr/galeon-arrete-services-crypto-atlantis/",
+   "date": 1798112882000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Le Trésor américain finalise les règles de supervision étatique des stablecoins",
+   "link": "https://cointelegraph.fr/news/treasurys-genius-act-rule-stablecoin-issuers-10b-state-oversight?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798109782000,
+   "source": "Cointelegraph"
+  },
   {
    "title": "Bitcoin et les actions asiatiques trouvent de quoi se réjouir à Noël dans la trêve commerciale entre les États-Unis et la Chine",
    "link": "https://cointelegraph.fr/markets/bitcoin-asian-stocks-christmas-cheer-us-china-trade-truce?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -111,12 +123,6 @@
    "source": "Cointelegraph"
   },
   {
-   "title": "Paribu évalue le vol de ses portefeuilles à chaud à 13,6 millions de dollars alors que les retraits reprennent",
-   "link": "https://cointelegraph.fr/news/paribu-13-6-million-hot-wallet-theft-withdrawals?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798026368000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "Tom Lee : un beau chèque malgré 11 milliards de dollars de pertes latentes pour BitMine",
    "link": "https://cryptoast.fr/tom-lee-remuneration-bitmine-pertes-latentes-ethereum/",
    "date": 1798014909000,
@@ -169,17 +175,11 @@
    "link": "https://cryptoast.fr/euro-numerique-federation-bancaire-francaise-opposition/",
    "date": 1797936721000,
    "source": "Cryptoast"
-  },
-  {
-   "title": "Tokenisation des marchés financiers : la France veut prendre la tête en Europe",
-   "link": "https://cryptoast.fr/france-tokenisation-marches-financiers-2027/",
-   "date": 1797931334000,
-   "source": "Cryptoast"
   }
  ],
  "marche": {
   "stables": {
-   "t": 1798105798323,
+   "t": 1798112987737,
    "total": 278200000000,
    "chg7": -0.006,
    "chg30": -0.0147
