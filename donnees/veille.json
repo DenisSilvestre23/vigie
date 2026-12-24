@@ -1,6 +1,6 @@
 {
- "maj": 1798077038221,
- "calMaj": 1798077038221,
+ "maj": 1798084228286,
+ "calMaj": 1798084228286,
  "calendrier": [
   {
    "t": 1798032600000,
@@ -32,6 +32,12 @@
   }
  ],
  "actus": [
+  {
+   "title": "La police singapourienne et Tether récupèrent 3,8 millions de dollars en cryptomonnaies volées en six heures",
+   "link": "https://cointelegraph.fr/news/singapore-police-tether-recover-38m-in-stolen-crypto-in-6-hours?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798080787000,
+   "source": "Cointelegraph"
+  },
   {
    "title": "Evernode va fermer et relancer son réseau après un piratage et déconseille d’acheter des EVR",
    "link": "https://cointelegraph.fr/news/evernode-to-shut-down-and-relaunch-after-hack-warns-against-buying-evr?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -111,12 +117,6 @@
    "source": "Cointelegraph"
   },
   {
-   "title": "La Chine s’attaque une nouvelle fois au minage de Bitcoin, cette fois à la production des équipements",
-   "link": "https://cointelegraph.fr/news/china-hardware-sales-crypto-mining-ban?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798016417000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "Tom Lee : un beau chèque malgré 11 milliards de dollars de pertes latentes pour BitMine",
    "link": "https://cryptoast.fr/tom-lee-remuneration-bitmine-pertes-latentes-ethereum/",
    "date": 1798014909000,
@@ -179,7 +179,7 @@
  ],
  "marche": {
   "stables": {
-   "t": 1798077038221,
+   "t": 1798084228286,
    "total": 278200000000,
    "chg7": -0.006,
    "chg30": -0.0147
