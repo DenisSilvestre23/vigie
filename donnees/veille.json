@@ -1,6 +1,6 @@
 {
- "maj": 1798062651108,
- "calMaj": 1798062651108,
+ "maj": 1798077038221,
+ "calMaj": 1798077038221,
  "calendrier": [
   {
    "t": 1798032600000,
@@ -32,6 +32,18 @@
   }
  ],
  "actus": [
+  {
+   "title": "Evernode va fermer et relancer son réseau après un piratage et déconseille d’acheter des EVR",
+   "link": "https://cointelegraph.fr/news/evernode-to-shut-down-and-relaunch-after-hack-warns-against-buying-evr?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798075706000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "5 façons inquiétantes dont l’IA pourrait changer la vie privée à jamais",
+   "link": "https://cointelegraph.fr/magazine/5-unsettling-ai-privacy-never-be-the-same?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798071648000,
+   "source": "Cointelegraph"
+  },
   {
    "title": "Voici ce qui s’est passé aujourd’hui dans la crypto",
    "link": "https://cointelegraph.fr/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -123,18 +135,6 @@
    "source": "Cryptoast"
   },
   {
-   "title": "Les gouvernements mettent des services hors ligne alors que des hackers dopés à l’IA menacent Noël",
-   "link": "https://cointelegraph.fr/news/governments-take-services-offline-as-ai-hackers-threaten-christmas?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1797998843000,
-   "source": "Cointelegraph"
-  },
-  {
-   "title": "Des élus américains exhortent le secteur crypto et les banques à passer au post-quantique dans le cadre d’une « mission sans échec »",
-   "link": "https://cointelegraph.fr/news/us-lawmakers-urge-crypto-banks-to-go-post-quantum-in-no-fail-mission?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1797987318000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "BoursoBank et Fortuneo obtiennent le feu vert pour entrer sur le marché crypto",
    "link": "https://cryptoast.fr/boursobank-et-fortuneo-obtiennent-le-feu-vert-pour-entrer-sur-le-marche-crypto/",
    "date": 1797967540000,
@@ -179,10 +179,10 @@
  ],
  "marche": {
   "stables": {
-   "t": 1798062651108,
-   "total": 278500000000,
-   "chg7": -0.0071,
-   "chg30": -0.0119
+   "t": 1798077038221,
+   "total": 278200000000,
+   "chg7": -0.006,
+   "chg30": -0.0147
   }
  }
 }
