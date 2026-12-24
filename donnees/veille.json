@@ -1,6 +1,6 @@
 {
- "maj": 1798084228286,
- "calMaj": 1798084228286,
+ "maj": 1798091418322,
+ "calMaj": 1798091418322,
  "calendrier": [
   {
    "t": 1798032600000,
@@ -33,6 +33,12 @@
  ],
  "actus": [
   {
+   "title": "Plus de 70 % des banques et courtiers sud-coréens interrogés envisagent des opérations sur les stablecoins",
+   "link": "https://cointelegraph.fr/news/over-70-of-surveyed-korean-banks-brokers-eye-stablecoin-deals?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798086425000,
+   "source": "Cointelegraph"
+  },
+  {
    "title": "La police singapourienne et Tether récupèrent 3,8 millions de dollars en cryptomonnaies volées en six heures",
    "link": "https://cointelegraph.fr/news/singapore-police-tether-recover-38m-in-stolen-crypto-in-6-hours?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "date": 1798080787000,
@@ -48,12 +54,6 @@
    "title": "5 façons inquiétantes dont l’IA pourrait changer la vie privée à jamais",
    "link": "https://cointelegraph.fr/magazine/5-unsettling-ai-privacy-never-be-the-same?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "date": 1798071648000,
-   "source": "Cointelegraph"
-  },
-  {
-   "title": "Voici ce qui s’est passé aujourd’hui dans la crypto",
-   "link": "https://cointelegraph.fr/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798060740000,
    "source": "Cointelegraph"
   },
   {
@@ -179,10 +179,10 @@
  ],
  "marche": {
   "stables": {
-   "t": 1798084228286,
+   "t": 1798091418322,
    "total": 278200000000,
-   "chg7": -0.006,
-   "chg30": -0.0147
+   "chg7": -0.0061,
+   "chg30": -0.0148
   }
  }
 }
