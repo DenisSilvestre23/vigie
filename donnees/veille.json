@@ -1,6 +1,6 @@
 {
- "maj": 1798132576344,
- "calMaj": 1798132576344,
+ "maj": 1798134582007,
+ "calMaj": 1798134582007,
  "calendrier": [
   {
    "t": 1798032600000,
@@ -32,6 +32,12 @@
   }
  ],
  "actus": [
+  {
+   "title": "Le réseau Butter exhorte les utilisateurs à révoquer les autorisations de tokens alors que les pertes liées à l’exploit dépassent 3 millions de dollars",
+   "link": "https://cointelegraph.fr/news/butter-network-urges-users-to-revoke-token-approvals-as-exploit-losses-top-3-million?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798133514000,
+   "source": "Cointelegraph"
+  },
   {
    "title": "Le Bitcoin approche les 50 000 $ alors que les tensions mondiales s’apaisent, mais le rallye de Noël fait face à des risques",
    "link": "https://cointelegraph.fr/markets/bitcoin-nears-50k-as-global-tensions-ease-but-christmas-rally-faces-risks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -117,12 +123,6 @@
    "source": "Cointelegraph"
   },
   {
-   "title": "L’OCC envisage d’assouplir les règles sur les stablecoins avant la mise en œuvre du GENIUS Act",
-   "link": "https://cointelegraph.fr/news/occ-weighs-easing-stablecoin-requirements-genius-act-rollout?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798046091000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "Strategy en faillite ? « Il est probable que les créanciers demandent le remboursement en cash »",
    "link": "https://cryptoast.fr/bitcoin-strategy-peut-faire-faillite/",
    "date": 1798029061000,
@@ -179,7 +179,7 @@
  ],
  "marche": {
   "stables": {
-   "t": 1798132576344,
+   "t": 1798134582007,
    "total": 278200000000,
    "chg7": -0.0059,
    "chg30": -0.0147
