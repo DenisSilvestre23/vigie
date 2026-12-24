@@ -1,6 +1,6 @@
 {
- "maj": 1798127366219,
- "calMaj": 1798127366219,
+ "maj": 1798132576344,
+ "calMaj": 1798132576344,
  "calendrier": [
   {
    "t": 1798032600000,
@@ -32,6 +32,18 @@
   }
  ],
  "actus": [
+  {
+   "title": "Le Bitcoin approche les 50 000 $ alors que les tensions mondiales s’apaisent, mais le rallye de Noël fait face à des risques",
+   "link": "https://cointelegraph.fr/markets/bitcoin-nears-50k-as-global-tensions-ease-but-christmas-rally-faces-risks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798129560000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "Tradez 17 300 € de crypto sans frais avec Finst et recevez 20 € en BTC pour Noël",
+   "link": "https://cryptoast.fr/tradez-17-300-e-de-crypto-sans-frais-avec-finst-et-recevez-20-e-en-btc-pour-noel/",
+   "date": 1798128016000,
+   "source": "Cryptoast"
+  },
   {
    "title": "Voici ce qui s’est passé aujourd’hui dans la crypto",
    "link": "https://cointelegraph.fr/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -111,12 +123,6 @@
    "source": "Cointelegraph"
   },
   {
-   "title": "Un investisseur des Émirats cède sa participation de 49 % dans WLFI avant des enquêtes américaines : rapport",
-   "link": "https://cointelegraph.fr/news/uae-investor-exit-world-liberty-stake-us-probes?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798030494000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "Strategy en faillite ? « Il est probable que les créanciers demandent le remboursement en cash »",
    "link": "https://cryptoast.fr/bitcoin-strategy-peut-faire-faillite/",
    "date": 1798029061000,
@@ -169,20 +175,14 @@
    "link": "https://cryptoast.fr/predictions-crypto-2027-bitcoin-stablecoins-defi/",
    "date": 1797949665000,
    "source": "Cryptoast"
-  },
-  {
-   "title": "Euro numérique : « Ce serait comme de choisir le Minitel aujourd’hui », estime la Fédération bancaire française",
-   "link": "https://cryptoast.fr/euro-numerique-federation-bancaire-francaise-opposition/",
-   "date": 1797936721000,
-   "source": "Cryptoast"
   }
  ],
  "marche": {
   "stables": {
-   "t": 1798127366219,
+   "t": 1798132576344,
    "total": 278200000000,
-   "chg7": -0.0061,
-   "chg30": -0.0148
+   "chg7": -0.0059,
+   "chg30": -0.0147
   }
  }
 }
