@@ -1,6 +1,6 @@
 {
- "maj": 1798163319249,
- "calMaj": 1798163319249,
+ "maj": 1798170504936,
+ "calMaj": 1798170504936,
  "calendrier": [
   {
    "t": 1798032600000,
@@ -32,6 +32,12 @@
   }
  ],
  "actus": [
+  {
+   "title": "6 des plus grandes questions sur la sécurité crypto cette année",
+   "link": "https://cointelegraph.fr/magazine/6-of-the-biggest-crypto-security-questions-this-year?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798163340000,
+   "source": "Cointelegraph"
+  },
   {
    "title": "Les avancées de l’IA placent les projets de sécurité quantique des banques sur une trajectoire accélérée pour 2027, selon Danny Ryan",
    "link": "https://cointelegraph.fr/magazine/ai-advances-banks-quantum-security-plans-2027-fast-track-danny-ryan?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -117,12 +123,6 @@
    "source": "Cryptoast"
   },
   {
-   "title": "Le traqueur de portefeuilles crypto Cielo va fermer cinq mois après l’acquisition d’un robot de trading",
-   "link": "https://cointelegraph.fr/news/crypto-wallet-cielo-shut-down-months-after-trading-bot-acquisition?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798052413000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "Strategy en faillite ? « Il est probable que les créanciers demandent le remboursement en cash »",
    "link": "https://cryptoast.fr/bitcoin-strategy-peut-faire-faillite/",
    "date": 1798029061000,
@@ -179,7 +179,7 @@
  ],
  "marche": {
   "stables": {
-   "t": 1798163319249,
+   "t": 1798170504936,
    "total": 278800000000,
    "chg7": -0.0048,
    "chg30": -0.01
