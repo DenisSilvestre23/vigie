@@ -1,6 +1,6 @@
 {
- "maj": 1798170504936,
- "calMaj": 1798170504936,
+ "maj": 1798177692370,
+ "calMaj": 1798177692370,
  "calendrier": [
   {
    "t": 1798032600000,
@@ -63,12 +63,6 @@
    "source": "Cryptoast"
   },
   {
-   "title": "Voici ce qui s’est passé aujourd’hui dans la crypto",
-   "link": "https://cointelegraph.fr/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798118701000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "La plus grande banque de Russie, Sberbank, lance le trading de cryptomonnaies",
    "link": "https://cointelegraph.fr/news/russia-sberbank-bitcoin-trading-live?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "date": 1798115056000,
@@ -121,6 +115,12 @@
    "link": "https://cryptoast.fr/ripple-xrp-ledger-calendrier-post-quantique-2027/",
    "date": 1798059110000,
    "source": "Cryptoast"
+  },
+  {
+   "title": "Le traqueur de portefeuilles crypto Cielo va fermer cinq mois après l’acquisition d’un robot de trading",
+   "link": "https://cointelegraph.fr/news/crypto-wallet-cielo-shut-down-months-after-trading-bot-acquisition?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798052413000,
+   "source": "Cointelegraph"
   },
   {
    "title": "Strategy en faillite ? « Il est probable que les créanciers demandent le remboursement en cash »",
@@ -179,10 +179,10 @@
  ],
  "marche": {
   "stables": {
-   "t": 1798170504936,
+   "t": 1798177692370,
    "total": 278800000000,
    "chg7": -0.0048,
-   "chg30": -0.01
+   "chg30": -0.0099
   }
  }
 }
