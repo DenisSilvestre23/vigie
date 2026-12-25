@@ -1,6 +1,6 @@
 {
- "maj": 1798192054957,
- "calMaj": 1798192054957,
+ "maj": 1798199254218,
+ "calMaj": 1798199254218,
  "calendrier": [
   {
    "t": 1798032600000,
@@ -32,6 +32,24 @@
   }
  ],
  "actus": [
+  {
+   "title": "Arnaque crypto : la Banque Populaire condamnée à verser 8 400 euros à une retraitée",
+   "link": "https://cryptoast.fr/arnaque-crypto-banque-populaire-condamnee/",
+   "date": 1798198060000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Interdiction du minage de Bitcoin en Chine : vers une pénurie mondiale de machines ?",
+   "link": "https://cryptoast.fr/chine-minage-bitcoin-risque-penurie-mondiale-machines/",
+   "date": 1798193096000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Le bitcoin atteint 50 000 $ pour la première fois en deux semaines, alors que le rallye de Santa Claus se poursuit",
+   "link": "https://cointelegraph.fr/markets/bitcoin-taps-50k-first-time-two-weeks-btc-price-santa-rally-holds?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798191745000,
+   "source": "Cointelegraph"
+  },
   {
    "title": "Les ETF Bitcoin attirent 282 millions de dollars la veille de Noël, inversant les sorties hebdomadaires",
    "link": "https://cointelegraph.fr/news/bitcoin-etfs-281m-christmas-reverse-weekly-losses?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -111,12 +129,6 @@
    "source": "Cointelegraph"
   },
   {
-   "title": "Evernode va fermer et relancer son réseau après un piratage et déconseille d’acheter des EVR",
-   "link": "https://cointelegraph.fr/news/evernode-to-shut-down-and-relaunch-after-hack-warns-against-buying-evr?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798075706000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "Ripple avance son calendrier post-quantique : le XRP Ledger sera prêt dès 2027",
    "link": "https://cryptoast.fr/ripple-xrp-ledger-calendrier-post-quantique-2027/",
    "date": 1798059110000,
@@ -163,23 +175,11 @@
    "link": "https://cryptoast.fr/comptes-bancaires-vides-cyberattaques-bruno-le-maire/",
    "date": 1797962407000,
    "source": "Cryptoast"
-  },
-  {
-   "title": "Ouvrir une page web sur un iPhone non mis à jour suffit pour se faire vider son wallet crypto et pirater ses comptes",
-   "link": "https://cryptoast.fr/iphone-coruna-darksword-wallets-crypto-pirates-kaspersky/",
-   "date": 1797954633000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "Prévisions crypto 2027 : à quoi s’attendre pour le Bitcoin et les cryptos ?",
-   "link": "https://cryptoast.fr/predictions-crypto-2027-bitcoin-stablecoins-defi/",
-   "date": 1797949665000,
-   "source": "Cryptoast"
   }
  ],
  "marche": {
   "stables": {
-   "t": 1798192054957,
+   "t": 1798199254218,
    "total": 278800000000,
    "chg7": -0.0048,
    "chg30": -0.01
