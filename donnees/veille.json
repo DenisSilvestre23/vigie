@@ -1,6 +1,6 @@
 {
- "maj": 1798220764718,
- "calMaj": 1798220764718,
+ "maj": 1798227910420,
+ "calMaj": 1798227910420,
  "calendrier": [
   {
    "t": 1798032600000,
@@ -32,6 +32,12 @@
   }
  ],
  "actus": [
+  {
+   "title": "Bitcoin est devenu grand public, mais peut-il rester révolutionnaire ?",
+   "link": "https://cointelegraph.fr/magazine/bitcoin-went-mainstream-but-can-it-stay-revolutionary?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798221600000,
+   "source": "Cointelegraph"
+  },
   {
    "title": "Bitcoin atteint 50 000 $, mais Glassnode avertit que le marché n’a peut-être pas encore touché le fond",
    "link": "https://cointelegraph.fr/markets/bitcoin-taps-50k-glassnode-warns-market-bottom-may-not-be-in?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -123,12 +129,6 @@
    "source": "Cointelegraph"
   },
   {
-   "title": "Bitcoin et les actions asiatiques trouvent de quoi se réjouir à Noël dans la trêve commerciale entre les États-Unis et la Chine",
-   "link": "https://cointelegraph.fr/markets/bitcoin-asian-stocks-christmas-cheer-us-china-trade-truce?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798103288000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "Ripple avance son calendrier post-quantique : le XRP Ledger sera prêt dès 2027",
    "link": "https://cryptoast.fr/ripple-xrp-ledger-calendrier-post-quantique-2027/",
    "date": 1798059110000,
@@ -157,29 +157,11 @@
    "link": "https://cryptoast.fr/peut-etre-la-cryptographie-la-plus-sophistiquee-jamais-deployee-anthropic-salue-zcash-le-zec-bondit-de-40/",
    "date": 1798009572000,
    "source": "Cryptoast"
-  },
-  {
-   "title": "BoursoBank et Fortuneo obtiennent le feu vert pour entrer sur le marché crypto",
-   "link": "https://cryptoast.fr/boursobank-et-fortuneo-obtiennent-le-feu-vert-pour-entrer-sur-le-marche-crypto/",
-   "date": 1797967540000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "Hack de Binance : Arbitrum a repris 20,5 millions de $ sans la clé du hacker, et ce pouvoir pose question",
-   "link": "https://cryptoast.fr/hack-de-binance-arbitrum-a-repris-205-millions-de-sans-la-cle-du-hacker-et-ce-pouvoir-pose-question/",
-   "date": 1797965911000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "Vos comptes bancaires vidés par des cyberattaques ? L'alerte de Bruno Le Maire",
-   "link": "https://cryptoast.fr/comptes-bancaires-vides-cyberattaques-bruno-le-maire/",
-   "date": 1797962407000,
-   "source": "Cryptoast"
   }
  ],
  "marche": {
   "stables": {
-   "t": 1798220764718,
+   "t": 1798227910420,
    "total": 278800000000,
    "chg7": -0.0047,
    "chg30": -0.0099
