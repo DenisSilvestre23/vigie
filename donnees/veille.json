@@ -1,6 +1,6 @@
 {
- "maj": 1798177692370,
- "calMaj": 1798177692370,
+ "maj": 1798184867325,
+ "calMaj": 1798184867325,
  "calendrier": [
   {
    "t": 1798032600000,
@@ -32,6 +32,12 @@
   }
  ],
  "actus": [
+  {
+   "title": "Voici ce qui s’est passé aujourd’hui dans la crypto",
+   "link": "https://cointelegraph.fr/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798178400000,
+   "source": "Cointelegraph"
+  },
   {
    "title": "6 des plus grandes questions sur la sécurité crypto cette année",
    "link": "https://cointelegraph.fr/magazine/6-of-the-biggest-crypto-security-questions-this-year?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -117,12 +123,6 @@
    "source": "Cryptoast"
   },
   {
-   "title": "Le traqueur de portefeuilles crypto Cielo va fermer cinq mois après l’acquisition d’un robot de trading",
-   "link": "https://cointelegraph.fr/news/crypto-wallet-cielo-shut-down-months-after-trading-bot-acquisition?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798052413000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "Strategy en faillite ? « Il est probable que les créanciers demandent le remboursement en cash »",
    "link": "https://cryptoast.fr/bitcoin-strategy-peut-faire-faillite/",
    "date": 1798029061000,
@@ -179,10 +179,10 @@
  ],
  "marche": {
   "stables": {
-   "t": 1798177692370,
+   "t": 1798184867325,
    "total": 278800000000,
    "chg7": -0.0048,
-   "chg30": -0.0099
+   "chg30": -0.01
   }
  }
 }
