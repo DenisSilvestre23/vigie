@@ -5,6 +5,7 @@
 #   sudo vigie-garde test       vérifie le marché, le compte et Telegram, et envoie un message d'essai
 #   sudo vigie-garde diag       relit plusieurs fois le réseau, le compte, les stops et le bilan, sans rien envoyer
 #   sudo vigie-garde journal    montre les 40 dernières lignes du journal (ou : journal 200)
+#   sudo vigie-garde bitaxe A   prévient sur Telegram si un bloc Bitcoin est trouvé pour l'adresse A (« non » pour arrêter)
 #   sudo vigie-garde maj        installe la dernière version publiée dans le dépôt de Vigie
 APP=/opt/vigie-garde
 DATA=/var/lib/vigie-garde
@@ -16,6 +17,7 @@ case "${1:-etat}" in
     garde --config
     systemctl start vigie-garde; sleep 3
     if systemctl is-active -q vigie-garde; then echo "Le Garde a redémarré avec ces réglages."; else echo "Le Garde n'a pas redémarré : sudo vigie-garde journal"; fi ;;
+  bitaxe) systemctl stop vigie-garde; garde --bitaxe "${2:-}"; R=$?; systemctl start vigie-garde; exit $R ;;
   test) garde --test ;;
   diag) garde --diag ;;
   journal) journalctl -u vigie-garde -n "${2:-40}" --no-pager -o cat ;;
@@ -23,5 +25,5 @@ case "${1:-etat}" in
   etat)
     if systemctl is-active -q vigie-garde; then echo "Le Garde tourne."; else echo "Le Garde est arrêté."; fi
     journalctl -u vigie-garde -n 12 --no-pager -o cat ;;
-  *) sed -n '2,8p' "$0" | sed 's/^# \{0,3\}//' ;;
+  *) sed -n '2,9p' "$0" | sed 's/^# \{0,3\}//' ;;
 esac

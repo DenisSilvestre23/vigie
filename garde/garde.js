@@ -10,6 +10,7 @@
    node garde.js --config    règle Telegram, la clé Binance et les cryptos suivies (questions à l'écran)
    node garde.js --test      vérifie tout ce qui est réglé et envoie un message d'essai
    node garde.js --diag      relit plusieurs fois le réseau, le compte, les stops et le bilan, sans rien envoyer
+   node garde.js --bitaxe A  surveille l'adresse Bitcoin A et prévient si le Bitaxe trouve un bloc (« non » pour arrêter)
    node garde.js --autotest  vérifie le programme lui-même, sans réseau                              */
 'use strict';
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
@@ -24,10 +25,34 @@ const clean = s => String(s).replace(/ /g, ' ');
 const HOUR = 3600000, MIN = 60000, DAY = 24 * HOUR;
 const DEFAULTS = { binanceKey: '', binanceSecret: '', telegramToken: '', telegramChat: '', favoris: ['BTC', 'ETH', 'SOL'],
   maxLoss: 150, usualSize: 10000, briefAt: '07:30', eveningAt: '22:30', weeklyAt: '18:00', timezone: 'Europe/Zurich',
-  everySeconds: 60, watchMinutes: 5, remindHours: 2, stopGraceMinutes: 3, signaux: true, maxSignaux: 4, quiet: ['23:00', '07:00'], mood: true, carnet: true, palier: true, lien: true, appUrl: 'https://denissilvestre23.github.io/vigie/', githubToken: '', githubRepo: 'DenisSilvestre23/vigie' };
+  everySeconds: 60, watchMinutes: 5, remindHours: 2, stopGraceMinutes: 3, signaux: true, maxSignaux: 4, quiet: ['23:00', '07:00'], mood: true, carnet: true, palier: true, lien: true, appUrl: 'https://denissilvestre23.github.io/vigie/', githubToken: '', githubRepo: 'DenisSilvestre23/vigie',
+  btcAdresse: '', btcMinutes: 10 };
 const symOf = s => { s = String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); return !s ? '' : /USDT$/.test(s) ? s : s + 'USDT'; };
 const signe = x => (Math.round(x) >= 0 ? '+' : '−') + F.fr(Math.abs(Math.round(x)), 0) + ' $';          // au dollar près, pour les bilans
 const plur = (n, mot) => `${n} ${mot}${n > 1 ? 's' : ''}`;
+
+// ---------- Bitaxe : l'adresse Bitcoin qui recevrait le gain (version 4.14) ----------
+// Une adresse bc1 porte sa propre somme de contrôle (BIP 173 et 350) : une faute de frappe est refusée.
+function adresseBtc(a) {
+  a = String(a || '').trim(); if (a !== a.toLowerCase() && a !== a.toUpperCase()) return '';
+  a = a.toLowerCase(); if (!/^bc1[qp][02-9ac-hj-np-z]{38,58}$/.test(a)) return '';
+  const v = [...a.slice(3)].map(c => 'qpzry9x8gf2tvdw0s3jn54khce6mua7l'.indexOf(c)); let k = 1;
+  for (const x of [3, 3, 0, 2, 3, ...v]) { const b = k >>> 25; k = ((k & 0x1ffffff) << 5) ^ x; [0x3b6a57b2, 0x26508e6d, 0x1ea119fa, 0x3d4233dd, 0x2a1462b3].forEach((g, i) => { if ((b >>> i) & 1) k ^= g; }); }
+  return k === (v[0] === 0 ? 1 : 0x2bc830a3) ? a : '';
+}
+const BTC_BASES = ['https://mempool.space/api', 'https://blockstream.info/api'];      // deux sites publics, même format : le second sert si le premier ne répond pas
+// Les blocs trouvés pour cette adresse : des transactions « coinbase », celles que seul un mineur gagnant peut recevoir. Un virement ordinaire n'en est pas une.
+async function blocsGagnes(adr, bases) {
+  let err = null;
+  for (const b of bases || BTC_BASES) try {
+    const r = await fetch(`${b}/address/${adr}/txs`, { signal: AbortSignal.timeout(8000) });
+    if (!r.ok) throw new Error('réponse ' + r.status);
+    const l = await r.json(); if (!Array.isArray(l)) throw new Error('réponse illisible');
+    return l.filter(x => x && x.txid && x.status && x.status.confirmed && (x.vin || []).some(v => v.is_coinbase))
+      .map(x => ({ id: x.txid, sats: (x.vout || []).reduce((n, v) => n + (v.scriptpubkey_address === adr ? +v.value || 0 : 0), 0), bloc: x.status.block_height, t: (x.status.block_time || 0) * 1000 })).filter(x => x.sats > 0);
+  } catch (e) { err = e; }
+  throw err || new Error('aucun site ne répond');
+}
 
 function createGarde(o) {
   const cfg = Object.assign({}, DEFAULTS, o.config);
@@ -54,9 +79,9 @@ function createGarde(o) {
     return j.result;
   }
   // Sans Telegram, le message est écrit dans le journal : on voit ce que le Garde aurait envoyé.
-  async function say(text) {
+  async function say(text, clavier) {
     if (!canTalk) { log('[message non envoyé, Telegram pas encore réglé]\n' + clean(text)); return true; }
-    try { await tg('sendMessage', { chat_id: cfg.telegramChat, text: hide(clean(text)), disable_web_page_preview: true }); return true; }
+    try { await tg('sendMessage', { chat_id: cfg.telegramChat, text: hide(clean(text)), disable_web_page_preview: true, ...(clavier ? { reply_markup: clavier } : {}) }); return true; }
     catch (e) { log('message non envoyé :', e.message); return false; }
   }
   function local(t) {
@@ -232,6 +257,34 @@ function createGarde(o) {
     } catch (e) { log('veille : lancement impossible (' + e.message + ')'); }
   }
 
+  // ---------- Bitaxe (version 4.14) ----------
+  const btc = adresseBtc(cfg.btcAdresse), btcCourt = btc.slice(0, 8) + '…' + btc.slice(-6), btcFmt = x => F.fr(x / 1e8, 8).replace(/0{1,5}$/, '') + ' BTC';
+  const REPONDS = '👉 Appuie sur le bouton « J\'ai vu » ou réponds OK. Sans réponse, je continue de te le rappeler.';
+  const BOUTON = { keyboard: [[{ text: '🎉 J\'ai vu' }]], resize_keyboard: true, one_time_keyboard: true };
+  // Un bloc n'est noté « annoncé » que si le message est vraiment parti : sinon il repart au passage suivant.
+  async function bitaxe(t) {
+    if (!btc) return;
+    if (!st.btc || st.btc.adr !== btc) st.btc = { adr: btc, at: 0, lu: 0, dit: [], att: [] };
+    // Le gain annoncé est rappelé tant qu'il n'a pas répondu : tous les quarts d'heure pendant deux heures, puis toutes les heures, jour et nuit, sans fin.
+    for (const x of st.btc.att.slice()) {
+      if (t - x.sent < (t - x.t0 < 2 * HOUR ? 15 : 60) * MIN - 5000) continue;
+      if (await say(`🔔 Rappel ${x.n + 1} : TON BITAXE A TROUVÉ UN BLOC ! ${btcFmt(x.sats)} sont sur ton adresse ${btcCourt}.\nLa preuve : https://mempool.space/tx/${x.id}\n\n${REPONDS}`, BOUTON)) { x.sent = t; x.n++; save(); }
+    }
+    if (t - st.btc.at < cfg.btcMinutes * MIN - 5000) return;
+    st.btc.at = t;
+    let l; try { l = await blocsGagnes(btc, o.btcBases); } catch (e) { logRare('bitaxe : adresse non lue (' + e.message + ')', t); return; }
+    st.btc.lu = t;
+    for (const x of l) if (!st.btc.dit.includes(x.id)) {
+      const ok = await say(`🎉🎉🎉 TON BITAXE A TROUVÉ UN BLOC !\n${btcFmt(x.sats)} sont arrivés sur ton adresse ${btcCourt}, ${F.jour(x.t, cfg.timezone)} à ${F.heure(x.t, cfg.timezone)} (bloc ${x.bloc}).\n\nTu ne peux pas les dépenser tout de suite : Bitcoin les bloque pendant 100 blocs, environ 17 heures. C'est normal.\nLa preuve : https://mempool.space/tx/${x.id}\n\n${ICON.rouge} Ne donne tes 24 mots à personne et ne paie aucun « frais » pour recevoir ce gain : ceux qui te le demanderont sont des escrocs.\n\n${REPONDS}`, BOUTON);
+      if (ok) { st.btc.dit.push(x.id); st.btc.att.push({ id: x.id, sats: x.sats, t0: t, sent: t, n: 0 }); save(); } else st.btc.at = 0;
+    }
+  }
+  async function bitaxeText() {
+    if (!btc) return 'La surveillance du Bitaxe n\'est pas réglée.';
+    const l = await blocsGagnes(btc, o.btcBases);
+    return (l.length ? `🎉 ${plur(l.length, 'bloc')} trouvé${l.length > 1 ? 's' : ''} : ${btcFmt(l.reduce((n, x) => n + x.sats, 0))}.` : 'Pas encore de bloc trouvé. Je regarde toutes les ' + cfg.btcMinutes + ' minutes et je t\'écris tout de suite si ça arrive.') + `\nTon adresse : https://mempool.space/address/${btc}`;
+  }
+
   // ---------- un passage ----------
   // ---------- carnet de bord (version 4.12) ----------
   // Une position a disparu du compte. Le bilan n'est écrit que si les exécutions de Binance montrent bien un trade fermé sur cette crypto et dans ce sens :
@@ -385,13 +438,14 @@ function createGarde(o) {
     if (hasKey && res && lo.dimanche && st.weekKey !== lo.day && due(lo.hm, cfg.weeklyAt)) {
       try { const ct = carnetText(7, t); if (await say('Bilan de la semaine.\n' + await bilanText(7) + (ct ? '\n\nTon carnet, feu par feu.\n' + ct : ''))) st.weekKey = lo.day; } catch (e) { log('bilan de la semaine :', e.message); }
     }
+    await bitaxe(t).catch(e => log('bitaxe :', e.message));
     save();
     return error ? { error, sent: out } : { res, sent: out };
   }
 
   // Commandes reçues sur Telegram, uniquement depuis la conversation autorisée.
   const AIDE = () => `Je suis le Garde de Vigie.${hasKey ? ' Je surveille ton compte Binance en lecture seule et je t\'écris quand quelque chose demande ton attention : position sans stop, perte au-delà de ta limite, trop d\'argent engagé, liquidation proche, marché qui se retourne.' : ' Ton compte Binance n\'est pas encore branché : pour l\'instant je veille seulement sur le marché.'}\n\n` +
-    'Écris le nom d\'une crypto (par exemple SOL) pour avoir son analyse.\n/marche : l\'humeur du marché et tes cryptos suivies.\n/agenda : les grandes annonces de la semaine.\n/etat : tes positions maintenant.\n/bilan : ton résultat sur 7 et 30 jours.\n/carnet : tes derniers trades, feu par feu.';
+    'Écris le nom d\'une crypto (par exemple SOL) pour avoir son analyse.\n/marche : l\'humeur du marché et tes cryptos suivies.\n/agenda : les grandes annonces de la semaine.\n/etat : tes positions maintenant.\n/bilan : ton résultat sur 7 et 30 jours.\n/carnet : tes derniers trades, feu par feu.' + (btc ? '\n/bitaxe : ton Bitaxe a-t-il trouvé un bloc ?' : '');
   let listening = false;
   async function listen() {                              // boucle d'écoute : Telegram garde la demande ouverte jusqu'au prochain message
     listening = true;
@@ -404,9 +458,13 @@ function createGarde(o) {
       const m = u.message; if (!m || String(m.chat.id) !== String(cfg.telegramChat)) continue;
       const raw = String(m.text || '').trim(), txt = raw.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
       try {
-        if (txt.startsWith('/etat')) await say(hasKey ? summary((await read()).res, 'État de ton compte.') : 'Ton compte Binance n\'est pas encore branché au Garde.');
+        if (st.btc && st.btc.att && st.btc.att.length && /^(\W*(j.?ai vu|vu|ok|okay|oui|merci)\b)/.test(txt)) {
+          st.btc.att = []; save(); log('bitaxe : gain vu, rappels arrêtés.');
+          await say('✅ C\'est noté, j\'arrête les rappels. Félicitations ! 🎉\nLes bitcoins seront utilisables environ 17 heures après le bloc. Garde tes 24 mots pour toi.', { remove_keyboard: true });
+        } else if (txt.startsWith('/etat')) await say(hasKey ? summary((await read()).res, 'État de ton compte.') : 'Ton compte Binance n\'est pas encore branché au Garde.');
         else if (txt.startsWith('/bilan')) await say(hasKey ? 'Sur 7 jours.\n' + await bilanText(7) + '\n\nSur 30 jours.\n' + await bilanText(30) : 'Ton compte Binance n\'est pas encore branché au Garde.');
         else if (txt.startsWith('/carnet')) { const ct = carnetText(30, now()); await say(!hasKey ? 'Ton compte Binance n\'est pas encore branché au Garde.' : ct ? 'Ton carnet, 30 derniers jours.\n' + ct + '\n\nDerniers trades :\n' + st.carnet.slice(-5).reverse().map(carnetLigne).join('\n') : 'Ton carnet est encore vide. Il se remplit tout seul, à chaque trade fermé.'); }
+        else if (txt.startsWith('/bitaxe')) await say(await bitaxeText());
         else if (txt.startsWith('/marche')) await say((await marketText(now())).join('\n') || 'Le marché ne répond pas pour l\'instant.');
         else if (txt.startsWith('/agenda')) { const ag = agendaLines(await D.calendar().catch(() => []), now(), 8 * 24 * HOUR); await say(ag.length ? 'Grandes annonces américaines à venir :\n' + ag.join('\n') : 'Aucune grande annonce américaine connue pour les prochains jours.'); }
         else if (/^(\/aide|\/start|bonjour|salut|hello|coucou)/.test(txt)) await say(AIDE());
@@ -454,7 +512,7 @@ function createGarde(o) {
     }
     return ok;
   }
-  return { tick, listen, commands, read, say, summary, diag, tg, cfg, favs, get hasKey() { return hasKey; }, canTalk, checkKey, hide, rights: () => A.rights(creds), analyse, analyseText, marketText, bilanText, state: () => st };
+  return { tick, listen, commands, read, say, summary, diag, tg, cfg, favs, get hasKey() { return hasKey; }, canTalk, checkKey, hide, rights: () => A.rights(creds), analyse, analyseText, marketText, bilanText, bitaxe, bitaxeText, btc, state: () => st };
 }
 
 // ---------- réglage guidé ----------
@@ -546,6 +604,19 @@ async function configure(file) {
   console.log('\nRéglages enregistrés. Redémarre le Garde pour qu\'il les prenne en compte (la commande « vigie-garde config » le fait toute seule).');
 }
 
+// L'adresse reste dans les réglages de la machine, jamais dans le dépôt public. Aucun autre réglage n'est touché.
+async function reglerBitaxe(file, a) {
+  const cfg = JSON.parse(fs.readFileSync(file, 'utf8')), non = /^(non|stop)$/i.test(a || ''), adr = non ? '' : adresseBtc(a);
+  if (!non && !adr) { console.log('Cette adresse Bitcoin n\'est pas valide. Rien n\'a été modifié.'); process.exitCode = 1; return; }
+  const bases = process.env.VIGIE_BTC ? [process.env.VIGIE_BTC] : undefined;
+  if (adr) try { console.log(`Adresse lue : ${plur((await blocsGagnes(adr, bases)).length, 'bloc')} trouvé pour l'instant.`); } catch (e) { console.log(`Adresse impossible à lire depuis cette machine (${e.message}). Rien n'a été modifié.`); process.exitCode = 1; return; }
+  cfg.btcAdresse = adr; fs.writeFileSync(file, JSON.stringify(cfg, null, 2) + '\n', { mode: 0o600 });
+  if (!adr) return console.log('Surveillance du Bitaxe arrêtée.');
+  const g = createGarde({ config: cfg, telegramBase: process.env.VIGIE_TELEGRAM_BASE, statePath: process.env.VIGIE_STATE });
+  const ok = await g.say(`⛏️ Je surveille maintenant ton Bitaxe. S'il trouve un bloc Bitcoin, je t'écris ici tout de suite, jour et nuit, et je te le rappelle jusqu'à ce que tu répondes. Sinon, je ne te dérange pas.\nPour vérifier quand tu veux : /bitaxe\nTon adresse : https://mempool.space/address/${adr}`);
+  console.log(!g.canTalk ? 'Adresse enregistrée, mais Telegram n\'est pas réglé.' : ok ? 'Adresse enregistrée. Message de confirmation envoyé sur Telegram.' : 'Adresse enregistrée, mais le message Telegram n\'est pas parti.');
+}
+
 // ---------- vérification du programme, sans réseau ----------
 function autotest() {
   const T = 1.7e12;
@@ -560,6 +631,7 @@ function autotest() {
   const g = createGarde({ config: {}, statePath: path.join(require('os').tmpdir(), 'vigie-autotest-' + process.pid + '.json'), log: () => {} });
   if (g.hasKey || g.canTalk || g.favs.length !== 3) throw new Error('réglages par défaut inattendus');
   if (typeof A.snapshot !== 'function' || typeof A.income !== 'function' || typeof D.load !== 'function' || typeof D.calendar !== 'function') throw new Error('module incomplet');
+  if (!adresseBtc('bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4') || adresseBtc('bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t5')) throw new Error('la vérification des adresses Bitcoin ne marche pas');
   console.log('AUTOTEST OK');
 }
 
@@ -571,10 +643,11 @@ async function main() {
   const arg = process.argv[2];
   if (arg === '--autotest') return autotest();
   if (arg === '--config') return configure(file);
+  if (arg === '--bitaxe') return reglerBitaxe(file, process.argv[3]);
   let config = {};
   if (fs.existsSync(file)) config = JSON.parse(fs.readFileSync(file, 'utf8'));
   else console.log('Pas encore de réglages : le Garde veille sur le marché avec ses réglages de départ, sans rien envoyer.');
-  const g = createGarde({ config, configPath: file, telegramBase: process.env.VIGIE_TELEGRAM_BASE, githubBase: process.env.VIGIE_GITHUB_BASE, statePath: process.env.VIGIE_STATE });
+  const g = createGarde({ config, configPath: file, telegramBase: process.env.VIGIE_TELEGRAM_BASE, githubBase: process.env.VIGIE_GITHUB_BASE, statePath: process.env.VIGIE_STATE, btcBases: process.env.VIGIE_BTC ? [process.env.VIGIE_BTC] : undefined });
   if (arg === '--diag') { if (!(await g.diag(x => console.log(x)))) process.exitCode = 1; return; }
   if (arg === '--test') {
     let ok = true;
@@ -602,5 +675,5 @@ async function main() {
     await new Promise(r => setTimeout(r, g.cfg.everySeconds * 1000));
   }
 }
-module.exports = { createGarde, DEFAULTS };
+module.exports = { createGarde, DEFAULTS, adresseBtc };
 if (require.main === module) main().catch(e => { console.error(e.message); process.exit(1); });

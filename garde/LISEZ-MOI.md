@@ -38,6 +38,7 @@ Les secrets sont rangés dans `/var/lib/vigie-garde/config.json`, lisible par le
 | `sudo vigie-garde test` | Vérifie le marché, le compte et Telegram, envoie un message d'essai |
 | `sudo vigie-garde diag` | Relit plusieurs fois le réseau, le compte, les ordres stop et le bilan, et dit ce qui répond ou non. N'envoie rien sur Telegram |
 | `sudo vigie-garde journal 200` | Montre les 200 dernières lignes du journal |
+| `sudo vigie-garde bitaxe <adresse>` | Prévient sur Telegram si un mineur trouve un bloc Bitcoin pour cette adresse publique (`non` pour arrêter). L'annonce est répétée jusqu'à ce que la personne réponde « OK » ou « J'ai vu ». L'adresse reste sur la machine |
 | `sudo vigie-garde maj` | Installe la dernière version publiée |
 
 | Message dans Telegram | Réponse |
@@ -47,6 +48,7 @@ Les secrets sont rangés dans `/var/lib/vigie-garde/config.json`, lisible par le
 | `/agenda` | Grandes annonces américaines de la semaine, avec le chiffre attendu quand il existe |
 | `/etat` | Positions ouvertes et alertes |
 | `/bilan` | Résultat net sur 7 et 30 jours |
+| `/bitaxe` | Dit si un bloc Bitcoin a été trouvé (si l'adresse est réglée) |
 | `/carnet` | Trades fermés des 30 derniers jours, feu par feu, et les cinq derniers |
 
 Tant que Telegram n'est pas réglé, le Garde écrit dans son journal ce qu'il aurait envoyé.
