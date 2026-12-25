@@ -1,6 +1,6 @@
 {
- "maj": 1798199254218,
- "calMaj": 1798199254218,
+ "maj": 1798206450057,
+ "calMaj": 1798206450057,
  "calendrier": [
   {
    "t": 1798032600000,
@@ -33,6 +33,18 @@
  ],
  "actus": [
   {
+   "title": "Voici ce qui s’est passé aujourd’hui dans la crypto",
+   "link": "https://cointelegraph.fr/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798205618000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "Coinbase confirme une exploitation le jour de Noël et affirme que les fonds des utilisateurs sont en sécurité",
+   "link": "https://cointelegraph.fr/news/coinbase-christmas-day-exploit-user-funds-safe?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798205501000,
+   "source": "Cointelegraph"
+  },
+  {
    "title": "Arnaque crypto : la Banque Populaire condamnée à verser 8 400 euros à une retraitée",
    "link": "https://cryptoast.fr/arnaque-crypto-banque-populaire-condamnee/",
    "date": 1798198060000,
@@ -54,12 +66,6 @@
    "title": "Les ETF Bitcoin attirent 282 millions de dollars la veille de Noël, inversant les sorties hebdomadaires",
    "link": "https://cointelegraph.fr/news/bitcoin-etfs-281m-christmas-reverse-weekly-losses?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "date": 1798188247000,
-   "source": "Cointelegraph"
-  },
-  {
-   "title": "Voici ce qui s’est passé aujourd’hui dans la crypto",
-   "link": "https://cointelegraph.fr/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798178400000,
    "source": "Cointelegraph"
   },
   {
@@ -123,12 +129,6 @@
    "source": "Cointelegraph"
   },
   {
-   "title": "La police singapourienne et Tether récupèrent 3,8 millions de dollars en cryptomonnaies volées en six heures",
-   "link": "https://cointelegraph.fr/news/singapore-police-tether-recover-38m-in-stolen-crypto-in-6-hours?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798080787000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "Ripple avance son calendrier post-quantique : le XRP Ledger sera prêt dès 2027",
    "link": "https://cryptoast.fr/ripple-xrp-ledger-calendrier-post-quantique-2027/",
    "date": 1798059110000,
@@ -179,7 +179,7 @@
  ],
  "marche": {
   "stables": {
-   "t": 1798199254218,
+   "t": 1798206450057,
    "total": 278800000000,
    "chg7": -0.0048,
    "chg30": -0.01
