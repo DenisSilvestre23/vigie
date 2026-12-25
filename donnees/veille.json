@@ -1,6 +1,6 @@
 {
- "maj": 1798213591751,
- "calMaj": 1798213591751,
+ "maj": 1798220764718,
+ "calMaj": 1798220764718,
  "calendrier": [
   {
    "t": 1798032600000,
@@ -32,6 +32,12 @@
   }
  ],
  "actus": [
+  {
+   "title": "Bitcoin atteint 50 000 $, mais Glassnode avertit que le marché n’a peut-être pas encore touché le fond",
+   "link": "https://cointelegraph.fr/markets/bitcoin-taps-50k-glassnode-warns-market-bottom-may-not-be-in?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798214698000,
+   "source": "Cointelegraph"
+  },
   {
    "title": "Voici ce qui s’est passé aujourd’hui dans la crypto",
    "link": "https://cointelegraph.fr/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -123,12 +129,6 @@
    "source": "Cointelegraph"
   },
   {
-   "title": "Plus de 70 % des banques et courtiers sud-coréens interrogés envisagent des opérations sur les stablecoins",
-   "link": "https://cointelegraph.fr/news/over-70-of-surveyed-korean-banks-brokers-eye-stablecoin-deals?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798086425000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "Ripple avance son calendrier post-quantique : le XRP Ledger sera prêt dès 2027",
    "link": "https://cryptoast.fr/ripple-xrp-ledger-calendrier-post-quantique-2027/",
    "date": 1798059110000,
@@ -179,9 +179,9 @@
  ],
  "marche": {
   "stables": {
-   "t": 1798213591751,
+   "t": 1798220764718,
    "total": 278800000000,
-   "chg7": -0.0048,
+   "chg7": -0.0047,
    "chg30": -0.0099
   }
  }
