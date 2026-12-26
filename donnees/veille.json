@@ -1,6 +1,6 @@
 {
- "maj": 1798270787418,
- "calMaj": 1798270787418,
+ "maj": 1798277930069,
+ "calMaj": 1798277930069,
  "calendrier": [
   {
    "t": 1798032600000,
@@ -32,6 +32,18 @@
   }
  ],
  "actus": [
+  {
+   "title": "Coinbase confirme un vol dans sa trésorerie après un bug, les fonds des clients sont épargnés",
+   "link": "https://journalducoin.com/actualites/coinbase-bug-depots-vol-tresorerie-fonds-clients/",
+   "date": 1798275451000,
+   "source": "Journal du Coin"
+  },
+  {
+   "title": "Coinbase victime d'un vol à Noël : plus de 80 millions de dollars auraient disparu",
+   "link": "https://cryptoast.fr/coinbase-vol-bug-depots-80-millions-dollars/",
+   "date": 1798273827000,
+   "source": "Cryptoast"
+  },
   {
    "title": "Donald Trump aurait touché plus de 256 millions de $ en cryptos : une enquête remonte la piste",
    "link": "https://cryptoast.fr/wlfi-366-millions-dollars-portefeuilles-relies-trump-propublica/",
@@ -145,24 +157,12 @@
    "link": "https://cryptoast.fr/bitcoin-strategy-peut-faire-faillite/",
    "date": 1798029061000,
    "source": "Cryptoast"
-  },
-  {
-   "title": "Tom Lee : un beau chèque malgré 11 milliards de dollars de pertes latentes pour BitMine",
-   "link": "https://cryptoast.fr/tom-lee-remuneration-bitmine-pertes-latentes-ethereum/",
-   "date": 1798014909000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "Anthropic se penche sur la protection de Bitcoin face au quantique, le BTC bondit de plus de 8 %",
-   "link": "https://cryptoast.fr/anthropic-protection-bitcoin-quantique-btc-bondit/",
-   "date": 1798014527000,
-   "source": "Cryptoast"
   }
  ],
  "marche": {
   "stables": {
-   "t": 1798270787418,
-   "total": 279000000000,
+   "t": 1798277930069,
+   "total": 278900000000,
    "chg7": 0.0006,
    "chg30": -0.0085
   }
