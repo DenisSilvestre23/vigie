@@ -1,6 +1,6 @@
 {
- "maj": 1798292221273,
- "calMaj": 1798292221273,
+ "maj": 1798311122038,
+ "calMaj": 1798311122038,
  "calendrier": [
   {
    "t": 1798032600000,
@@ -32,6 +32,12 @@
   }
  ],
  "actus": [
+  {
+   "title": "Réglementation américaine des cryptomonnaies : bilan de l’année et enjeux pour 2027",
+   "link": "https://cointelegraph.fr/magazine/us-crypto-regulation-2026-review-whats-stake-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798308000000,
+   "source": "Cointelegraph"
+  },
   {
    "title": "Le registre crypto MiCA de l’UE montre des failles deux ans après son déploiement",
    "link": "https://cointelegraph.fr/magazine/eu-mica-register-cracks-two-years-rollout?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -135,12 +141,6 @@
    "source": "Cryptoast"
   },
   {
-   "title": "La plus grande banque de Russie, Sberbank, lance le trading de cryptomonnaies",
-   "link": "https://cointelegraph.fr/news/russia-sberbank-bitcoin-trading-live?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798115056000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "Galeon arrête ses services crypto : l’AMF demande d’accélérer la restitution des fonds",
    "link": "https://cryptoast.fr/galeon-arrete-services-crypto-atlantis/",
    "date": 1798112882000,
@@ -155,10 +155,10 @@
  ],
  "marche": {
   "stables": {
-   "t": 1798292221273,
+   "t": 1798311122038,
    "total": 278900000000,
-   "chg7": 0.0005,
-   "chg30": -0.0086
+   "chg7": 0.0006,
+   "chg30": -0.0085
   }
  }
 }
