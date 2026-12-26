@@ -1,6 +1,6 @@
 {
- "maj": 1798285076217,
- "calMaj": 1798285076217,
+ "maj": 1798290220917,
+ "calMaj": 1798290220917,
  "calendrier": [
   {
    "t": 1798032600000,
@@ -32,6 +32,12 @@
   }
  ],
  "actus": [
+  {
+   "title": "Le registre crypto MiCA de l’UE montre des failles deux ans après son déploiement",
+   "link": "https://cointelegraph.fr/magazine/eu-mica-register-cracks-two-years-rollout?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798286400000,
+   "source": "Cointelegraph"
+  },
   {
    "title": "Coinbase confirme un vol dans sa trésorerie après un bug, les fonds des clients sont épargnés",
    "link": "https://journalducoin.com/actualites/coinbase-bug-depots-vol-tresorerie-fonds-clients/",
@@ -141,30 +147,18 @@
    "source": "Cryptoast"
   },
   {
-   "title": "Le Trésor américain finalise les règles de supervision étatique des stablecoins",
-   "link": "https://cointelegraph.fr/news/treasurys-genius-act-rule-stablecoin-issuers-10b-state-oversight?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798109782000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "Ripple avance son calendrier post-quantique : le XRP Ledger sera prêt dès 2027",
    "link": "https://cryptoast.fr/ripple-xrp-ledger-calendrier-post-quantique-2027/",
    "date": 1798059110000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "Strategy en faillite ? « Il est probable que les créanciers demandent le remboursement en cash »",
-   "link": "https://cryptoast.fr/bitcoin-strategy-peut-faire-faillite/",
-   "date": 1798029061000,
    "source": "Cryptoast"
   }
  ],
  "marche": {
   "stables": {
-   "t": 1798285076217,
+   "t": 1798290220917,
    "total": 278900000000,
-   "chg7": 0.0005,
-   "chg30": -0.0086
+   "chg7": 0.0006,
+   "chg30": -0.0085
   }
  }
 }
