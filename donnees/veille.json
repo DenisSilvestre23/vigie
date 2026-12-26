@@ -1,6 +1,6 @@
 {
- "maj": 1798313717096,
- "calMaj": 1798313717096,
+ "maj": 1798320856595,
+ "calMaj": 1798320856595,
  "calendrier": [
   {
    "t": 1798032600000,
@@ -145,17 +145,11 @@
    "link": "https://cryptoast.fr/galeon-arrete-services-crypto-atlantis/",
    "date": 1798112882000,
    "source": "Cryptoast"
-  },
-  {
-   "title": "Ripple avance son calendrier post-quantique : le XRP Ledger sera prêt dès 2027",
-   "link": "https://cryptoast.fr/ripple-xrp-ledger-calendrier-post-quantique-2027/",
-   "date": 1798059110000,
-   "source": "Cryptoast"
   }
  ],
  "marche": {
   "stables": {
-   "t": 1798313717096,
+   "t": 1798320856595,
    "total": 278900000000,
    "chg7": 0.0006,
    "chg30": -0.0086
