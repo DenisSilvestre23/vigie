@@ -1,6 +1,6 @@
 {
- "maj": 1798370954882,
- "calMaj": 1798370954882,
+ "maj": 1798377441193,
+ "calMaj": 1798377441193,
  "calendrier": [
   {
    "t": 1798657200000,
@@ -8,6 +8,12 @@
   }
  ],
  "actus": [
+  {
+   "title": "L’adoption du Bitcoin par les gouvernements a eu un prix élevé en 2026",
+   "link": "https://cointelegraph.fr/magazine/bitcoins-government-adoption-hefty-price-tag-2026?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798372800000,
+   "source": "Cointelegraph"
+  },
   {
    "title": "Le nombre de cyberincidents bancaires explose : Bitcoin peut-il servir de plan B ?",
    "link": "https://cryptoast.fr/90-cyberincidents-bancaires-2026-bitcoin-renforce/",
@@ -117,30 +123,18 @@
    "source": "Cointelegraph"
   },
   {
-   "title": "Le Bitcoin approche les 50 000 $ alors que les tensions mondiales s’apaisent, mais le rallye de Noël fait face à des risques",
-   "link": "https://cointelegraph.fr/markets/bitcoin-nears-50k-as-global-tensions-ease-but-christmas-rally-faces-risks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798129560000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "Tradez 17 300 € de crypto sans frais avec Finst et recevez 20 € en BTC pour Noël",
    "link": "https://cryptoast.fr/tradez-17-300-e-de-crypto-sans-frais-avec-finst-et-recevez-20-e-en-btc-pour-noel/",
    "date": 1798128016000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "Galeon arrête ses services crypto : l’AMF demande d’accélérer la restitution des fonds",
-   "link": "https://cryptoast.fr/galeon-arrete-services-crypto-atlantis/",
-   "date": 1798112882000,
    "source": "Cryptoast"
   }
  ],
  "marche": {
   "stables": {
-   "t": 1798370954882,
+   "t": 1798377441193,
    "total": 279100000000,
-   "chg7": 0.0002,
-   "chg30": -0.0071
+   "chg7": 0.0003,
+   "chg30": -0.007
   }
  }
 }
