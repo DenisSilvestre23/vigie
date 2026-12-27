@@ -1,6 +1,6 @@
 {
- "maj": 1798377441193,
- "calMaj": 1798377441193,
+ "maj": 1798392492130,
+ "calMaj": 1798392492130,
  "calendrier": [
   {
    "t": 1798657200000,
@@ -121,17 +121,11 @@
    "link": "https://cointelegraph.fr/news/butter-network-urges-users-to-revoke-token-approvals-as-exploit-losses-top-3-million?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "date": 1798133514000,
    "source": "Cointelegraph"
-  },
-  {
-   "title": "Tradez 17 300 € de crypto sans frais avec Finst et recevez 20 € en BTC pour Noël",
-   "link": "https://cryptoast.fr/tradez-17-300-e-de-crypto-sans-frais-avec-finst-et-recevez-20-e-en-btc-pour-noel/",
-   "date": 1798128016000,
-   "source": "Cryptoast"
   }
  ],
  "marche": {
   "stables": {
-   "t": 1798377441193,
+   "t": 1798392492130,
    "total": 279100000000,
    "chg7": 0.0003,
    "chg30": -0.007
