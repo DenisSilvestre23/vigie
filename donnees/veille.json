@@ -1,6 +1,6 @@
 {
- "maj": 1798350326581,
- "calMaj": 1798350326581,
+ "maj": 1798370954882,
+ "calMaj": 1798370954882,
  "calendrier": [
   {
    "t": 1798657200000,
@@ -8,6 +8,18 @@
   }
  ],
  "actus": [
+  {
+   "title": "Le nombre de cyberincidents bancaires explose : Bitcoin peut-il servir de plan B ?",
+   "link": "https://cryptoast.fr/90-cyberincidents-bancaires-2026-bitcoin-renforce/",
+   "date": 1798369830000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Satoshi Nakamoto : ce que révèlent les premiers PDF du livre blanc de Bitcoin",
+   "link": "https://cryptoast.fr/satoshi-nakamoto-pdf-livre-blanc-bitcoin/",
+   "date": 1798366686000,
+   "source": "Cryptoast"
+  },
   {
    "title": "Réglementation américaine des cryptomonnaies : bilan de l’année et enjeux pour 2027",
    "link": "https://cointelegraph.fr/magazine/us-crypto-regulation-2026-review-whats-stake-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -125,7 +137,7 @@
  ],
  "marche": {
   "stables": {
-   "t": 1798350326581,
+   "t": 1798370954882,
    "total": 279100000000,
    "chg7": 0.0002,
    "chg30": -0.0071
