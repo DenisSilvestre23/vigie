@@ -1,6 +1,6 @@
 {
- "maj": 1798392492130,
- "calMaj": 1798392492130,
+ "maj": 1798397563229,
+ "calMaj": 1798397563229,
  "calendrier": [
   {
    "t": 1798657200000,
@@ -8,6 +8,12 @@
   }
  ],
  "actus": [
+  {
+   "title": "La question à 10 milliards de dollars : où les cryptomonnaies sont-elles en sécurité après 2026 ?",
+   "link": "https://cointelegraph.fr/magazine/the-10b-question-where-crypto-safe-after-2026?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798394400000,
+   "source": "Cointelegraph"
+  },
   {
    "title": "L’adoption du Bitcoin par les gouvernements a eu un prix élevé en 2026",
    "link": "https://cointelegraph.fr/magazine/bitcoins-government-adoption-hefty-price-tag-2026?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -109,23 +115,11 @@
    "link": "https://cointelegraph.fr/magazine/6-of-the-biggest-crypto-security-questions-this-year?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "date": 1798163340000,
    "source": "Cointelegraph"
-  },
-  {
-   "title": "Les avancées de l’IA placent les projets de sécurité quantique des banques sur une trajectoire accélérée pour 2027, selon Danny Ryan",
-   "link": "https://cointelegraph.fr/magazine/ai-advances-banks-quantum-security-plans-2027-fast-track-danny-ryan?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798135200000,
-   "source": "Cointelegraph"
-  },
-  {
-   "title": "Le réseau Butter exhorte les utilisateurs à révoquer les autorisations de tokens alors que les pertes liées à l’exploit dépassent 3 millions de dollars",
-   "link": "https://cointelegraph.fr/news/butter-network-urges-users-to-revoke-token-approvals-as-exploit-losses-top-3-million?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798133514000,
-   "source": "Cointelegraph"
   }
  ],
  "marche": {
   "stables": {
-   "t": 1798392492130,
+   "t": 1798397563229,
    "total": 279100000000,
    "chg7": 0.0003,
    "chg30": -0.007
