@@ -1,6 +1,6 @@
 {
- "maj": 1798428293660,
- "calMaj": 1798428293660,
+ "maj": 1798435439710,
+ "calMaj": 1798435439710,
  "calendrier": [
   {
    "t": 1798657200000,
@@ -8,6 +8,12 @@
   }
  ],
  "actus": [
+  {
+   "title": "Le Bitcoin recule à 48 500 $ alors que la hausse de Noël s’essouffle à nouveau",
+   "link": "https://cointelegraph.fr/markets/bitcoin-slips-to-485k-as-christmas-rally-loses-steam?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798428504000,
+   "source": "Cointelegraph"
+  },
   {
    "title": "L’exploit de Coinbase à Noël et la hausse de Bitcoin : le digest du Hodler",
    "link": "https://cointelegraph.fr/magazine/coinbases-christmas-exploit-bitcoins-santa-rally-hodlers-digest?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -81,12 +87,6 @@
    "source": "Cointelegraph"
   },
   {
-   "title": "Voici ce qui s’est passé aujourd’hui dans la crypto",
-   "link": "https://cointelegraph.fr/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798205618000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "Coinbase confirme une exploitation le jour de Noël et affirme que les fonds des utilisateurs sont en sécurité",
    "link": "https://cointelegraph.fr/news/coinbase-christmas-day-exploit-user-funds-safe?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "date": 1798205501000,
@@ -119,10 +119,10 @@
  ],
  "marche": {
   "stables": {
-   "t": 1798428293660,
-   "total": 279200000000,
-   "chg7": 0.0003,
-   "chg30": -0.0077
+   "t": 1798435439710,
+   "total": 279100000000,
+   "chg7": 0.0001,
+   "chg30": -0.0078
   }
  }
 }
