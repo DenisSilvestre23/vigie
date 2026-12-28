@@ -1,6 +1,6 @@
 {
- "maj": 1798478399253,
- "calMaj": 1798478399253,
+ "maj": 1798484501622,
+ "calMaj": 1798484501622,
  "calendrier": [
   {
    "t": 1798657200000,
@@ -8,6 +8,12 @@
   }
  ],
  "actus": [
+  {
+   "title": "Ethereum teste sa défense post-quantique avec plus de 45 000 validateurs",
+   "link": "https://cryptoast.fr/ethereum-test-post-quantique-validateurs/",
+   "date": 1798480721000,
+   "source": "Cryptoast"
+  },
   {
    "title": "Strategy suspend ses achats de Bitcoin et rachète pour 243 millions de dollars d’actions STRC",
    "link": "https://cointelegraph.fr/news/strategy-skips-bitcoin-buy-243m-strc-repurchase?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -137,7 +143,7 @@
  ],
  "marche": {
   "stables": {
-   "t": 1798478399253,
+   "t": 1798484501622,
    "total": 279100000000,
    "chg7": 0.0001,
    "chg30": -0.0079
