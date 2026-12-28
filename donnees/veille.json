@@ -1,6 +1,6 @@
 {
- "maj": 1798442577810,
- "calMaj": 1798442577810,
+ "maj": 1798449719877,
+ "calMaj": 1798449719877,
  "calendrier": [
   {
    "t": 1798657200000,
@@ -8,6 +8,18 @@
   }
  ],
  "actus": [
+  {
+   "title": "XRP : un anonyme veut détruire 24 milliards de $ de tokens de Ripple",
+   "link": "https://cryptoast.fr/xrp-un-anonyme-veut-detruire-24-milliards-de-de-tokens-de-ripple/",
+   "date": 1798448627000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "La Chine met en garde contre un malware de minage de cryptomonnaies visant les développeurs d’IA",
+   "link": "https://cointelegraph.fr/news/china-ai-malware-mine-30-cryptocurrencies?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798446825000,
+   "source": "Cointelegraph"
+  },
   {
    "title": "Bitcoin n'avait jamais connu ça : la difficulté de minage finit l'année en baisse",
    "link": "https://cryptoast.fr/bitcoin-navait-jamais-connu-ca-la-difficulte-de-minage-finit-lannee-en-baisse/",
@@ -121,17 +133,11 @@
    "link": "https://cointelegraph.fr/markets/bitcoin-taps-50k-first-time-two-weeks-btc-price-santa-rally-holds?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "date": 1798191745000,
    "source": "Cointelegraph"
-  },
-  {
-   "title": "Les ETF Bitcoin attirent 282 millions de dollars la veille de Noël, inversant les sorties hebdomadaires",
-   "link": "https://cointelegraph.fr/news/bitcoin-etfs-281m-christmas-reverse-weekly-losses?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798188247000,
-   "source": "Cointelegraph"
   }
  ],
  "marche": {
   "stables": {
-   "t": 1798442577810,
+   "t": 1798449719877,
    "total": 279100000000,
    "chg7": 0.0001,
    "chg30": -0.0079
