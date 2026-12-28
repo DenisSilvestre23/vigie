@@ -1,6 +1,6 @@
 {
- "maj": 1798449719877,
- "calMaj": 1798449719877,
+ "maj": 1798456918547,
+ "calMaj": 1798456918547,
  "calendrier": [
   {
    "t": 1798657200000,
@@ -8,6 +8,12 @@
   }
  ],
  "actus": [
+  {
+   "title": "Que s’est-il passé sur Solana cette année ?",
+   "link": "https://cryptoast.fr/solana-sol-bilan-2026-tokenisation-records-post-quantique/",
+   "date": 1798455008000,
+   "source": "Cryptoast"
+  },
   {
    "title": "XRP : un anonyme veut détruire 24 milliards de $ de tokens de Ripple",
    "link": "https://cryptoast.fr/xrp-un-anonyme-veut-detruire-24-milliards-de-de-tokens-de-ripple/",
@@ -121,23 +127,11 @@
    "link": "https://cryptoast.fr/arnaque-crypto-banque-populaire-condamnee/",
    "date": 1798198060000,
    "source": "Cryptoast"
-  },
-  {
-   "title": "Interdiction du minage de Bitcoin en Chine : vers une pénurie mondiale de machines ?",
-   "link": "https://cryptoast.fr/chine-minage-bitcoin-risque-penurie-mondiale-machines/",
-   "date": 1798193096000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "Le bitcoin atteint 50 000 $ pour la première fois en deux semaines, alors que le rallye de Santa Claus se poursuit",
-   "link": "https://cointelegraph.fr/markets/bitcoin-taps-50k-first-time-two-weeks-btc-price-santa-rally-holds?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798191745000,
-   "source": "Cointelegraph"
   }
  ],
  "marche": {
   "stables": {
-   "t": 1798449719877,
+   "t": 1798456918547,
    "total": 279100000000,
    "chg7": 0.0001,
    "chg30": -0.0079
