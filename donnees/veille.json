@@ -1,6 +1,6 @@
 {
- "maj": 1798464087300,
- "calMaj": 1798464087300,
+ "maj": 1798471244927,
+ "calMaj": 1798471244927,
  "calendrier": [
   {
    "t": 1798657200000,
@@ -8,6 +8,30 @@
   }
  ],
  "actus": [
+  {
+   "title": "Strategy suspend ses achats de Bitcoin et rachète pour 243 millions de dollars d’actions STRC",
+   "link": "https://cointelegraph.fr/news/strategy-skips-bitcoin-buy-243m-strc-repurchase?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798467423000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "Le Vietnam accorde à SCEX sa première licence de plateforme d’échange crypto",
+   "link": "https://cointelegraph.fr/news/vietnam-first-crypto-exchange-license-scex?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798465721000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "Voici ce qui s’est passé aujourd’hui dans la crypto",
+   "link": "https://cointelegraph.fr/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798464605000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "Le Royaume-Uni clarifie les cas d’application de la taxe de transfert de 0,5 % aux fonds tokenisés",
+   "link": "https://cointelegraph.fr/news/uk-tokenized-fund-tax-rules-05-transfer-tax?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798458991000,
+   "source": "Cointelegraph"
+  },
   {
    "title": "Nomura accepte de vendre sa filiale crypto Laser Digital à Marex",
    "link": "https://cointelegraph.fr/news/nomura-sell-crypto-subsidiary-laser-digital-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -49,12 +73,6 @@
    "link": "https://cryptoast.fr/bitcoin-navait-jamais-connu-ca-la-difficulte-de-minage-finit-lannee-en-baisse/",
    "date": 1798440936000,
    "source": "Cryptoast"
-  },
-  {
-   "title": "Voici ce qui s’est passé aujourd’hui dans la crypto",
-   "link": "https://cointelegraph.fr/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798437600000,
-   "source": "Cointelegraph"
   },
   {
    "title": "Le Bitcoin recule à 48 500 $ alors que la hausse de Noël s’essouffle à nouveau",
@@ -99,12 +117,6 @@
    "source": "Cointelegraph"
   },
   {
-   "title": "Le registre crypto MiCA de l’UE montre des failles deux ans après son déploiement",
-   "link": "https://cointelegraph.fr/magazine/eu-mica-register-cracks-two-years-rollout?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798286400000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "Coinbase confirme un vol dans sa trésorerie après un bug, les fonds des clients sont épargnés",
    "link": "https://journalducoin.com/actualites/coinbase-bug-depots-vol-tresorerie-fonds-clients/",
    "date": 1798275451000,
@@ -121,26 +133,14 @@
    "link": "https://cryptoast.fr/wlfi-366-millions-dollars-portefeuilles-relies-trump-propublica/",
    "date": 1798268430000,
    "source": "Cryptoast"
-  },
-  {
-   "title": "Bitcoin est devenu grand public, mais peut-il rester révolutionnaire ?",
-   "link": "https://cointelegraph.fr/magazine/bitcoin-went-mainstream-but-can-it-stay-revolutionary?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798221600000,
-   "source": "Cointelegraph"
-  },
-  {
-   "title": "Bitcoin atteint 50 000 $, mais Glassnode avertit que le marché n’a peut-être pas encore touché le fond",
-   "link": "https://cointelegraph.fr/markets/bitcoin-taps-50k-glassnode-warns-market-bottom-may-not-be-in?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798214698000,
-   "source": "Cointelegraph"
   }
  ],
  "marche": {
   "stables": {
-   "t": 1798464087300,
+   "t": 1798471244927,
    "total": 279100000000,
-   "chg7": 0.0001,
-   "chg30": -0.0079
+   "chg7": 0.0002,
+   "chg30": -0.0078
   }
  }
 }
