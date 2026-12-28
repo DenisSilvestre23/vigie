@@ -1,6 +1,6 @@
 {
- "maj": 1798435439710,
- "calMaj": 1798435439710,
+ "maj": 1798439667643,
+ "calMaj": 1798439667643,
  "calendrier": [
   {
    "t": 1798657200000,
@@ -8,6 +8,12 @@
   }
  ],
  "actus": [
+  {
+   "title": "Voici ce qui s’est passé aujourd’hui dans la crypto",
+   "link": "https://cointelegraph.fr/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798437600000,
+   "source": "Cointelegraph"
+  },
   {
    "title": "Le Bitcoin recule à 48 500 $ alors que la hausse de Noël s’essouffle à nouveau",
    "link": "https://cointelegraph.fr/markets/bitcoin-slips-to-485k-as-christmas-rally-loses-steam?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -119,10 +125,10 @@
  ],
  "marche": {
   "stables": {
-   "t": 1798435439710,
+   "t": 1798439667643,
    "total": 279100000000,
    "chg7": 0.0001,
-   "chg30": -0.0078
+   "chg30": -0.0079
   }
  }
 }
