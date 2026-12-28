@@ -1,6 +1,6 @@
 {
- "maj": 1798484501622,
- "calMaj": 1798484501622,
+ "maj": 1798492725988,
+ "calMaj": 1798492725988,
  "calendrier": [
   {
    "t": 1798657200000,
@@ -8,6 +8,18 @@
   }
  ],
  "actus": [
+  {
+   "title": "Aave approuve jusqu’à 63 millions de dollars pour régler la dette liée à l’exploit de Kelp sur Ethereum",
+   "link": "https://cointelegraph.fr/news/aave-approves-up-to-63m-settle-kelp-exploit-debt-ethereum?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798491372000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "L’or face à sa pire année depuis 2013, le Bitcoin se prépare à deux pertes annuelles consécutives",
+   "link": "https://cointelegraph.fr/news/gold-worst-year-since-2013-bitcoin-braces-back-to-back-annual-losses?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798485430000,
+   "source": "Cointelegraph"
+  },
   {
    "title": "Ethereum teste sa défense post-quantique avec plus de 45 000 validateurs",
    "link": "https://cryptoast.fr/ethereum-test-post-quantique-validateurs/",
@@ -99,12 +111,6 @@
    "source": "Cointelegraph"
   },
   {
-   "title": "L’adoption du Bitcoin par les gouvernements a eu un prix élevé en 2026",
-   "link": "https://cointelegraph.fr/magazine/bitcoins-government-adoption-hefty-price-tag-2026?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798372800000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "Le nombre de cyberincidents bancaires explose : Bitcoin peut-il servir de plan B ?",
    "link": "https://cryptoast.fr/90-cyberincidents-bancaires-2026-bitcoin-renforce/",
    "date": 1798369830000,
@@ -115,12 +121,6 @@
    "link": "https://cryptoast.fr/satoshi-nakamoto-pdf-livre-blanc-bitcoin/",
    "date": 1798366686000,
    "source": "Cryptoast"
-  },
-  {
-   "title": "Réglementation américaine des cryptomonnaies : bilan de l’année et enjeux pour 2027",
-   "link": "https://cointelegraph.fr/magazine/us-crypto-regulation-2026-review-whats-stake-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798308000000,
-   "source": "Cointelegraph"
   },
   {
    "title": "Coinbase confirme un vol dans sa trésorerie après un bug, les fonds des clients sont épargnés",
@@ -143,7 +143,7 @@
  ],
  "marche": {
   "stables": {
-   "t": 1798484501622,
+   "t": 1798492725988,
    "total": 279100000000,
    "chg7": 0.0001,
    "chg30": -0.0079
