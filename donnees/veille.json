@@ -1,6 +1,6 @@
 {
- "maj": 1798456918547,
- "calMaj": 1798456918547,
+ "maj": 1798464087300,
+ "calMaj": 1798464087300,
  "calendrier": [
   {
    "t": 1798657200000,
@@ -9,10 +9,28 @@
  ],
  "actus": [
   {
+   "title": "Nomura accepte de vendre sa filiale crypto Laser Digital à Marex",
+   "link": "https://cointelegraph.fr/news/nomura-sell-crypto-subsidiary-laser-digital-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798457987000,
+   "source": "Cointelegraph"
+  },
+  {
    "title": "Que s’est-il passé sur Solana cette année ?",
    "link": "https://cryptoast.fr/solana-sol-bilan-2026-tokenisation-records-post-quantique/",
    "date": 1798455008000,
    "source": "Cryptoast"
+  },
+  {
+   "title": "La frappe contre Cuba assombrit les perspectives du BTC à 50 000 $ : trois choses à savoir sur le Bitcoin cette semaine",
+   "link": "https://cointelegraph.fr/markets/cuba-strike-btc-price-three-things-bitcoin-this-week?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798454195000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "Bitcoin : la difficulté de minage perd 5,94 % et 2026 devrait finir en baisse, une première",
+   "link": "https://journalducoin.com/actualites/bitcoin-difficulte-minage-baisse-2026-premiere/",
+   "date": 1798453440000,
+   "source": "Journal du Coin"
   },
   {
    "title": "XRP : un anonyme veut détruire 24 milliards de $ de tokens de Ripple",
@@ -115,23 +133,11 @@
    "link": "https://cointelegraph.fr/markets/bitcoin-taps-50k-glassnode-warns-market-bottom-may-not-be-in?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "date": 1798214698000,
    "source": "Cointelegraph"
-  },
-  {
-   "title": "Coinbase confirme une exploitation le jour de Noël et affirme que les fonds des utilisateurs sont en sécurité",
-   "link": "https://cointelegraph.fr/news/coinbase-christmas-day-exploit-user-funds-safe?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798205501000,
-   "source": "Cointelegraph"
-  },
-  {
-   "title": "Arnaque crypto : la Banque Populaire condamnée à verser 8 400 euros à une retraitée",
-   "link": "https://cryptoast.fr/arnaque-crypto-banque-populaire-condamnee/",
-   "date": 1798198060000,
-   "source": "Cryptoast"
   }
  ],
  "marche": {
   "stables": {
-   "t": 1798456918547,
+   "t": 1798464087300,
    "total": 279100000000,
    "chg7": 0.0001,
    "chg30": -0.0079
