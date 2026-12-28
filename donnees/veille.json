@@ -1,6 +1,6 @@
 {
- "maj": 1798439667643,
- "calMaj": 1798439667643,
+ "maj": 1798442577810,
+ "calMaj": 1798442577810,
  "calendrier": [
   {
    "t": 1798657200000,
@@ -8,6 +8,12 @@
   }
  ],
  "actus": [
+  {
+   "title": "Bitcoin n'avait jamais connu ça : la difficulté de minage finit l'année en baisse",
+   "link": "https://cryptoast.fr/bitcoin-navait-jamais-connu-ca-la-difficulte-de-minage-finit-lannee-en-baisse/",
+   "date": 1798440936000,
+   "source": "Cryptoast"
+  },
   {
    "title": "Voici ce qui s’est passé aujourd’hui dans la crypto",
    "link": "https://cointelegraph.fr/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -125,7 +131,7 @@
  ],
  "marche": {
   "stables": {
-   "t": 1798439667643,
+   "t": 1798442577810,
    "total": 279100000000,
    "chg7": 0.0001,
    "chg30": -0.0079
