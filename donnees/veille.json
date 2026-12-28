@@ -1,6 +1,6 @@
 {
- "maj": 1798492725988,
- "calMaj": 1798492725988,
+ "maj": 1798499904808,
+ "calMaj": 1798499904808,
  "calendrier": [
   {
    "t": 1798657200000,
@@ -8,6 +8,18 @@
   }
  ],
  "actus": [
+  {
+   "title": "Voici ce qui s’est passé aujourd’hui dans la crypto",
+   "link": "https://cointelegraph.fr/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798495147000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "Bitget Wallet nie toute compromission après la découverte de faux outils d’agents IA",
+   "link": "https://cointelegraph.fr/news/bitget-wallet-denies-breach-discovery-fake-ai-agent-tools?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798492485000,
+   "source": "Cointelegraph"
+  },
   {
    "title": "Aave approuve jusqu’à 63 millions de dollars pour régler la dette liée à l’exploit de Kelp sur Ethereum",
    "link": "https://cointelegraph.fr/news/aave-approves-up-to-63m-settle-kelp-exploit-debt-ethereum?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -36,12 +48,6 @@
    "title": "Le Vietnam accorde à SCEX sa première licence de plateforme d’échange crypto",
    "link": "https://cointelegraph.fr/news/vietnam-first-crypto-exchange-license-scex?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "date": 1798465721000,
-   "source": "Cointelegraph"
-  },
-  {
-   "title": "Voici ce qui s’est passé aujourd’hui dans la crypto",
-   "link": "https://cointelegraph.fr/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798464605000,
    "source": "Cointelegraph"
   },
   {
@@ -105,12 +111,6 @@
    "source": "Cointelegraph"
   },
   {
-   "title": "La question à 10 milliards de dollars : où les cryptomonnaies sont-elles en sécurité après 2026 ?",
-   "link": "https://cointelegraph.fr/magazine/the-10b-question-where-crypto-safe-after-2026?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798394400000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "Le nombre de cyberincidents bancaires explose : Bitcoin peut-il servir de plan B ?",
    "link": "https://cryptoast.fr/90-cyberincidents-bancaires-2026-bitcoin-renforce/",
    "date": 1798369830000,
@@ -143,7 +143,7 @@
  ],
  "marche": {
   "stables": {
-   "t": 1798492725988,
+   "t": 1798499904808,
    "total": 279100000000,
    "chg7": 0.0001,
    "chg30": -0.0079
