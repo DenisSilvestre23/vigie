@@ -1,6 +1,6 @@
 {
- "maj": 1798535678064,
- "calMaj": 1798535678064,
+ "maj": 1798542805716,
+ "calMaj": 1798542805716,
  "calendrier": [
   {
    "t": 1798657200000,
@@ -8,6 +8,48 @@
   }
  ],
  "actus": [
+  {
+   "title": "Les plus grands gagnants et perdants du marché crypto en 2026",
+   "link": "https://cointelegraph.fr/magazine/cryptos-biggest-market-winners-losers-2026?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798542000000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "Poutine signe une loi imposant aux plateformes d’échange crypto de retenir les impôts des investisseurs",
+   "link": "https://cointelegraph.fr/news/putin-law-require-exchanges-withhold-taxes?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798540556000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "Wall Street bascule vers les actions tokenisées dès le premier semestre 2027",
+   "link": "https://cryptoast.fr/wall-street-actions-tokenisees-2027-nasdaq-morgan-stanley/",
+   "date": 1798539901000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Que s'est-il passé sur Bitcoin en 2026 ?",
+   "link": "https://cryptoast.fr/bitcoin-bilan-2026-etf-strategy-minage-quantique/",
+   "date": 1798538400000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "La banque nationale suisse publie une étude sur la monnaie quantique",
+   "link": "https://cryptoast.fr/banque-nationale-suisse-monnaie-quantique/",
+   "date": 1798538299000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Lido prévoit un vote de gouvernance en janvier pour la transition vers le staking post-quantique",
+   "link": "https://cointelegraph.fr/news/lido-january-vote-post-quantum-staking-transition?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798537338000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "Miner du Bitcoin sans se déclarer peut coûter 5 ans de prison en Russie",
+   "link": "https://cryptoast.fr/miner-du-bitcoin-sans-se-declarer-peut-couter-5-ans-de-prison-en-russie/",
+   "date": 1798536605000,
+   "source": "Cryptoast"
+  },
   {
    "title": "Les ETF Bitcoin prolongent leur reprise de Noël avec 449 millions de dollars d’entrées en 3 jours",
    "link": "https://cointelegraph.fr/markets/bitcoin-etf-inflow-streak-449-million-three-day?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -69,28 +111,10 @@
    "source": "Cointelegraph"
   },
   {
-   "title": "Le Royaume-Uni clarifie les cas d’application de la taxe de transfert de 0,5 % aux fonds tokenisés",
-   "link": "https://cointelegraph.fr/news/uk-tokenized-fund-tax-rules-05-transfer-tax?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798458991000,
-   "source": "Cointelegraph"
-  },
-  {
-   "title": "Nomura accepte de vendre sa filiale crypto Laser Digital à Marex",
-   "link": "https://cointelegraph.fr/news/nomura-sell-crypto-subsidiary-laser-digital-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798457987000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "Que s’est-il passé sur Solana cette année ?",
    "link": "https://cryptoast.fr/solana-sol-bilan-2026-tokenisation-records-post-quantique/",
    "date": 1798455008000,
    "source": "Cryptoast"
-  },
-  {
-   "title": "La frappe contre Cuba assombrit les perspectives du BTC à 50 000 $ : trois choses à savoir sur le Bitcoin cette semaine",
-   "link": "https://cointelegraph.fr/markets/cuba-strike-btc-price-three-things-bitcoin-this-week?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798454195000,
-   "source": "Cointelegraph"
   },
   {
    "title": "Bitcoin : la difficulté de minage perd 5,94 % et 2026 devrait finir en baisse, une première",
@@ -125,7 +149,7 @@
  ],
  "marche": {
   "stables": {
-   "t": 1798535678064,
+   "t": 1798542805716,
    "total": 278700000000,
    "chg7": -0.0006,
    "chg30": -0.0072
