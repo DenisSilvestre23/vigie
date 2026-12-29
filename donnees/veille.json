@@ -1,6 +1,6 @@
 {
- "maj": 1798549952057,
- "calMaj": 1798549952057,
+ "maj": 1798557098918,
+ "calMaj": 1798557098918,
  "calendrier": [
   {
    "t": 1798657200000,
@@ -8,6 +8,30 @@
   }
  ],
  "actus": [
+  {
+   "title": "Les stablecoins changent la perception de Wall Street à l’égard des blockchains : le co-PDG de Kraken",
+   "link": "https://cointelegraph.fr/magazine/stablecoins-wall-streets-thinking-blockchains-kraken-ceo?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798556400000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "Metaplanet investit dans la fintech japonaise Nudge et prévoit une carte de récompenses en Bitcoin",
+   "link": "https://cointelegraph.fr/news/metaplanet-invests-fintech-nudge-bitcoin-rewards-card?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798552005000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "Voici ce qui s’est passé aujourd’hui dans la crypto",
+   "link": "https://cointelegraph.fr/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798550908000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "La FTC sud-coréenne soutient le projet autorisant les plateformes crypto à recruter des teneurs de marché",
+   "link": "https://cointelegraph.fr/news/south-koreas-ftc-plan-crypto-exchanges-hire-market-makers?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798548706000,
+   "source": "Cointelegraph"
+  },
   {
    "title": "Votre plateforme crypto réclame votre numéro fiscal : que se passe-t-il si vous refusez ?",
    "link": "https://cryptoast.fr/plateforme-crypto-reclame-numero-fiscal-que-passe-si-refusez/",
@@ -93,30 +117,6 @@
    "source": "Cointelegraph"
   },
   {
-   "title": "Voici ce qui s’est passé aujourd’hui dans la crypto",
-   "link": "https://cointelegraph.fr/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798495147000,
-   "source": "Cointelegraph"
-  },
-  {
-   "title": "Bitget Wallet nie toute compromission après la découverte de faux outils d’agents IA",
-   "link": "https://cointelegraph.fr/news/bitget-wallet-denies-breach-discovery-fake-ai-agent-tools?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798492485000,
-   "source": "Cointelegraph"
-  },
-  {
-   "title": "Aave approuve jusqu’à 63 millions de dollars pour régler la dette liée à l’exploit de Kelp sur Ethereum",
-   "link": "https://cointelegraph.fr/news/aave-approves-up-to-63m-settle-kelp-exploit-debt-ethereum?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798491372000,
-   "source": "Cointelegraph"
-  },
-  {
-   "title": "L’or face à sa pire année depuis 2013, le Bitcoin se prépare à deux pertes annuelles consécutives",
-   "link": "https://cointelegraph.fr/news/gold-worst-year-since-2013-bitcoin-braces-back-to-back-annual-losses?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798485430000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "Ethereum teste sa défense post-quantique avec plus de 45 000 validateurs",
    "link": "https://cryptoast.fr/ethereum-test-post-quantique-validateurs/",
    "date": 1798480721000,
@@ -161,10 +161,10 @@
  ],
  "marche": {
   "stables": {
-   "t": 1798549952057,
+   "t": 1798557098918,
    "total": 278800000000,
-   "chg7": -0.0004,
-   "chg30": -0.007
+   "chg7": -0.0005,
+   "chg30": -0.0071
   }
  }
 }
