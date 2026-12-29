@@ -1,6 +1,6 @@
 {
- "maj": 1798542805716,
- "calMaj": 1798542805716,
+ "maj": 1798547627983,
+ "calMaj": 1798547627983,
  "calendrier": [
   {
    "t": 1798657200000,
@@ -8,6 +8,30 @@
   }
  ],
  "actus": [
+  {
+   "title": "Votre plateforme crypto réclame votre numéro fiscal : que se passe-t-il si vous refusez ?",
+   "link": "https://cryptoast.fr/plateforme-crypto-reclame-numero-fiscal-que-passe-si-refusez/",
+   "date": 1798546841000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Le Kazakhstan ajoute du Bitcoin miné à sa réserve de cryptomonnaies, affirme un ministre",
+   "link": "https://cointelegraph.fr/news/kazakhstan-mined-bitcoin-state-crypto-reserve?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798546314000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "L'USDT de Tether interdit aux États-Unis dès 2028 ?",
+   "link": "https://cryptoast.fr/usdt-tether-etats-unis-genius-act-juillet-2028/",
+   "date": 1798544520000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Les sorties de capitaux de Bitcoin atteignent un rythme « record » alors que la capitalisation réalisée recule de 6,6 %",
+   "link": "https://cointelegraph.fr/markets/bitcoin-record-capital-outflows-continue-realized-cap-contracts?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798542020000,
+   "source": "Cointelegraph"
+  },
   {
    "title": "Les plus grands gagnants et perdants du marché crypto en 2026",
    "link": "https://cointelegraph.fr/magazine/cryptos-biggest-market-winners-losers-2026?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -99,18 +123,6 @@
    "source": "Cryptoast"
   },
   {
-   "title": "Strategy suspend ses achats de Bitcoin et rachète pour 243 millions de dollars d’actions STRC",
-   "link": "https://cointelegraph.fr/news/strategy-skips-bitcoin-buy-243m-strc-repurchase?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798467423000,
-   "source": "Cointelegraph"
-  },
-  {
-   "title": "Le Vietnam accorde à SCEX sa première licence de plateforme d’échange crypto",
-   "link": "https://cointelegraph.fr/news/vietnam-first-crypto-exchange-license-scex?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798465721000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "Que s’est-il passé sur Solana cette année ?",
    "link": "https://cryptoast.fr/solana-sol-bilan-2026-tokenisation-records-post-quantique/",
    "date": 1798455008000,
@@ -149,9 +161,9 @@
  ],
  "marche": {
   "stables": {
-   "t": 1798542805716,
+   "t": 1798547627983,
    "total": 278700000000,
-   "chg7": -0.0006,
+   "chg7": -0.0005,
    "chg30": -0.0072
   }
  }
