@@ -1,6 +1,6 @@
 {
- "maj": 1798557098918,
- "calMaj": 1798557098918,
+ "maj": 1798564259464,
+ "calMaj": 1798564259464,
  "calendrier": [
   {
    "t": 1798657200000,
@@ -8,6 +8,18 @@
   }
  ],
  "actus": [
+  {
+   "title": "Kazakhstan : les mineurs de Bitcoin devront verser 10 % de leur production à l'État",
+   "link": "https://cryptoast.fr/kazakhstan-mineurs-bitcoin-10-pourcent-production-etat/",
+   "date": 1798564147000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Des vacances en Italie virent au cauchemar : un homme torturé pour lui extorquer 1,5 million d’euros en crypto",
+   "link": "https://cryptoast.fr/crypto-rapt-italie-toscane-allemande-arretee-15-millions-euros/",
+   "date": 1798564018000,
+   "source": "Cryptoast"
+  },
   {
    "title": "Les stablecoins changent la perception de Wall Street à l’égard des blockchains : le co-PDG de Kraken",
    "link": "https://cointelegraph.fr/magazine/stablecoins-wall-streets-thinking-blockchains-kraken-ceo?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -145,26 +157,14 @@
    "link": "https://cryptoast.fr/bitcoin-navait-jamais-connu-ca-la-difficulte-de-minage-finit-lannee-en-baisse/",
    "date": 1798440936000,
    "source": "Cryptoast"
-  },
-  {
-   "title": "Le nombre de cyberincidents bancaires explose : Bitcoin peut-il servir de plan B ?",
-   "link": "https://cryptoast.fr/90-cyberincidents-bancaires-2026-bitcoin-renforce/",
-   "date": 1798369830000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "Satoshi Nakamoto : ce que révèlent les premiers PDF du livre blanc de Bitcoin",
-   "link": "https://cryptoast.fr/satoshi-nakamoto-pdf-livre-blanc-bitcoin/",
-   "date": 1798366686000,
-   "source": "Cryptoast"
   }
  ],
  "marche": {
   "stables": {
-   "t": 1798557098918,
-   "total": 278800000000,
-   "chg7": -0.0005,
-   "chg30": -0.0071
+   "t": 1798564259464,
+   "total": 278700000000,
+   "chg7": -0.0006,
+   "chg30": -0.0072
   }
  }
 }
