@@ -1,6 +1,6 @@
 {
- "maj": 1798571403119,
- "calMaj": 1798571403119,
+ "maj": 1798578547073,
+ "calMaj": 1798578547073,
  "calendrier": [
   {
    "t": 1798657200000,
@@ -8,6 +8,12 @@
   }
  ],
  "actus": [
+  {
+   "title": "Ethereum va suspendre le slashing des attestateurs face aux préoccupations liées à la sécurité de l’IA",
+   "link": "https://cointelegraph.fr/news/ethereum-to-pause-attester-slashing-over-ai-security-concerns?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798576554000,
+   "source": "Cointelegraph"
+  },
   {
    "title": "Bitcoin dépasse pour la première fois le million de transactions en 24 heures",
    "link": "https://cryptoast.fr/bitcoin-record-million-transactions-24-heures-runes/",
@@ -135,12 +141,6 @@
    "source": "Cryptoast"
   },
   {
-   "title": "Les ETF Bitcoin prolongent leur reprise de Noël avec 449 millions de dollars d’entrées en 3 jours",
-   "link": "https://cointelegraph.fr/markets/bitcoin-etf-inflow-streak-449-million-three-day?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798532949000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "Ethereum teste sa défense post-quantique avec plus de 45 000 validateurs",
    "link": "https://cryptoast.fr/ethereum-test-post-quantique-validateurs/",
    "date": 1798480721000,
@@ -161,7 +161,7 @@
  ],
  "marche": {
   "stables": {
-   "t": 1798571403119,
+   "t": 1798578547073,
    "total": 278700000000,
    "chg7": -0.0006,
    "chg30": -0.0072
