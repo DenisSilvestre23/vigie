@@ -1,6 +1,6 @@
 {
- "maj": 1798499904808,
- "calMaj": 1798499904808,
+ "maj": 1798507049182,
+ "calMaj": 1798507049182,
  "calendrier": [
   {
    "t": 1798657200000,
@@ -8,6 +8,12 @@
   }
  ],
  "actus": [
+  {
+   "title": "Une proposition d’Aave vise à accélérer le débouclage de 477 millions de dollars de prêts garantis par de l’ETH",
+   "link": "https://cointelegraph.fr/news/aave-proposal-seeks-to-accelerate-477m-leveraged-eth-unwind?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798503645000,
+   "source": "Cointelegraph"
+  },
   {
    "title": "Voici ce qui s’est passé aujourd’hui dans la crypto",
    "link": "https://cointelegraph.fr/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -105,12 +111,6 @@
    "source": "Cointelegraph"
   },
   {
-   "title": "L’exploit de Coinbase à Noël et la hausse de Bitcoin : le digest du Hodler",
-   "link": "https://cointelegraph.fr/magazine/coinbases-christmas-exploit-bitcoins-santa-rally-hodlers-digest?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798422083000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "Le nombre de cyberincidents bancaires explose : Bitcoin peut-il servir de plan B ?",
    "link": "https://cryptoast.fr/90-cyberincidents-bancaires-2026-bitcoin-renforce/",
    "date": 1798369830000,
@@ -143,10 +143,10 @@
  ],
  "marche": {
   "stables": {
-   "t": 1798499904808,
-   "total": 279100000000,
-   "chg7": 0.0001,
-   "chg30": -0.0079
+   "t": 1798507049182,
+   "total": 278800000000,
+   "chg7": -0.0004,
+   "chg30": -0.007
   }
  }
 }
