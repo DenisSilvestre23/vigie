@@ -1,6 +1,6 @@
 {
- "maj": 1798578547073,
- "calMaj": 1798578547073,
+ "maj": 1798585688939,
+ "calMaj": 1798585688939,
  "calendrier": [
   {
    "t": 1798657200000,
@@ -8,6 +8,30 @@
   }
  ],
  "actus": [
+  {
+   "title": "Voici ce qui s’est passé aujourd’hui dans la crypto",
+   "link": "https://cointelegraph.fr/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798582786000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "L’année à 1 000 milliards de dollars de stablecoins de Polygon suit un virage vers les paiements",
+   "link": "https://cointelegraph.fr/news/polygons-1-trillion-stablecoin-year-follows-shift-toward-payments?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798582194000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "Le prêteur Solana Save va fermer après un exploit, invoquant les risques de sécurité liés à l’IA",
+   "link": "https://cointelegraph.fr/news/solana-lender-save-shut-down-exploit-ai-security-risks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798581585000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "Les liquidateurs de BitMart et son fondateur s’affrontent au sujet de transferts crypto non autorisés",
+   "link": "https://cointelegraph.fr/news/bitmart-linked-assets-moved-after-liquidators-flag-unauthorized-transfers?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798579513000,
+   "source": "Cointelegraph"
+  },
   {
    "title": "Ethereum va suspendre le slashing des attestateurs face aux préoccupations liées à la sécurité de l’IA",
    "link": "https://cointelegraph.fr/news/ethereum-to-pause-attester-slashing-over-ai-security-concerns?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -63,12 +87,6 @@
    "source": "Cointelegraph"
   },
   {
-   "title": "Voici ce qui s’est passé aujourd’hui dans la crypto",
-   "link": "https://cointelegraph.fr/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798550908000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "La FTC sud-coréenne soutient le projet autorisant les plateformes crypto à recruter des teneurs de marché",
    "link": "https://cointelegraph.fr/news/south-koreas-ftc-plan-crypto-exchanges-hire-market-makers?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "date": 1798548706000,
@@ -99,18 +117,6 @@
    "source": "Cointelegraph"
   },
   {
-   "title": "Les plus grands gagnants et perdants du marché crypto en 2026",
-   "link": "https://cointelegraph.fr/magazine/cryptos-biggest-market-winners-losers-2026?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798542000000,
-   "source": "Cointelegraph"
-  },
-  {
-   "title": "Poutine signe une loi imposant aux plateformes d’échange crypto de retenir les impôts des investisseurs",
-   "link": "https://cointelegraph.fr/news/putin-law-require-exchanges-withhold-taxes?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798540556000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "Wall Street bascule vers les actions tokenisées dès le premier semestre 2027",
    "link": "https://cryptoast.fr/wall-street-actions-tokenisees-2027-nasdaq-morgan-stanley/",
    "date": 1798539901000,
@@ -127,12 +133,6 @@
    "link": "https://cryptoast.fr/banque-nationale-suisse-monnaie-quantique/",
    "date": 1798538299000,
    "source": "Cryptoast"
-  },
-  {
-   "title": "Lido prévoit un vote de gouvernance en janvier pour la transition vers le staking post-quantique",
-   "link": "https://cointelegraph.fr/news/lido-january-vote-post-quantum-staking-transition?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798537338000,
-   "source": "Cointelegraph"
   },
   {
    "title": "Miner du Bitcoin sans se déclarer peut coûter 5 ans de prison en Russie",
@@ -161,10 +161,10 @@
  ],
  "marche": {
   "stables": {
-   "t": 1798578547073,
+   "t": 1798585688939,
    "total": 278700000000,
-   "chg7": -0.0006,
-   "chg30": -0.0072
+   "chg7": -0.0005,
+   "chg30": -0.0071
   }
  }
 }
