@@ -1,6 +1,6 @@
 {
- "maj": 1798564259464,
- "calMaj": 1798564259464,
+ "maj": 1798571403119,
+ "calMaj": 1798571403119,
  "calendrier": [
   {
    "t": 1798657200000,
@@ -8,6 +8,24 @@
   }
  ],
  "actus": [
+  {
+   "title": "Bitcoin dépasse pour la première fois le million de transactions en 24 heures",
+   "link": "https://cryptoast.fr/bitcoin-record-million-transactions-24-heures-runes/",
+   "date": 1798566582000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Crypto : faudra-t-il bientôt résister au quantique pour être listé sur un exchange ?",
+   "link": "https://cryptoast.fr/crypto-faudra-t-il-bientot-resister-au-quantique-pour-etre-liste-sur-un-exchange/",
+   "date": 1798566125000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "La plateforme d’échange crypto Brasil Bitcoin suspend ses activités après un piratage présumé de 6,7 millions de dollars",
+   "link": "https://cointelegraph.fr/news/crypto-exchange-brasil-bitcoin-halts-operations-after-suspected-67m-hack?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798566109000,
+   "source": "Cointelegraph"
+  },
   {
    "title": "Kazakhstan : les mineurs de Bitcoin devront verser 10 % de leur production à l'État",
    "link": "https://cryptoast.fr/kazakhstan-mineurs-bitcoin-10-pourcent-production-etat/",
@@ -19,6 +37,12 @@
    "link": "https://cryptoast.fr/crypto-rapt-italie-toscane-allemande-arretee-15-millions-euros/",
    "date": 1798564018000,
    "source": "Cryptoast"
+  },
+  {
+   "title": "Bitcoin fait face à un risque de baisse vers 45 000 $ alors que les rendements des bons du Trésor américain grimpent",
+   "link": "https://cointelegraph.fr/markets/bitcoin-faces-45k-downside-risk-us-treasury-yields-climb?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798563151000,
+   "source": "Cointelegraph"
   },
   {
    "title": "Les stablecoins changent la perception de Wall Street à l’égard des blockchains : le co-PDG de Kraken",
@@ -117,18 +141,6 @@
    "source": "Cointelegraph"
   },
   {
-   "title": "Le pirate informatique de Coinbase a commencé ses préparatifs 19 mois avant l’attaque : BitOK",
-   "link": "https://cointelegraph.fr/news/coinbase-hacker-probed-crypto-exchanges-for-19-months-before-attack?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798520250000,
-   "source": "Cointelegraph"
-  },
-  {
-   "title": "Une proposition d’Aave vise à accélérer le débouclage de 477 millions de dollars de prêts garantis par de l’ETH",
-   "link": "https://cointelegraph.fr/news/aave-proposal-seeks-to-accelerate-477m-leveraged-eth-unwind?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798503645000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "Ethereum teste sa défense post-quantique avec plus de 45 000 validateurs",
    "link": "https://cryptoast.fr/ethereum-test-post-quantique-validateurs/",
    "date": 1798480721000,
@@ -145,23 +157,11 @@
    "link": "https://journalducoin.com/actualites/bitcoin-difficulte-minage-baisse-2026-premiere/",
    "date": 1798453440000,
    "source": "Journal du Coin"
-  },
-  {
-   "title": "XRP : un anonyme veut détruire 24 milliards de $ de tokens de Ripple",
-   "link": "https://cryptoast.fr/xrp-un-anonyme-veut-detruire-24-milliards-de-de-tokens-de-ripple/",
-   "date": 1798448627000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "Bitcoin n'avait jamais connu ça : la difficulté de minage finit l'année en baisse",
-   "link": "https://cryptoast.fr/bitcoin-navait-jamais-connu-ca-la-difficulte-de-minage-finit-lannee-en-baisse/",
-   "date": 1798440936000,
-   "source": "Cryptoast"
   }
  ],
  "marche": {
   "stables": {
-   "t": 1798564259464,
+   "t": 1798571403119,
    "total": 278700000000,
    "chg7": -0.0006,
    "chg30": -0.0072
