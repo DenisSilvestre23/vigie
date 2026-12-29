@@ -1,6 +1,6 @@
 {
- "maj": 1798528520274,
- "calMaj": 1798528520274,
+ "maj": 1798535678064,
+ "calMaj": 1798535678064,
  "calendrier": [
   {
    "t": 1798657200000,
@@ -9,7 +9,13 @@
  ],
  "actus": [
   {
-   "title": "Le pirate de Coinbase a sondé des plateformes d’échange crypto pendant 19 mois avant l’attaque",
+   "title": "Les ETF Bitcoin prolongent leur reprise de Noël avec 449 millions de dollars d’entrées en 3 jours",
+   "link": "https://cointelegraph.fr/markets/bitcoin-etf-inflow-streak-449-million-three-day?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798532949000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "Le pirate informatique de Coinbase a commencé ses préparatifs 19 mois avant l’attaque : BitOK",
    "link": "https://cointelegraph.fr/news/coinbase-hacker-probed-crypto-exchanges-for-19-months-before-attack?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "date": 1798520250000,
    "source": "Cointelegraph"
@@ -99,12 +105,6 @@
    "source": "Cryptoast"
   },
   {
-   "title": "La Chine met en garde contre un malware de minage de cryptomonnaies visant les développeurs d’IA",
-   "link": "https://cointelegraph.fr/news/china-ai-malware-mine-30-cryptocurrencies?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798446825000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "Bitcoin n'avait jamais connu ça : la difficulté de minage finit l'année en baisse",
    "link": "https://cryptoast.fr/bitcoin-navait-jamais-connu-ca-la-difficulte-de-minage-finit-lannee-en-baisse/",
    "date": 1798440936000,
@@ -121,23 +121,11 @@
    "link": "https://cryptoast.fr/satoshi-nakamoto-pdf-livre-blanc-bitcoin/",
    "date": 1798366686000,
    "source": "Cryptoast"
-  },
-  {
-   "title": "Coinbase confirme un vol dans sa trésorerie après un bug, les fonds des clients sont épargnés",
-   "link": "https://journalducoin.com/actualites/coinbase-bug-depots-vol-tresorerie-fonds-clients/",
-   "date": 1798275451000,
-   "source": "Journal du Coin"
-  },
-  {
-   "title": "Coinbase victime d'un vol à Noël : plus de 80 millions de dollars auraient disparu",
-   "link": "https://cryptoast.fr/coinbase-vol-bug-depots-80-millions-dollars/",
-   "date": 1798273827000,
-   "source": "Cryptoast"
   }
  ],
  "marche": {
   "stables": {
-   "t": 1798528520274,
+   "t": 1798535678064,
    "total": 278700000000,
    "chg7": -0.0006,
    "chg30": -0.0072
