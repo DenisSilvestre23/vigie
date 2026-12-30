@@ -1,6 +1,6 @@
 {
- "maj": 1798607139318,
- "calMaj": 1798607139318,
+ "maj": 1798614281110,
+ "calMaj": 1798614281110,
  "calendrier": [
   {
    "t": 1798657200000,
@@ -8,6 +8,12 @@
   }
  ],
  "actus": [
+  {
+   "title": "Voici ce qui s’est passé aujourd’hui dans la crypto",
+   "link": "https://cointelegraph.fr/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798610400000,
+   "source": "Cointelegraph"
+  },
   {
    "title": "Coinbase confirme une perte de 87,5 millions de dollars liée à l’exploit du jour de Noël",
    "link": "https://cointelegraph.fr/news/coinbase-confirms-875m-loss-from-christmas-day-exploit?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -99,12 +105,6 @@
    "source": "Cointelegraph"
   },
   {
-   "title": "Metaplanet investit dans la fintech japonaise Nudge et prévoit une carte de récompenses en Bitcoin",
-   "link": "https://cointelegraph.fr/news/metaplanet-invests-fintech-nudge-bitcoin-rewards-card?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798552005000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "Votre plateforme crypto réclame votre numéro fiscal : que se passe-t-il si vous refusez ?",
    "link": "https://cryptoast.fr/plateforme-crypto-reclame-numero-fiscal-que-passe-si-refusez/",
    "date": 1798546841000,
@@ -161,7 +161,7 @@
  ],
  "marche": {
   "stables": {
-   "t": 1798607139318,
+   "t": 1798614281110,
    "total": 278700000000,
    "chg7": 0.0006,
    "chg30": -0.0061
