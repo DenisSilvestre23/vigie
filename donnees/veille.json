@@ -1,6 +1,6 @@
 {
- "maj": 1798621479430,
- "calMaj": 1798621479430,
+ "maj": 1798628618387,
+ "calMaj": 1798628618387,
  "calendrier": [
   {
    "t": 1798657200000,
@@ -8,6 +8,36 @@
   }
  ],
  "actus": [
+  {
+   "title": "Bittensor suspend sa blockchain après des transferts suspects, le wTAO chute de 77 %",
+   "link": "https://cryptoast.fr/bittensor-transferts-suspects-wtao-chute-77-pourcent/",
+   "date": 1798628509000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Trois façons dont les cryptomonnaies pourraient resserrer leurs liens avec Wall Street en 2027",
+   "link": "https://cointelegraph.fr/magazine/three-ways-crypto-deepen-ties-wall-street-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798628400000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "Les acheteurs de Bitcoin sur Coinbase et Binance au centre de l’attention alors qu’une percée au-dessus de 50 000 $ reste possible",
+   "link": "https://cointelegraph.fr/markets/bitcoin-buyers-coinbase-binance-focus-50k-breakout-in-play?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798626356000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "20 000 nouveaux bitcoins rattachés à Satoshi ?",
+   "link": "https://cryptoast.fr/bitcoin-satoshi-nakamoto-20000-btc-supplementaires-conor-grogan/",
+   "date": 1798626312000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Bittensor cesse de produire des blocs sur fond d’exploit crypto présumé",
+   "link": "https://cointelegraph.fr/news/bittensor-halts-block-production-suspected-12m-exploit?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798624866000,
+   "source": "Cointelegraph"
+  },
   {
    "title": "Ce que les utilisateurs crypto de l’UE doivent savoir sur l’échéance fiscale du 1er janvier",
    "link": "https://cointelegraph.fr/news/eu-crypto-user-jan-1-dac8-tax-deadline?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -63,18 +93,6 @@
    "source": "Cointelegraph"
   },
   {
-   "title": "Les liquidateurs de BitMart et son fondateur s’affrontent au sujet de transferts crypto non autorisés",
-   "link": "https://cointelegraph.fr/news/bitmart-linked-assets-moved-after-liquidators-flag-unauthorized-transfers?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798579513000,
-   "source": "Cointelegraph"
-  },
-  {
-   "title": "Ethereum va suspendre le slashing des attestateurs face aux préoccupations liées à la sécurité de l’IA",
-   "link": "https://cointelegraph.fr/news/ethereum-to-pause-attester-slashing-over-ai-security-concerns?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798576554000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "Bitcoin dépasse pour la première fois le million de transactions en 24 heures",
    "link": "https://cryptoast.fr/bitcoin-record-million-transactions-24-heures-runes/",
    "date": 1798566582000,
@@ -85,12 +103,6 @@
    "link": "https://cryptoast.fr/crypto-faudra-t-il-bientot-resister-au-quantique-pour-etre-liste-sur-un-exchange/",
    "date": 1798566125000,
    "source": "Cryptoast"
-  },
-  {
-   "title": "La plateforme d’échange crypto Brasil Bitcoin suspend ses activités après un piratage présumé de 6,7 millions de dollars",
-   "link": "https://cointelegraph.fr/news/crypto-exchange-brasil-bitcoin-halts-operations-after-suspected-67m-hack?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798566109000,
-   "source": "Cointelegraph"
   },
   {
    "title": "Kazakhstan : les mineurs de Bitcoin devront verser 10 % de leur production à l'État",
@@ -141,18 +153,6 @@
    "source": "Cryptoast"
   },
   {
-   "title": "Ethereum teste sa défense post-quantique avec plus de 45 000 validateurs",
-   "link": "https://cryptoast.fr/ethereum-test-post-quantique-validateurs/",
-   "date": 1798480721000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "Que s’est-il passé sur Solana cette année ?",
-   "link": "https://cryptoast.fr/solana-sol-bilan-2026-tokenisation-records-post-quantique/",
-   "date": 1798455008000,
-   "source": "Cryptoast"
-  },
-  {
    "title": "Bitcoin : la difficulté de minage perd 5,94 % et 2026 devrait finir en baisse, une première",
    "link": "https://journalducoin.com/actualites/bitcoin-difficulte-minage-baisse-2026-premiere/",
    "date": 1798453440000,
@@ -161,10 +161,10 @@
  ],
  "marche": {
   "stables": {
-   "t": 1798621479430,
+   "t": 1798628618387,
    "total": 278700000000,
-   "chg7": 0.0005,
-   "chg30": -0.0062
+   "chg7": 0.0006,
+   "chg30": -0.0061
   }
  }
 }
