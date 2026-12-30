@@ -1,6 +1,6 @@
 {
- "maj": 1798650072550,
- "calMaj": 1798650072550,
+ "maj": 1798657205236,
+ "calMaj": 1798657205236,
  "calendrier": [
   {
    "t": 1798657200000,
@@ -8,6 +8,12 @@
   }
  ],
  "actus": [
+  {
+   "title": "Pourquoi Coinbase pourrait avoir besoin d’une nouvelle chambre de compensation pour les contrats perpétuels sur Bitcoin",
+   "link": "https://cointelegraph.fr/news/why-coinbase-may-need-new-clearinghouse-bitcoin-perpetuals?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798647692000,
+   "source": "Cointelegraph"
+  },
   {
    "title": "Aurore Lalucq veut moins de collecte de données après avoir défendu l’inverse pour les cryptos",
    "link": "https://cryptoast.fr/aurore-lalucq-collecte-donnees-plateformes-crypto/",
@@ -111,12 +117,6 @@
    "source": "Cointelegraph"
   },
   {
-   "title": "21Shares va fermer neuf ETF crypto aux États-Unis en janvier",
-   "link": "https://cointelegraph.fr/news/21shares-to-shutter-9-us-crypto-etfs-in-january?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798585360000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "Bitcoin dépasse pour la première fois le million de transactions en 24 heures",
    "link": "https://cryptoast.fr/bitcoin-record-million-transactions-24-heures-runes/",
    "date": 1798566582000,
@@ -167,7 +167,7 @@
  ],
  "marche": {
   "stables": {
-   "t": 1798650072550,
+   "t": 1798657205236,
    "total": 278700000000,
    "chg7": 0.0006,
    "chg30": -0.0061
