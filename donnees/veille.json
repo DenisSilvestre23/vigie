@@ -1,6 +1,6 @@
 {
- "maj": 1798592834073,
- "calMaj": 1798592834073,
+ "maj": 1798598508345,
+ "calMaj": 1798598508345,
  "calendrier": [
   {
    "t": 1798657200000,
@@ -8,6 +8,12 @@
   }
  ],
  "actus": [
+  {
+   "title": "Le PDG de l’IA chez Microsoft appelle à une « interdiction pure et simple » des agents d’IA autonomes financièrement",
+   "link": "https://cointelegraph.fr/news/microsoft-ai-ceo-calls-for-outright-ban-on-self-sustaining-ai-agents?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798595658000,
+   "source": "Cointelegraph"
+  },
   {
    "title": "21Shares va fermer neuf ETF crypto aux États-Unis en janvier",
    "link": "https://cointelegraph.fr/news/21shares-to-shutter-9-us-crypto-etfs-in-january?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -99,12 +105,6 @@
    "source": "Cointelegraph"
   },
   {
-   "title": "La FTC sud-coréenne soutient le projet autorisant les plateformes crypto à recruter des teneurs de marché",
-   "link": "https://cointelegraph.fr/news/south-koreas-ftc-plan-crypto-exchanges-hire-market-makers?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798548706000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "Votre plateforme crypto réclame votre numéro fiscal : que se passe-t-il si vous refusez ?",
    "link": "https://cryptoast.fr/plateforme-crypto-reclame-numero-fiscal-que-passe-si-refusez/",
    "date": 1798546841000,
@@ -161,10 +161,10 @@
  ],
  "marche": {
   "stables": {
-   "t": 1798592834073,
+   "t": 1798598508345,
    "total": 278700000000,
    "chg7": 0.0006,
-   "chg30": -0.0062
+   "chg30": -0.0061
   }
  }
 }
