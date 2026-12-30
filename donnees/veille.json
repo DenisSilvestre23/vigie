@@ -1,6 +1,6 @@
 {
- "maj": 1798631596233,
- "calMaj": 1798631596233,
+ "maj": 1798635782474,
+ "calMaj": 1798635782474,
  "calendrier": [
   {
    "t": 1798657200000,
@@ -9,10 +9,22 @@
  ],
  "actus": [
   {
+   "title": "Bitcoin : un détenteur ouvre 103 pièces physiques Casascius estimées à 50 millions de dollars",
+   "link": "https://cryptoast.fr/bitcoin-detenteur-ouvre-103-pieces-physiques-casascius-estimees-50-millions-dollars/",
+   "date": 1798632958000,
+   "source": "Cryptoast"
+  },
+  {
    "title": "Les 6 conseils pour se préparer à une cyberattaque majeure",
    "link": "https://cryptoast.fr/cyberattaque-majeure-conseils-preparation/",
    "date": 1798631529000,
    "source": "Cryptoast"
+  },
+  {
+   "title": "Un cadre de Coinbase attribue 1 milliard de dollars supplémentaires en Bitcoin à Satoshi Nakamoto",
+   "link": "https://cointelegraph.fr/news/satoshi-nakamoto-extra-20800-bitcoin?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798631063000,
+   "source": "Cointelegraph"
   },
   {
    "title": "Bittensor suspend sa blockchain après des transferts suspects, le wTAO chute de 77 %",
@@ -93,12 +105,6 @@
    "source": "Cointelegraph"
   },
   {
-   "title": "Le prêteur Solana Save va fermer après un exploit, invoquant les risques de sécurité liés à l’IA",
-   "link": "https://cointelegraph.fr/news/solana-lender-save-shut-down-exploit-ai-security-risks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798581585000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "Bitcoin dépasse pour la première fois le million de transactions en 24 heures",
    "link": "https://cryptoast.fr/bitcoin-record-million-transactions-24-heures-runes/",
    "date": 1798566582000,
@@ -147,12 +153,6 @@
    "source": "Cryptoast"
   },
   {
-   "title": "La banque nationale suisse publie une étude sur la monnaie quantique",
-   "link": "https://cryptoast.fr/banque-nationale-suisse-monnaie-quantique/",
-   "date": 1798538299000,
-   "source": "Cryptoast"
-  },
-  {
    "title": "Bitcoin : la difficulté de minage perd 5,94 % et 2026 devrait finir en baisse, une première",
    "link": "https://journalducoin.com/actualites/bitcoin-difficulte-minage-baisse-2026-premiere/",
    "date": 1798453440000,
@@ -161,7 +161,7 @@
  ],
  "marche": {
   "stables": {
-   "t": 1798631596233,
+   "t": 1798635782474,
    "total": 278700000000,
    "chg7": 0.0006,
    "chg30": -0.0061
