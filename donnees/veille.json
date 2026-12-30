@@ -1,6 +1,6 @@
 {
- "maj": 1798600007511,
- "calMaj": 1798600007511,
+ "maj": 1798607139318,
+ "calMaj": 1798607139318,
  "calendrier": [
   {
    "t": 1798657200000,
@@ -8,6 +8,12 @@
   }
  ],
  "actus": [
+  {
+   "title": "Coinbase confirme une perte de 87,5 millions de dollars liée à l’exploit du jour de Noël",
+   "link": "https://cointelegraph.fr/news/coinbase-confirms-875m-loss-from-christmas-day-exploit?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798603096000,
+   "source": "Cointelegraph"
+  },
   {
    "title": "Le PDG de l’IA chez Microsoft appelle à une « interdiction pure et simple » des agents d’IA autonomes financièrement",
    "link": "https://cointelegraph.fr/news/microsoft-ai-ceo-calls-for-outright-ban-on-self-sustaining-ai-agents?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -18,12 +24,6 @@
    "title": "21Shares va fermer neuf ETF crypto aux États-Unis en janvier",
    "link": "https://cointelegraph.fr/news/21shares-to-shutter-9-us-crypto-etfs-in-january?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "date": 1798585360000,
-   "source": "Cointelegraph"
-  },
-  {
-   "title": "Voici ce qui s’est passé aujourd’hui dans la crypto",
-   "link": "https://cointelegraph.fr/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798582786000,
    "source": "Cointelegraph"
   },
   {
@@ -161,10 +161,10 @@
  ],
  "marche": {
   "stables": {
-   "t": 1798600007511,
+   "t": 1798607139318,
    "total": 278700000000,
-   "chg7": 0.0005,
-   "chg30": -0.0062
+   "chg7": 0.0006,
+   "chg30": -0.0061
   }
  }
 }
