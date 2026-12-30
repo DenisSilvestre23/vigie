@@ -1,6 +1,6 @@
 {
- "maj": 1798657205236,
- "calMaj": 1798657205236,
+ "maj": 1798659132885,
+ "calMaj": 1798659132885,
  "calendrier": [
   {
    "t": 1798657200000,
@@ -8,6 +8,12 @@
   }
  ],
  "actus": [
+  {
+   "title": "Un chercheur d’Ethereum affirme une avancée de l’IA qui pourrait affaiblir la sécurité des portefeuilles crypto",
+   "link": "https://cointelegraph.fr/news/ethereum-foundation-researcher-claims-unverified-advance-in-elliptic-curve-cryptography?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798657785000,
+   "source": "Cointelegraph"
+  },
   {
    "title": "Pourquoi Coinbase pourrait avoir besoin d’une nouvelle chambre de compensation pour les contrats perpétuels sur Bitcoin",
    "link": "https://cointelegraph.fr/news/why-coinbase-may-need-new-clearinghouse-bitcoin-perpetuals?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -111,12 +117,6 @@
    "source": "Cointelegraph"
   },
   {
-   "title": "Le PDG de l’IA chez Microsoft appelle à une « interdiction pure et simple » des agents d’IA autonomes financièrement",
-   "link": "https://cointelegraph.fr/news/microsoft-ai-ceo-calls-for-outright-ban-on-self-sustaining-ai-agents?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798595658000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "Bitcoin dépasse pour la première fois le million de transactions en 24 heures",
    "link": "https://cryptoast.fr/bitcoin-record-million-transactions-24-heures-runes/",
    "date": 1798566582000,
@@ -167,7 +167,7 @@
  ],
  "marche": {
   "stables": {
-   "t": 1798657205236,
+   "t": 1798659132885,
    "total": 278700000000,
    "chg7": 0.0006,
    "chg30": -0.0061
