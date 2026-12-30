@@ -1,6 +1,6 @@
 {
- "maj": 1798664360321,
- "calMaj": 1798664360321,
+ "maj": 1798671497818,
+ "calMaj": 1798671497818,
  "calendrier": [
   {
    "t": 1798657200000,
@@ -8,6 +8,24 @@
   }
  ],
  "actus": [
+  {
+   "title": "Voici ce qui s’est passé aujourd’hui dans la crypto",
+   "link": "https://cointelegraph.fr/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798669194000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "Trump signe une loi interdisant les paris sur la guerre et la mort sur les marchés de prédiction américains : rapport",
+   "link": "https://cointelegraph.fr/news/trump-signs-law-banning-war-death-bets-on-us-prediction-markets-report?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798668687000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "Krach crypto : 2 500 milliards de dollars évaporés depuis le sommet d’octobre 2025",
+   "link": "https://cryptoast.fr/krach-crypto-2500-milliards-perdus-depuis-sommet-bitcoin/",
+   "date": 1798666246000,
+   "source": "Cryptoast"
+  },
   {
    "title": "New York remanie ses règles sur les stablecoins avant l’entrée en vigueur du GENIUS Act",
    "link": "https://cointelegraph.fr/news/new-york-overhauls-stablecoin-rules-genius-act-rollout?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -36,12 +54,6 @@
    "title": "Le cofondateur de Zcash vise des preuves de confidentialité résistantes à l’informatique quantique en quelques semaines",
    "link": "https://cointelegraph.fr/news/zcash-co-founder-quantum-proof-private-transactions-weeks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "date": 1798638537000,
-   "source": "Cointelegraph"
-  },
-  {
-   "title": "Voici ce qui s’est passé aujourd’hui dans la crypto",
-   "link": "https://cointelegraph.fr/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798636830000,
    "source": "Cointelegraph"
   },
   {
@@ -111,12 +123,6 @@
    "source": "Cointelegraph"
   },
   {
-   "title": "La Corée du Sud bloque l’offre de Naver Financial visant Dunamu, l’opérateur d’Upbit",
-   "link": "https://cointelegraph.fr/news/south-koreas-ftc-blocks-naver-acquisition-upbit-dunamu?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798616657000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "Bitcoin dépasse pour la première fois le million de transactions en 24 heures",
    "link": "https://cryptoast.fr/bitcoin-record-million-transactions-24-heures-runes/",
    "date": 1798566582000,
@@ -153,12 +159,6 @@
    "source": "Cryptoast"
   },
   {
-   "title": "Wall Street bascule vers les actions tokenisées dès le premier semestre 2027",
-   "link": "https://cryptoast.fr/wall-street-actions-tokenisees-2027-nasdaq-morgan-stanley/",
-   "date": 1798539901000,
-   "source": "Cryptoast"
-  },
-  {
    "title": "Bitcoin : la difficulté de minage perd 5,94 % et 2026 devrait finir en baisse, une première",
    "link": "https://journalducoin.com/actualites/bitcoin-difficulte-minage-baisse-2026-premiere/",
    "date": 1798453440000,
@@ -167,7 +167,7 @@
  ],
  "marche": {
   "stables": {
-   "t": 1798664360321,
+   "t": 1798671497818,
    "total": 278700000000,
    "chg7": 0.0006,
    "chg30": -0.0061
