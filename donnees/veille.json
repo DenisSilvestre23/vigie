@@ -1,6 +1,6 @@
 {
- "maj": 1798628618387,
- "calMaj": 1798628618387,
+ "maj": 1798631596233,
+ "calMaj": 1798631596233,
  "calendrier": [
   {
    "t": 1798657200000,
@@ -8,6 +8,12 @@
   }
  ],
  "actus": [
+  {
+   "title": "Les 6 conseils pour se préparer à une cyberattaque majeure",
+   "link": "https://cryptoast.fr/cyberattaque-majeure-conseils-preparation/",
+   "date": 1798631529000,
+   "source": "Cryptoast"
+  },
   {
    "title": "Bittensor suspend sa blockchain après des transferts suspects, le wTAO chute de 77 %",
    "link": "https://cryptoast.fr/bittensor-transferts-suspects-wtao-chute-77-pourcent/",
@@ -147,12 +153,6 @@
    "source": "Cryptoast"
   },
   {
-   "title": "Miner du Bitcoin sans se déclarer peut coûter 5 ans de prison en Russie",
-   "link": "https://cryptoast.fr/miner-du-bitcoin-sans-se-declarer-peut-couter-5-ans-de-prison-en-russie/",
-   "date": 1798536605000,
-   "source": "Cryptoast"
-  },
-  {
    "title": "Bitcoin : la difficulté de minage perd 5,94 % et 2026 devrait finir en baisse, une première",
    "link": "https://journalducoin.com/actualites/bitcoin-difficulte-minage-baisse-2026-premiere/",
    "date": 1798453440000,
@@ -161,7 +161,7 @@
  ],
  "marche": {
   "stables": {
-   "t": 1798628618387,
+   "t": 1798631596233,
    "total": 278700000000,
    "chg7": 0.0006,
    "chg30": -0.0061
