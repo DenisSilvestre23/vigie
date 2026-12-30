@@ -1,6 +1,6 @@
 {
- "maj": 1798635782474,
- "calMaj": 1798635782474,
+ "maj": 1798642910835,
+ "calMaj": 1798642910835,
  "calendrier": [
   {
    "t": 1798657200000,
@@ -8,6 +8,36 @@
   }
  ],
  "actus": [
+  {
+   "title": "Aurore Lalucq veut moins de collecte de données après avoir défendu l’inverse pour les cryptos",
+   "link": "https://cryptoast.fr/aurore-lalucq-collecte-donnees-plateformes-crypto/",
+   "date": 1798641169000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Le cofondateur de Zcash vise des preuves de confidentialité résistantes à l’informatique quantique en quelques semaines",
+   "link": "https://cointelegraph.fr/news/zcash-co-founder-quantum-proof-private-transactions-weeks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798638537000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "Voici ce qui s’est passé aujourd’hui dans la crypto",
+   "link": "https://cointelegraph.fr/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798636830000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "Un juge américain suspend les approbations de contrats perpétuels sur actions de Coinbase et Kalshi",
+   "link": "https://cointelegraph.fr/news/us-judge-cftc-stock-perpetual-coinbase-bitnomial-kalshi?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798636072000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "Initia ferme sa blockchain après trois piratages et transfère son jeton INIT sur Ethereum",
+   "link": "https://journalducoin.com/actualites/initia-ferme-blockchain-trois-piratages-init-ethereum/",
+   "date": 1798634400000,
+   "source": "Journal du Coin"
+  },
   {
    "title": "Bitcoin : un détenteur ouvre 103 pièces physiques Casascius estimées à 50 millions de dollars",
    "link": "https://cryptoast.fr/bitcoin-detenteur-ouvre-103-pieces-physiques-casascius-estimees-50-millions-dollars/",
@@ -69,12 +99,6 @@
    "source": "Cointelegraph"
   },
   {
-   "title": "Voici ce qui s’est passé aujourd’hui dans la crypto",
-   "link": "https://cointelegraph.fr/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798610400000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "Coinbase confirme une perte de 87,5 millions de dollars liée à l’exploit du jour de Noël",
    "link": "https://cointelegraph.fr/news/coinbase-confirms-875m-loss-from-christmas-day-exploit?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "date": 1798603096000,
@@ -90,18 +114,6 @@
    "title": "21Shares va fermer neuf ETF crypto aux États-Unis en janvier",
    "link": "https://cointelegraph.fr/news/21shares-to-shutter-9-us-crypto-etfs-in-january?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "date": 1798585360000,
-   "source": "Cointelegraph"
-  },
-  {
-   "title": "Strategy ajoute 2 500 BTC, mais ses avoirs en Bitcoin par action chutent de 5 %",
-   "link": "https://cointelegraph.fr/news/strategy-bought-2500-bitcoin-but-btc-per-share-fell-5?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798582363000,
-   "source": "Cointelegraph"
-  },
-  {
-   "title": "L’année à 1 000 milliards de dollars de stablecoins de Polygon suit un virage vers les paiements",
-   "link": "https://cointelegraph.fr/news/polygons-1-trillion-stablecoin-year-follows-shift-toward-payments?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798582194000,
    "source": "Cointelegraph"
   },
   {
@@ -147,12 +159,6 @@
    "source": "Cryptoast"
   },
   {
-   "title": "Que s'est-il passé sur Bitcoin en 2026 ?",
-   "link": "https://cryptoast.fr/bitcoin-bilan-2026-etf-strategy-minage-quantique/",
-   "date": 1798538400000,
-   "source": "Cryptoast"
-  },
-  {
    "title": "Bitcoin : la difficulté de minage perd 5,94 % et 2026 devrait finir en baisse, une première",
    "link": "https://journalducoin.com/actualites/bitcoin-difficulte-minage-baisse-2026-premiere/",
    "date": 1798453440000,
@@ -161,10 +167,10 @@
  ],
  "marche": {
   "stables": {
-   "t": 1798635782474,
+   "t": 1798642910835,
    "total": 278700000000,
    "chg7": 0.0006,
-   "chg30": -0.0061
+   "chg30": -0.0062
   }
  }
 }
