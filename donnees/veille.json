@@ -1,6 +1,6 @@
 {
- "maj": 1798585688939,
- "calMaj": 1798585688939,
+ "maj": 1798592834073,
+ "calMaj": 1798592834073,
  "calendrier": [
   {
    "t": 1798657200000,
@@ -9,9 +9,21 @@
  ],
  "actus": [
   {
+   "title": "21Shares va fermer neuf ETF crypto aux États-Unis en janvier",
+   "link": "https://cointelegraph.fr/news/21shares-to-shutter-9-us-crypto-etfs-in-january?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798585360000,
+   "source": "Cointelegraph"
+  },
+  {
    "title": "Voici ce qui s’est passé aujourd’hui dans la crypto",
    "link": "https://cointelegraph.fr/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "date": 1798582786000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "Strategy ajoute 2 500 BTC, mais ses avoirs en Bitcoin par action chutent de 5 %",
+   "link": "https://cointelegraph.fr/news/strategy-bought-2500-bitcoin-but-btc-per-share-fell-5?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798582363000,
    "source": "Cointelegraph"
   },
   {
@@ -99,22 +111,10 @@
    "source": "Cryptoast"
   },
   {
-   "title": "Le Kazakhstan ajoute du Bitcoin miné à sa réserve de cryptomonnaies, affirme un ministre",
-   "link": "https://cointelegraph.fr/news/kazakhstan-mined-bitcoin-state-crypto-reserve?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798546314000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "L'USDT de Tether interdit aux États-Unis dès 2028 ?",
    "link": "https://cryptoast.fr/usdt-tether-etats-unis-genius-act-juillet-2028/",
    "date": 1798544520000,
    "source": "Cryptoast"
-  },
-  {
-   "title": "Les sorties de capitaux de Bitcoin atteignent un rythme « record » alors que la capitalisation réalisée recule de 6,6 %",
-   "link": "https://cointelegraph.fr/markets/bitcoin-record-capital-outflows-continue-realized-cap-contracts?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798542020000,
-   "source": "Cointelegraph"
   },
   {
    "title": "Wall Street bascule vers les actions tokenisées dès le premier semestre 2027",
@@ -161,10 +161,10 @@
  ],
  "marche": {
   "stables": {
-   "t": 1798585688939,
+   "t": 1798592834073,
    "total": 278700000000,
-   "chg7": -0.0005,
-   "chg30": -0.0071
+   "chg7": 0.0006,
+   "chg30": -0.0062
   }
  }
 }
