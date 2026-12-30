@@ -1,6 +1,6 @@
 {
- "maj": 1798614281110,
- "calMaj": 1798614281110,
+ "maj": 1798621479430,
+ "calMaj": 1798621479430,
  "calendrier": [
   {
    "t": 1798657200000,
@@ -8,6 +8,18 @@
   }
  ],
  "actus": [
+  {
+   "title": "Ce que les utilisateurs crypto de l’UE doivent savoir sur l’échéance fiscale du 1er janvier",
+   "link": "https://cointelegraph.fr/news/eu-crypto-user-jan-1-dac8-tax-deadline?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798618175000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "La Corée du Sud bloque l’offre de Naver Financial visant Dunamu, l’opérateur d’Upbit",
+   "link": "https://cointelegraph.fr/news/south-koreas-ftc-blocks-naver-acquisition-upbit-dunamu?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798616657000,
+   "source": "Cointelegraph"
+  },
   {
    "title": "Voici ce qui s’est passé aujourd’hui dans la crypto",
    "link": "https://cointelegraph.fr/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -93,18 +105,6 @@
    "source": "Cryptoast"
   },
   {
-   "title": "Bitcoin fait face à un risque de baisse vers 45 000 $ alors que les rendements des bons du Trésor américain grimpent",
-   "link": "https://cointelegraph.fr/markets/bitcoin-faces-45k-downside-risk-us-treasury-yields-climb?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798563151000,
-   "source": "Cointelegraph"
-  },
-  {
-   "title": "Les stablecoins changent la perception de Wall Street à l’égard des blockchains : le co-PDG de Kraken",
-   "link": "https://cointelegraph.fr/magazine/stablecoins-wall-streets-thinking-blockchains-kraken-ceo?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798556400000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "Votre plateforme crypto réclame votre numéro fiscal : que se passe-t-il si vous refusez ?",
    "link": "https://cryptoast.fr/plateforme-crypto-reclame-numero-fiscal-que-passe-si-refusez/",
    "date": 1798546841000,
@@ -161,10 +161,10 @@
  ],
  "marche": {
   "stables": {
-   "t": 1798614281110,
+   "t": 1798621479430,
    "total": 278700000000,
-   "chg7": 0.0006,
-   "chg30": -0.0061
+   "chg7": 0.0005,
+   "chg30": -0.0062
   }
  }
 }
