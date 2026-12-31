@@ -1,6 +1,6 @@
 {
- "maj": 1798693035658,
- "calMaj": 1798693035658,
+ "maj": 1798700188111,
+ "calMaj": 1798700188111,
  "calendrier": [
   {
    "t": 1798657200000,
@@ -8,6 +8,18 @@
   }
  ],
  "actus": [
+  {
+   "title": "Voici ce qui s’est passé aujourd’hui dans la crypto",
+   "link": "https://cointelegraph.fr/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798696800000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "Le développeur de Bitcoin maintient son soutien au compromis Waystone malgré l’avertissement de la NSA",
+   "link": "https://cointelegraph.fr/news/bitcoin-dev-stands-by-waystone-compromise-despite-nsa-warning?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798693747000,
+   "source": "Cointelegraph"
+  },
   {
    "title": "Le Bitcoin dépasse brièvement 51 000 $ alors que 350 millions de dollars de positions vendeuses sur le BTC sont liquidés",
    "link": "https://cointelegraph.fr/markets/bitcoin-briefly-tops-51k-as-350m-in-btc-shorts-liquidated?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -18,12 +30,6 @@
    "title": "La NSA désigne les algorithmes cryptographiques menacés par les progrès de l’IA",
    "link": "https://cointelegraph.fr/news/us-agencies-identify-cryptography-at-risk-from-ai-advances?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "date": 1798673218000,
-   "source": "Cointelegraph"
-  },
-  {
-   "title": "Voici ce qui s’est passé aujourd’hui dans la crypto",
-   "link": "https://cointelegraph.fr/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798669194000,
    "source": "Cointelegraph"
   },
   {
@@ -111,12 +117,6 @@
    "source": "Cointelegraph"
   },
   {
-   "title": "Les acheteurs de Bitcoin sur Coinbase et Binance au centre de l’attention alors qu’une percée au-dessus de 50 000 $ reste possible",
-   "link": "https://cointelegraph.fr/markets/bitcoin-buyers-coinbase-binance-focus-50k-breakout-in-play?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798626356000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "20 000 nouveaux bitcoins rattachés à Satoshi ?",
    "link": "https://cryptoast.fr/bitcoin-satoshi-nakamoto-20000-btc-supplementaires-conor-grogan/",
    "date": 1798626312000,
@@ -167,10 +167,10 @@
  ],
  "marche": {
   "stables": {
-   "t": 1798693035658,
+   "t": 1798700188111,
    "total": 278700000000,
-   "chg7": 0.0016,
-   "chg30": -0.0025
+   "chg7": 0.0015,
+   "chg30": -0.0026
   }
  }
 }
