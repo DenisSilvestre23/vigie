@@ -1,6 +1,6 @@
 {
- "maj": 1798709197989,
- "calMaj": 1798709197989,
+ "maj": 1798714571596,
+ "calMaj": 1798714571596,
  "calendrier": [
   {
    "t": 1798657200000,
@@ -157,17 +157,11 @@
    "link": "https://cryptoast.fr/plateforme-crypto-reclame-numero-fiscal-que-passe-si-refusez/",
    "date": 1798546841000,
    "source": "Cryptoast"
-  },
-  {
-   "title": "Bitcoin : la difficulté de minage perd 5,94 % et 2026 devrait finir en baisse, une première",
-   "link": "https://journalducoin.com/actualites/bitcoin-difficulte-minage-baisse-2026-premiere/",
-   "date": 1798453440000,
-   "source": "Journal du Coin"
   }
  ],
  "marche": {
   "stables": {
-   "t": 1798709197989,
+   "t": 1798714571596,
    "total": 278600000000,
    "chg7": 0.0016,
    "chg30": -0.0026
