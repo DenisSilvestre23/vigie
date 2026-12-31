@@ -1,6 +1,6 @@
 {
- "maj": 1798739676391,
- "calMaj": 1798739676391,
+ "maj": 1798743322442,
+ "calMaj": 1798743322442,
  "calendrier": [
   {
    "t": 1798657200000,
@@ -8,6 +8,12 @@
   }
  ],
  "actus": [
+  {
+   "title": "Les résolutions du Nouvel An de la crypto : ce que les dirigeants du secteur veulent voir en 2027",
+   "link": "https://cointelegraph.fr/magazine/cryptos-new-years-resolutions-what-industry-leaders-want-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798740000000,
+   "source": "Cointelegraph"
+  },
   {
    "title": "Un chercheur d’Ethereum exhorte les utilisateurs des protocoles de confidentialité à retirer leurs fonds et avertit que 500 millions de dollars sont à risque",
    "link": "https://cointelegraph.fr/news/ethereum-researcher-urges-privacy-protocol-withdrawals-warns-500m-at-risk?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -93,12 +99,6 @@
    "source": "Cointelegraph"
   },
   {
-   "title": "Un chercheur d’Ethereum affirme une avancée de l’IA qui pourrait affaiblir la sécurité des portefeuilles crypto",
-   "link": "https://cointelegraph.fr/news/ethereum-foundation-researcher-claims-unverified-advance-in-elliptic-curve-cryptography?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798657785000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "Aurore Lalucq veut moins de collecte de données après avoir défendu l’inverse pour les cryptos",
    "link": "https://cryptoast.fr/aurore-lalucq-collecte-donnees-plateformes-crypto/",
    "date": 1798641169000,
@@ -161,7 +161,7 @@
  ],
  "marche": {
   "stables": {
-   "t": 1798739676391,
+   "t": 1798743322442,
    "total": 278600000000,
    "chg7": 0.0015,
    "chg30": -0.0027
