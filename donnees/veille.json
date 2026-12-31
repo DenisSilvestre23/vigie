@@ -1,6 +1,6 @@
 {
- "maj": 1798685836440,
- "calMaj": 1798685836440,
+ "maj": 1798693035658,
+ "calMaj": 1798693035658,
  "calendrier": [
   {
    "t": 1798657200000,
@@ -15,7 +15,7 @@
    "source": "Cointelegraph"
   },
   {
-   "title": "Des agences américaines identifient les algorithmes cryptographiques menacés par les progrès de l’IA",
+   "title": "La NSA désigne les algorithmes cryptographiques menacés par les progrès de l’IA",
    "link": "https://cointelegraph.fr/news/us-agencies-identify-cryptography-at-risk-from-ai-advances?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "date": 1798673218000,
    "source": "Cointelegraph"
@@ -167,7 +167,7 @@
  ],
  "marche": {
   "stables": {
-   "t": 1798685836440,
+   "t": 1798693035658,
    "total": 278700000000,
    "chg7": 0.0016,
    "chg30": -0.0025
