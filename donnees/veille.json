@@ -1,6 +1,6 @@
 {
- "maj": 1798700188111,
- "calMaj": 1798700188111,
+ "maj": 1798707375810,
+ "calMaj": 1798707375810,
  "calendrier": [
   {
    "t": 1798657200000,
@@ -8,6 +8,12 @@
   }
  ],
  "actus": [
+  {
+   "title": "Le bitcoin repasse au-dessus de 51 000 dollars et fait payer les vendeurs à découvert",
+   "link": "https://cryptoast.fr/bitcoin-51000-dollars-liquidations-vendeurs-decouvert/",
+   "date": 1798705007000,
+   "source": "Cryptoast"
+  },
   {
    "title": "Voici ce qui s’est passé aujourd’hui dans la crypto",
    "link": "https://cointelegraph.fr/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -153,12 +159,6 @@
    "source": "Cryptoast"
   },
   {
-   "title": "L'USDT de Tether interdit aux États-Unis dès 2028 ?",
-   "link": "https://cryptoast.fr/usdt-tether-etats-unis-genius-act-juillet-2028/",
-   "date": 1798544520000,
-   "source": "Cryptoast"
-  },
-  {
    "title": "Bitcoin : la difficulté de minage perd 5,94 % et 2026 devrait finir en baisse, une première",
    "link": "https://journalducoin.com/actualites/bitcoin-difficulte-minage-baisse-2026-premiere/",
    "date": 1798453440000,
@@ -167,10 +167,10 @@
  ],
  "marche": {
   "stables": {
-   "t": 1798700188111,
-   "total": 278700000000,
-   "chg7": 0.0015,
-   "chg30": -0.0026
+   "t": 1798707375810,
+   "total": 278600000000,
+   "chg7": 0.0016,
+   "chg30": -0.0027
   }
  }
 }
