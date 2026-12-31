@@ -1,6 +1,6 @@
 {
- "maj": 1798721772209,
- "calMaj": 1798721772209,
+ "maj": 1798728964902,
+ "calMaj": 1798728964902,
  "calendrier": [
   {
    "t": 1798657200000,
@@ -8,6 +8,24 @@
   }
  ],
  "actus": [
+  {
+   "title": "Voici ce qui s’est passé aujourd’hui dans la crypto",
+   "link": "https://cointelegraph.fr/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798726218000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "La NSA alerte sur des algorithmes menacés par l’IA, dont certains utilisés par Bitcoin, Ethereum et Solana",
+   "link": "https://cryptoast.fr/nsa-ia-post-quantique-bitcoin-ethereum-solana-algorithmes-vulnerables/",
+   "date": 1798725337000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "Un pirate informatique en série ? Les portefeuilles de l’attaquant de Bittensor liés à 19 incidents",
+   "link": "https://cointelegraph.fr/news/bittensor-exploit-points-serial-hacker-19-incidents?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798720829000,
+   "source": "Cointelegraph"
+  },
   {
    "title": "La Lettonie attire des entreprises polonaises à la recherche de licences crypto dans l’impasse de MiCA",
    "link": "https://cointelegraph.fr/news/latvia-crypto-license-hub-poland-mica-deadlock?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -31,12 +49,6 @@
    "link": "https://cryptoast.fr/bitcoin-51000-dollars-liquidations-vendeurs-decouvert/",
    "date": 1798705007000,
    "source": "Cryptoast"
-  },
-  {
-   "title": "Voici ce qui s’est passé aujourd’hui dans la crypto",
-   "link": "https://cointelegraph.fr/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798696800000,
-   "source": "Cointelegraph"
   },
   {
    "title": "Le développeur de Bitcoin maintient son soutien au compromis Waystone malgré l’avertissement de la NSA",
@@ -93,12 +105,6 @@
    "source": "Cryptoast"
   },
   {
-   "title": "Le cofondateur de Zcash vise des preuves de confidentialité résistantes à l’informatique quantique en quelques semaines",
-   "link": "https://cointelegraph.fr/news/zcash-co-founder-quantum-proof-private-transactions-weeks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798638537000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "Initia ferme sa blockchain après trois piratages et transfère son jeton INIT sur Ethereum",
    "link": "https://journalducoin.com/actualites/initia-ferme-blockchain-trois-piratages-init-ethereum/",
    "date": 1798634400000,
@@ -151,17 +157,11 @@
    "link": "https://cryptoast.fr/crypto-rapt-italie-toscane-allemande-arretee-15-millions-euros/",
    "date": 1798564018000,
    "source": "Cryptoast"
-  },
-  {
-   "title": "Votre plateforme crypto réclame votre numéro fiscal : que se passe-t-il si vous refusez ?",
-   "link": "https://cryptoast.fr/plateforme-crypto-reclame-numero-fiscal-que-passe-si-refusez/",
-   "date": 1798546841000,
-   "source": "Cryptoast"
   }
  ],
  "marche": {
   "stables": {
-   "t": 1798721772209,
+   "t": 1798728964902,
    "total": 278600000000,
    "chg7": 0.0015,
    "chg30": -0.0027
