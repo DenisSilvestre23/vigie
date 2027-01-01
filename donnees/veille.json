@@ -1,6 +1,6 @@
 {
- "maj": 1798800663881,
- "calMaj": 1798800663881,
+ "maj": 1798807818526,
+ "calMaj": 1798807818526,
  "calendrier": [
   {
    "t": 1798657200000,
@@ -8,6 +8,12 @@
   }
  ],
  "actus": [
+  {
+   "title": "Relay suspend ses services alors que 2027 commence avec un exploit présumé de 11 millions de dollars",
+   "link": "https://cointelegraph.fr/news/relay-protocol-halts-services-zachxbt-11m-exploit?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798803793000,
+   "source": "Cointelegraph"
+  },
   {
    "title": "Piratage de Bittensor : la piste des fonds mène à 19 incidents crypto depuis septembre",
    "link": "https://journalducoin.com/actualites/bittensor-piratage-portefeuilles-19-incidents-arisk/",
@@ -105,12 +111,6 @@
    "source": "Cryptoast"
   },
   {
-   "title": "New York remanie ses règles sur les stablecoins avant l’entrée en vigueur du GENIUS Act",
-   "link": "https://cointelegraph.fr/news/new-york-overhauls-stablecoin-rules-genius-act-rollout?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798659507000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "Aurore Lalucq veut moins de collecte de données après avoir défendu l’inverse pour les cryptos",
    "link": "https://cryptoast.fr/aurore-lalucq-collecte-donnees-plateformes-crypto/",
    "date": 1798641169000,
@@ -167,10 +167,10 @@
  ],
  "marche": {
   "stables": {
-   "t": 1798800663881,
+   "t": 1798807818526,
    "total": 278100000000,
-   "chg7": -0.0022,
-   "chg30": -0.0085
+   "chg7": -0.0023,
+   "chg30": -0.0086
   }
  }
 }
