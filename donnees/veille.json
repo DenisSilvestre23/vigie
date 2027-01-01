@@ -1,6 +1,6 @@
 {
- "maj": 1798807818526,
- "calMaj": 1798807818526,
+ "maj": 1798814976373,
+ "calMaj": 1798814976373,
  "calendrier": [
   {
    "t": 1798657200000,
@@ -8,6 +8,18 @@
   }
  ],
  "actus": [
+  {
+   "title": "Les ETF Bitcoin américains enregistrent leurs premières sorties nettes annuelles, les investisseurs retirant 7,3 milliards de dollars",
+   "link": "https://cointelegraph.fr/news/bitcoin-etfs-2026-first-year-net-sales?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798810383000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "Voici ce qui s’est passé aujourd’hui dans la crypto",
+   "link": "https://cointelegraph.fr/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798810263000,
+   "source": "Cointelegraph"
+  },
   {
    "title": "Relay suspend ses services alors que 2027 commence avec un exploit présumé de 11 millions de dollars",
    "link": "https://cointelegraph.fr/news/relay-protocol-halts-services-zachxbt-11m-exploit?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -36,12 +48,6 @@
    "title": "Un chercheur d’Ethereum exhorte les utilisateurs des protocoles de confidentialité à retirer leurs fonds et avertit que 500 millions de dollars sont à risque",
    "link": "https://cointelegraph.fr/news/ethereum-researcher-urges-privacy-protocol-withdrawals-warns-500m-at-risk?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "date": 1798736369000,
-   "source": "Cointelegraph"
-  },
-  {
-   "title": "Voici ce qui s’est passé aujourd’hui dans la crypto",
-   "link": "https://cointelegraph.fr/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798726218000,
    "source": "Cointelegraph"
   },
   {
@@ -96,12 +102,6 @@
    "title": "La NSA désigne les algorithmes cryptographiques menacés par les progrès de l’IA",
    "link": "https://cointelegraph.fr/news/us-agencies-identify-cryptography-at-risk-from-ai-advances?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "date": 1798673218000,
-   "source": "Cointelegraph"
-  },
-  {
-   "title": "Trump signe une loi interdisant les paris sur la guerre et la mort sur les marchés de prédiction américains : rapport",
-   "link": "https://cointelegraph.fr/news/trump-signs-law-banning-war-death-bets-on-us-prediction-markets-report?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798668687000,
    "source": "Cointelegraph"
   },
   {
@@ -167,7 +167,7 @@
  ],
  "marche": {
   "stables": {
-   "t": 1798807818526,
+   "t": 1798814976373,
    "total": 278100000000,
    "chg7": -0.0023,
    "chg30": -0.0086
