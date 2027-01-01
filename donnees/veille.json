@@ -1,6 +1,6 @@
 {
- "maj": 1798793499522,
- "calMaj": 1798793499522,
+ "maj": 1798800663881,
+ "calMaj": 1798800663881,
  "calendrier": [
   {
    "t": 1798657200000,
@@ -8,6 +8,12 @@
   }
  ],
  "actus": [
+  {
+   "title": "Piratage de Bittensor : la piste des fonds mène à 19 incidents crypto depuis septembre",
+   "link": "https://journalducoin.com/actualites/bittensor-piratage-portefeuilles-19-incidents-arisk/",
+   "date": 1798793400000,
+   "source": "Journal du Coin"
+  },
   {
    "title": "Ethereum : un chercheur craint le vol de 500 millions de $ d'ici quelques semaines",
    "link": "https://cryptoast.fr/ethereum-un-chercheur-craint-le-vol-de-500-millions-dollars/",
@@ -161,10 +167,10 @@
  ],
  "marche": {
   "stables": {
-   "t": 1798793499522,
+   "t": 1798800663881,
    "total": 278100000000,
    "chg7": -0.0022,
-   "chg30": -0.0086
+   "chg30": -0.0085
   }
  }
 }
