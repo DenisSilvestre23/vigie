@@ -1,6 +1,6 @@
 {
- "maj": 1798786311459,
- "calMaj": 1798786311459,
+ "maj": 1798793499522,
+ "calMaj": 1798793499522,
  "calendrier": [
   {
    "t": 1798657200000,
@@ -8,6 +8,12 @@
   }
  ],
  "actus": [
+  {
+   "title": "Ethereum : un chercheur craint le vol de 500 millions de $ d'ici quelques semaines",
+   "link": "https://cryptoast.fr/ethereum-un-chercheur-craint-le-vol-de-500-millions-dollars/",
+   "date": 1798792285000,
+   "source": "Cryptoast"
+  },
   {
    "title": "Les résolutions du Nouvel An de la crypto : ce que les dirigeants du secteur veulent voir en 2027",
    "link": "https://cointelegraph.fr/magazine/cryptos-new-years-resolutions-what-industry-leaders-want-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -151,19 +157,13 @@
    "link": "https://cryptoast.fr/kazakhstan-mineurs-bitcoin-10-pourcent-production-etat/",
    "date": 1798564147000,
    "source": "Cryptoast"
-  },
-  {
-   "title": "Des vacances en Italie virent au cauchemar : un homme torturé pour lui extorquer 1,5 million d’euros en crypto",
-   "link": "https://cryptoast.fr/crypto-rapt-italie-toscane-allemande-arretee-15-millions-euros/",
-   "date": 1798564018000,
-   "source": "Cryptoast"
   }
  ],
  "marche": {
   "stables": {
-   "t": 1798786311459,
+   "t": 1798793499522,
    "total": 278100000000,
-   "chg7": -0.0023,
+   "chg7": -0.0022,
    "chg30": -0.0086
   }
  }
