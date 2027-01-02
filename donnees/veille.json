@@ -1,6 +1,6 @@
 {
- "maj": 1798908220816,
- "calMaj": 1798908220816,
+ "maj": 1798915393931,
+ "calMaj": 1798915393931,
  "calendrier": [
   {
    "t": 1798657200000,
@@ -8,6 +8,18 @@
   }
  ],
  "actus": [
+  {
+   "title": "L’IA rencontre la crypto en 2027 : au-delà du battage médiatique, où est la demande ?",
+   "link": "https://cointelegraph.fr/magazine/ai-crypto-2027-what-works-beyond-hype?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798912800000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "Ethereum offre jusqu'à 5 millions de dollars pour hacker sa future sécurité post-quantique",
+   "link": "https://cryptoast.fr/ethereum-prime-5-millions-securite-post-quantique/",
+   "date": 1798911139000,
+   "source": "Cryptoast"
+  },
   {
    "title": "Voici ce qui s’est passé aujourd’hui dans la crypto",
    "link": "https://cointelegraph.fr/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -105,12 +117,6 @@
    "source": "Cointelegraph"
   },
   {
-   "title": "Les adresses actives de Bitcoin chutent de 11 % en une semaine, au plus bas depuis 2019",
-   "link": "https://cointelegraph.fr/markets/bitcoin-active-addresses-fall-2019-levels-return?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798712750000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "Le bitcoin repasse au-dessus de 51 000 dollars et fait payer les vendeurs à découvert",
    "link": "https://cryptoast.fr/bitcoin-51000-dollars-liquidations-vendeurs-decouvert/",
    "date": 1798705007000,
@@ -125,10 +131,10 @@
  ],
  "marche": {
   "stables": {
-   "t": 1798908220816,
+   "t": 1798915393931,
    "total": 278400000000,
-   "chg7": -0.0019,
-   "chg30": -0.0067
+   "chg7": -0.0018,
+   "chg30": -0.0066
   }
  }
 }
