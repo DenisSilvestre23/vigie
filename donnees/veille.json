@@ -1,6 +1,6 @@
 {
- "maj": 1798857916002,
- "calMaj": 1798857916002,
+ "maj": 1798879484986,
+ "calMaj": 1798879484986,
  "calendrier": [
   {
    "t": 1798657200000,
@@ -8,6 +8,18 @@
   }
  ],
  "actus": [
+  {
+   "title": "Bitcoin chute sous les 47 000 $ après les frappes sur l'Iran, le pétrole s'envole",
+   "link": "https://cryptoast.fr/bitcoin-chute-frappes-iran-petrole-hyperliquid/",
+   "date": 1798876608000,
+   "source": "Cryptoast"
+  },
+  {
+   "title": "La Chine propose une loi sur l’IA obligeant les entreprises à garder le contrôle de leurs systèmes",
+   "link": "https://cointelegraph.fr/news/china-proposes-ai-law-requiring-companies-to-keep-systems-under-control?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798875060000,
+   "source": "Cointelegraph"
+  },
   {
    "title": "Où les principales prédictions sur les cryptomonnaies se sont trompées en 2026",
    "link": "https://cointelegraph.fr/magazine/where-cryptos-biggest-predictions-went-wrong-2026?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -99,12 +111,6 @@
    "source": "Cointelegraph"
   },
   {
-   "title": "Le Bitcoin dépasse brièvement 51 000 $ alors que 350 millions de dollars de positions vendeuses sur le BTC sont liquidés",
-   "link": "https://cointelegraph.fr/markets/bitcoin-briefly-tops-51k-as-350m-in-btc-shorts-liquidated?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798683245000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "Krach crypto : 2 500 milliards de dollars évaporés depuis le sommet d’octobre 2025",
    "link": "https://cryptoast.fr/krach-crypto-2500-milliards-perdus-depuis-sommet-bitcoin/",
    "date": 1798666246000,
@@ -149,7 +155,7 @@
  ],
  "marche": {
   "stables": {
-   "t": 1798857916002,
+   "t": 1798879484986,
    "total": 278400000000,
    "chg7": -0.0019,
    "chg30": -0.0067
