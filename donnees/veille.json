@@ -1,6 +1,6 @@
 {
- "maj": 1798897956733,
- "calMaj": 1798897956733,
+ "maj": 1798901053150,
+ "calMaj": 1798901053150,
  "calendrier": [
   {
    "t": 1798657200000,
@@ -8,6 +8,18 @@
   }
  ],
  "actus": [
+  {
+   "title": "Voici ce qui s’est passé aujourd’hui dans la crypto",
+   "link": "https://cointelegraph.fr/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798897980000,
+   "source": "Cointelegraph"
+  },
+  {
+   "title": "Un juge de Washington condamne Kalshi pour outrage au tribunal et lui inflige des amendes pour violation d’une injonction sur les paris",
+   "link": "https://cointelegraph.fr/news/washington-judge-holds-kalshi-in-contempt-levies-fines-for-breaching-betting-injunction?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798897080000,
+   "source": "Cointelegraph"
+  },
   {
    "title": "Bitcoin : Les 14 prévisions de Franklin Templeton entre identité de Satoshi et quantique",
    "link": "https://cryptoast.fr/bitcoin-previsions-2027-franklin-templeton-satoshi-quantique/",
@@ -42,12 +54,6 @@
    "title": "Les ETF Bitcoin américains enregistrent leurs premières sorties nettes annuelles, les investisseurs retirant 7,3 milliards de dollars",
    "link": "https://cointelegraph.fr/news/bitcoin-etfs-2026-first-year-net-sales?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
    "date": 1798810383000,
-   "source": "Cointelegraph"
-  },
-  {
-   "title": "Voici ce qui s’est passé aujourd’hui dans la crypto",
-   "link": "https://cointelegraph.fr/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798810263000,
    "source": "Cointelegraph"
   },
   {
@@ -105,12 +111,6 @@
    "source": "Cointelegraph"
   },
   {
-   "title": "Les ETF Bitcoin enregistrent 53 millions de dollars d’entrées lors de l’avant-dernier jour de cotation de 2026",
-   "link": "https://cointelegraph.fr/news/bitcoin-etfs-53m-inflows-final-trading-2026?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798706309000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "Le bitcoin repasse au-dessus de 51 000 dollars et fait payer les vendeurs à découvert",
    "link": "https://cryptoast.fr/bitcoin-51000-dollars-liquidations-vendeurs-decouvert/",
    "date": 1798705007000,
@@ -121,17 +121,11 @@
    "link": "https://cryptoast.fr/krach-crypto-2500-milliards-perdus-depuis-sommet-bitcoin/",
    "date": 1798666246000,
    "source": "Cryptoast"
-  },
-  {
-   "title": "Aurore Lalucq veut moins de collecte de données après avoir défendu l’inverse pour les cryptos",
-   "link": "https://cryptoast.fr/aurore-lalucq-collecte-donnees-plateformes-crypto/",
-   "date": 1798641169000,
-   "source": "Cryptoast"
   }
  ],
  "marche": {
   "stables": {
-   "t": 1798897956733,
+   "t": 1798901053150,
    "total": 278400000000,
    "chg7": -0.0018,
    "chg30": -0.0066
