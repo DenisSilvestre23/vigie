@@ -1,6 +1,6 @@
 {
- "maj": 1798879484986,
- "calMaj": 1798879484986,
+ "maj": 1798886684687,
+ "calMaj": 1798886684687,
  "calendrier": [
   {
    "t": 1798657200000,
@@ -8,6 +8,12 @@
   }
  ],
  "actus": [
+  {
+   "title": "Les pertes dues aux piratages crypto chutent de 25 % à 206 millions de dollars en décembre, selon PeckShield",
+   "link": "https://cointelegraph.fr/news/december-crypto-hack-losses-fall-25-to-206m-peckshield-says?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "date": 1798879860000,
+   "source": "Cointelegraph"
+  },
   {
    "title": "Bitcoin chute sous les 47 000 $ après les frappes sur l'Iran, le pétrole s'envole",
    "link": "https://cryptoast.fr/bitcoin-chute-frappes-iran-petrole-hyperliquid/",
@@ -105,12 +111,6 @@
    "source": "Cryptoast"
   },
   {
-   "title": "Le développeur de Bitcoin maintient son soutien au compromis Waystone malgré l’avertissement de la NSA",
-   "link": "https://cointelegraph.fr/news/bitcoin-dev-stands-by-waystone-compromise-despite-nsa-warning?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "date": 1798693747000,
-   "source": "Cointelegraph"
-  },
-  {
    "title": "Krach crypto : 2 500 milliards de dollars évaporés depuis le sommet d’octobre 2025",
    "link": "https://cryptoast.fr/krach-crypto-2500-milliards-perdus-depuis-sommet-bitcoin/",
    "date": 1798666246000,
@@ -145,17 +145,11 @@
    "link": "https://cryptoast.fr/bittensor-transferts-suspects-wtao-chute-77-pourcent/",
    "date": 1798628509000,
    "source": "Cryptoast"
-  },
-  {
-   "title": "20 000 nouveaux bitcoins rattachés à Satoshi ?",
-   "link": "https://cryptoast.fr/bitcoin-satoshi-nakamoto-20000-btc-supplementaires-conor-grogan/",
-   "date": 1798626312000,
-   "source": "Cryptoast"
   }
  ],
  "marche": {
   "stables": {
-   "t": 1798879484986,
+   "t": 1798886684687,
    "total": 278400000000,
    "chg7": -0.0019,
    "chg30": -0.0067
