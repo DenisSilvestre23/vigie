@@ -1,6 +1,6 @@
 {
- "maj": 1798886684687,
- "calMaj": 1798886684687,
+ "maj": 1798893876592,
+ "calMaj": 1798893876592,
  "calendrier": [
   {
    "t": 1798657200000,
@@ -8,6 +8,12 @@
   }
  ],
  "actus": [
+  {
+   "title": "Bitcoin : Les 14 prévisions de Franklin Templeton entre identité de Satoshi et quantique",
+   "link": "https://cryptoast.fr/bitcoin-previsions-2027-franklin-templeton-satoshi-quantique/",
+   "date": 1798890096000,
+   "source": "Cryptoast"
+  },
   {
    "title": "Les pertes dues aux piratages crypto chutent de 25 % à 206 millions de dollars en décembre, selon PeckShield",
    "link": "https://cointelegraph.fr/news/december-crypto-hack-losses-fall-25-to-206m-peckshield-says?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -121,35 +127,11 @@
    "link": "https://cryptoast.fr/aurore-lalucq-collecte-donnees-plateformes-crypto/",
    "date": 1798641169000,
    "source": "Cryptoast"
-  },
-  {
-   "title": "Initia ferme sa blockchain après trois piratages et transfère son jeton INIT sur Ethereum",
-   "link": "https://journalducoin.com/actualites/initia-ferme-blockchain-trois-piratages-init-ethereum/",
-   "date": 1798634400000,
-   "source": "Journal du Coin"
-  },
-  {
-   "title": "Bitcoin : un détenteur ouvre 103 pièces physiques Casascius estimées à 50 millions de dollars",
-   "link": "https://cryptoast.fr/bitcoin-detenteur-ouvre-103-pieces-physiques-casascius-estimees-50-millions-dollars/",
-   "date": 1798632958000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "Les 6 conseils pour se préparer à une cyberattaque majeure",
-   "link": "https://cryptoast.fr/cyberattaque-majeure-conseils-preparation/",
-   "date": 1798631529000,
-   "source": "Cryptoast"
-  },
-  {
-   "title": "Bittensor suspend sa blockchain après des transferts suspects, le wTAO chute de 77 %",
-   "link": "https://cryptoast.fr/bittensor-transferts-suspects-wtao-chute-77-pourcent/",
-   "date": 1798628509000,
-   "source": "Cryptoast"
   }
  ],
  "marche": {
   "stables": {
-   "t": 1798886684687,
+   "t": 1798893876592,
    "total": 278400000000,
    "chg7": -0.0019,
    "chg30": -0.0067
